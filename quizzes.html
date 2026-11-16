@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0066cc" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
-  <title>SkillBridge – 6-Month Examples &amp; Progressive Quizzes</title>
+  <title>SkillBridge – Real-Life Examples & Randomized Mastery Quizzes</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -30,130 +31,114 @@
 
     .page-banner {
       background: linear-gradient(135deg, #0066cc, #004c99); color: #ffffff;
-      padding: 48px 5%; text-align: center;
+      padding: 46px 5%; text-align: center;
     }
     .page-banner h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 10px; }
-    .page-banner p { font-size: 1.05rem; color: #e0f2fe; max-width: 680px; margin: 0 auto; }
+    .page-banner p { font-size: 1.05rem; color: #e0f2fe; max-width: 720px; margin: 0 auto; }
 
-    .container { max-width: 1140px; margin: 0 auto; padding: 45px 20px 80px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
 
-    /* Dual Hub */
-    .dual-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-    .section-column {
-      background: #ffffff; border-radius: 22px; padding: 30px;
-      border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    .mode-switcher {
+      display: flex; justify-content: center; gap: 14px; margin-bottom: 36px; flex-wrap: wrap;
     }
-    .section-header { padding-bottom: 16px; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; }
-    .section-tag {
-      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.6px; padding: 4px 12px; border-radius: 14px; margin-bottom: 8px;
+    .mode-tab {
+      padding: 13px 26px; border-radius: 30px; font-weight: 700; font-size: 0.96rem;
+      border: 2px solid #cbd5e1; background: #ffffff; color: #334155; cursor: pointer; transition: 0.2s;
     }
-    .tag-blue { background: #e0f2fe; color: #0066cc; }
-    .tag-orange { background: #ffedd5; color: #ea580c; }
-    .tag-green { background: #dcfce7; color: #15803d; }
-    .section-header h2 { font-size: 1.6rem; font-weight: 800; color: #0f172a; margin-bottom: 6px; }
-    .section-header p { font-size: 0.94rem; color: #64748b; }
-
-    .topic-list { display: flex; flex-direction: column; gap: 12px; }
-    .list-item-btn {
-      width: 100%; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px;
-      padding: 15px 18px; display: flex; justify-content: space-between; align-items: center;
-      gap: 14px; cursor: pointer; text-align: left; transition: 0.2s;
+    .mode-tab.active {
+      background: #0066cc; color: #ffffff; border-color: #0066cc;
+      box-shadow: 0 6px 18px rgba(0, 102, 204, 0.25);
     }
-    .list-item-btn:hover { background: #f0f7ff; border-color: #0066cc; transform: translateX(4px); }
-    .list-item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
-    .list-item-icon { font-size: 1.5rem; flex-shrink: 0; }
-    .list-item-title { font-size: 1rem; font-weight: 700; color: #1e293b; line-height: 1.3; }
-    .list-item-arrow { font-weight: 700; color: #0066cc; font-size: 0.88rem; white-space: nowrap; flex-shrink: 0; }
 
-    /* Interactive Panel */
-    #interactive-panel { display: none; max-width: 880px; margin: 0 auto; }
+    .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .topic-card {
+      background: #ffffff; border-radius: 18px; padding: 26px; border: 1px solid #e2e8f0;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); cursor: pointer; transition: 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .topic-card:hover { transform: translateY(-4px); border-color: #0066cc; box-shadow: 0 12px 26px rgba(0, 102, 204, 0.14); }
+    .topic-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .topic-top h3 { font-size: 1.28rem; font-weight: 700; color: #0f172a; }
+    .topic-icon {
+      font-size: 2rem; background: #f0f7ff; width: 58px; height: 58px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; border-radius: 14px;
+    }
+    .topic-desc { font-size: 0.94rem; color: #475569; line-height: 1.55; margin-bottom: 16px; }
+    .topic-footer {
+      display: flex; justify-content: space-between; align-items: center; padding-top: 14px;
+      border-top: 1px solid #f1f5f9; gap: 10px;
+    }
+    .progress-badge { font-size: 0.84rem; font-weight: 700; color: #0066cc; }
+    .btn-open {
+      background: #0066cc; color: #ffffff; border: none; padding: 9px 18px;
+      border-radius: 20px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
+    }
+
+    #detail-view { display: none; max-width: 900px; margin: 0 auto; }
     .back-btn {
       background: none; border: none; color: #0066cc; font-weight: 700; font-size: 0.95rem;
-      cursor: pointer; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 6px;
     }
 
-    /* Month Switcher Bar (Matches Lessons Format) */
-    .roadmap-box {
-      background: #ffffff; border-radius: 16px; padding: 18px 20px; margin-bottom: 22px;
-      border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    .month-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 28px;
     }
-    .roadmap-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 10px; }
-    .months-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-    .month-pill {
-      padding: 9px 6px; border-radius: 10px; text-align: center; font-size: 0.76rem; font-weight: 700;
-      background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; cursor: pointer; transition: 0.15s;
-    }
-    .month-pill:hover { border-color: #0066cc; color: #0066cc; }
-    .month-pill.active { background: #0066cc; color: #ffffff; border-color: #0066cc; }
-
-    .panel-card {
-      background: #ffffff; border-radius: 22px; padding: 40px; border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
-    }
-
-    /* Example Reader Styling (Matches Lessons Reader) */
-    .ex-reader-title { font-size: 1.8rem; font-weight: 800; color: #0f172a; margin: 10px 0 18px; line-height: 1.25; }
-    .ex-paragraph { font-size: 1.05rem; color: #334155; line-height: 1.78; margin-bottom: 18px; }
-    .ex-action-box {
-      background: #ecfdf5; border-left: 4px solid #10b981; padding: 20px 24px;
-      border-radius: 0 12px 12px 0; margin: 22px 0;
-    }
-    .ex-action-box h4 { font-size: 0.98rem; font-weight: 800; color: #065f46; margin-bottom: 8px; }
-    .ex-action-box p { font-size: 1rem; color: #064e3b; line-height: 1.7; margin-bottom: 0; }
-
-    .slide-controls {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-top: 32px; padding-top: 22px; border-top: 1px solid #e2e8f0;
-    }
-    .btn-nav {
-      padding: 12px 24px; border-radius: 28px; font-weight: 700; font-size: 0.92rem;
-      cursor: pointer; border: none;
-    }
-    .btn-prev { background: #e2e8f0; color: #334155; }
-    .btn-prev:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-next { background: #0066cc; color: #ffffff; }
-
-    /* Month 1-6 Quiz Selector Grid */
-    .month-quiz-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 22px; }
-    .month-quiz-card {
-      border: 2px solid #e2e8f0; border-radius: 16px; padding: 22px; background: #ffffff;
+    .month-card {
+      background: #ffffff; border-radius: 16px; padding: 20px; border: 2px solid #e2e8f0;
       cursor: pointer; transition: 0.2s; text-align: left;
     }
-    .month-quiz-card.unlocked:hover { border-color: #0066cc; background: #f0f7ff; }
-    .month-quiz-card.completed { border-color: #10b981; background: #f0fdf4; }
-    .month-quiz-card.locked {
-      background: #f1f5f9; border-color: #cbd5e1; opacity: 0.72; cursor: not-allowed;
-    }
-    .mq-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .mq-title { font-size: 1.15rem; font-weight: 800; color: #0f172a; }
-    .mq-sub { font-size: 0.9rem; color: #475569; }
+    .month-card:hover:not(.locked) { border-color: #0066cc; transform: translateY(-2px); }
+    .month-card.active { border-color: #0066cc; background: #f0f7ff; }
+    .month-card.completed { border-color: #10b981; background: #ecfdf5; }
+    .month-card.locked { opacity: 0.58; cursor: not-allowed; background: #f8fafc; }
+    .month-status { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; margin-bottom: 6px; display: block; }
+    .month-card h4 { font-size: 1.05rem; font-weight: 700; color: #0f172a; }
 
-    /* Active Question View */
-    .quiz-progress { font-size: 0.88rem; font-weight: 700; color: #0066cc; margin-bottom: 10px; }
-    .quiz-question { font-size: 1.35rem; font-weight: 800; color: #0f172a; margin-bottom: 22px; line-height: 1.35; }
-    .options-grid { display: flex; flex-direction: column; gap: 12px; }
-    .option-btn {
+    .panel-box {
+      background: #ffffff; border-radius: 20px; padding: 34px; border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+    }
+    .panel-badge {
+      display: inline-block; background: #e0f2fe; color: #0066cc; font-weight: 700;
+      font-size: 0.82rem; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;
+    }
+    .panel-box h2 { font-size: 1.65rem; font-weight: 800; color: #0f172a; margin-bottom: 16px; }
+
+    .scenario-block { margin-bottom: 22px; padding-bottom: 20px; border-bottom: 1px solid #f1f5f9; }
+    .scenario-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .scenario-block h4 { font-size: 1.08rem; font-weight: 700; color: #0066cc; margin-bottom: 8px; }
+    .scenario-block p { font-size: 1rem; color: #334155; line-height: 1.7; }
+
+    .anti-cheat-note {
+      background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+      padding: 12px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .quiz-question { font-size: 1.18rem; font-weight: 700; color: #0f172a; margin-bottom: 18px; line-height: 1.5; }
+    .quiz-options { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+    .opt-btn {
       padding: 15px 18px; border-radius: 14px; border: 2px solid #e2e8f0; background: #ffffff;
       text-align: left; font-size: 0.98rem; font-weight: 600; color: #1e293b; cursor: pointer;
     }
-    .option-btn:hover:not(:disabled) { border-color: #0066cc; background: #f0f7ff; }
-    .option-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
-    .option-btn.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
+    .opt-btn:hover:not(:disabled) { border-color: #0066cc; background: #f0f7ff; }
+    .opt-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
+    .opt-btn.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
 
-    .feedback-banner {
-      margin-top: 18px; padding: 15px 18px; border-radius: 12px; font-size: 0.96rem; line-height: 1.55; display: none;
+    .feedback-box {
+      padding: 15px 18px; border-radius: 12px; font-size: 0.95rem; line-height: 1.55;
+      margin-bottom: 20px; display: none;
     }
-    .feedback-banner.show { display: block; }
-    .feedback-correct { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .feedback-wrong { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .feedback-box.bad { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
     .btn-primary {
-      background: #0066cc; color: #ffffff; border: none; padding: 13px 28px;
-      border-radius: 28px; font-weight: 700; font-size: 0.95rem; cursor: pointer; margin-top: 20px;
+      background: #0066cc; color: #ffffff; border: none; padding: 13px 26px;
+      border-radius: 26px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
     }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* Mobile Bottom Nav */
     .mobile-bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #0b162c; border-top: 1px solid #1e293b; z-index: 1500;
@@ -171,9 +156,9 @@
     @media (max-width: 850px) {
       .nav-links { display: none; }
       .mobile-bottom-nav { display: flex; }
-      .dual-sections, .month-quiz-grid { grid-template-columns: 1fr; }
-      .months-track { grid-template-columns: repeat(3, 1fr); }
-      .panel-card { padding: 24px 18px; }
+      .topics-grid { grid-template-columns: 1fr; }
+      .month-grid { grid-template-columns: repeat(2, 1fr); }
+      .panel-box { padding: 22px 18px; }
     }
   </style>
 </head>
@@ -191,41 +176,23 @@
   </nav>
 
   <div class="page-banner">
-    <h1>6-Month Examples &amp; Mastery Quizzes</h1>
-    <p>Step through detailed monthly real-world case studies one month at a time, then pass each month's quiz with 100% accuracy to unlock the next level.</p>
+    <h1>Real-Life Examples &amp; Randomized Mastery Quizzes</h1>
+    <p>Every quiz pulls a fresh randomized question set with shuffled choices and dynamic numbers—and never reveals answers on mistakes.</p>
   </div>
 
   <main class="container">
-    <div id="hub-view" class="dual-sections">
-      <div class="section-column">
-        <div class="section-header">
-          <span class="section-tag tag-blue">Part 1 • Step-by-Step Case Studies</span>
-          <h2>Real-Life Examples</h2>
-          <p>Choose any topic to explore detailed, multi-paragraph real-world case studies across Months 1–6.</p>
-        </div>
-        <div class="topic-list" id="examples-list"></div>
-      </div>
-
-      <div class="section-column">
-        <div class="section-header">
-          <span class="section-tag tag-orange">Part 2 • Sequential Unlock</span>
-          <h2>Topic Quizzes (Months 1–6)</h2>
-          <p>Score 100% on Month 1's quiz to unlock Month 2, and advance all the way to Month 6.</p>
-        </div>
-        <div class="topic-list" id="quizzes-list"></div>
-      </div>
+    <div class="mode-switcher">
+      <button type="button" class="mode-tab active" id="tab-examples" onclick="switchMode('examples')">📖 Real-Life Examples (Months 1–6)</button>
+      <button type="button" class="mode-tab" id="tab-quizzes" onclick="switchMode('quizzes')">🎯 Randomized Quizzes (100% Unlocks Next)</button>
     </div>
 
-    <div id="interactive-panel">
-      <button class="back-btn" onclick="resetHub()">← Back to All Examples &amp; Quizzes</button>
+    <div id="topics-hub" class="topics-grid"></div>
 
-      <!-- Month Switcher Bar (Visible during Examples Reader) -->
-      <div class="roadmap-box" id="example-roadmap-box" style="display:none;">
-        <div class="roadmap-title" id="example-roadmap-header">6-Month Case Studies • Select Any Month</div>
-        <div class="months-track" id="example-months-track"></div>
-      </div>
-
-      <div class="panel-card" id="panel-content"></div>
+    <div id="detail-view">
+      <button type="button" class="back-btn" onclick="backToHub()">← Back to All 6 Topics</button>
+      <h2 id="detail-topic-title" style="font-size: 1.8rem; font-weight: 800; margin-bottom: 18px; color: #0f172a;">Topic</h2>
+      <div class="month-grid" id="month-grid"></div>
+      <div class="panel-box" id="panel-content"></div>
     </div>
   </main>
 
@@ -241,522 +208,14 @@
   </div>
 
   <script>
-    const topicsData = {
-      finance: {
-        title: "Personal Finance and Taxes",
-        icon: "💰",
-        examples: [
-          {
-            pill: "Month 1: Financial Mgmt",
-            month: "Month 1: Financial Management • Case Study 1",
-            heading: "Splitting a ₹6,000 Monthly Allowance With the 50 / 30 / 20 Rule",
-            situation: "Aarav receives a ₹6,000 monthly allowance from his parents to cover college transit, daily lunches, stationery, weekend outings, and personal savings. During his first two months, he spent money impulsively on food delivery and gaming top-ups during the first ten days, leaving himself completely broke by the 18th of the month and unable to afford a ₹3,600 pair of running shoes he genuinely needed.",
-            solution: "Starting in Month 3, Aarav applies the 50/30/20 financial management framework on the very first day his allowance arrives. He immediately sets aside ₹3,000 (50%) into a Needs envelope for metro passes, lunches, and notebooks, transfers ₹1,200 (20%) directly into a separate savings account he never touches for daily spending, and leaves ₹1,800 (30%) for Wants. By trimming takeaway snacks to once a week, he saves an extra ₹600 from his Wants budget and buys his ₹3,600 running shoes in cash after two months with zero debt and ₹2,400 still growing in savings."
-          },
-          {
-            pill: "Month 2: Taxes",
-            month: "Month 2: Taxes & Pay Stubs • Case Study 2",
-            heading: "Decoding Gross Salary vs. Net Take-Home Pay & Restaurant GST",
-            situation: "Meera lands her first paid design internship with an offer letter stating a monthly compensation of ₹35,000. When her first paycheck arrives, only ₹32,800 is deposited into her bank account, leaving her confused about where ₹2,200 went. That same evening, she treats her family to dinner where the menu prices add up to ₹1,600, yet the printed final receipt totals ₹1,680.",
-            solution: "Using her Month 2 Tax literacy, Meera checks her salary slip and distinguishes between Gross Salary (₹35,000 before statutory deductions and TDS—Tax Deducted at Source) and Net Take-Home Pay (₹32,800 actually available to spend and save). On the restaurant receipt, she spots the ₹80 line item labeled 'CGST 2.5% + SGST 2.5% (5% total)'—recognizing it as an indirect consumption tax collected by the restaurant on behalf of the government. Knowing both figures lets her build an accurate monthly budget based on her real ₹32,800 net income."
-          },
-          {
-            pill: "Month 3: Banking & UPI",
-            month: "Month 3: Banking & UPI Safety • Case Study 3",
-            heading: "Stopping a Fake Online Marketplace 'Collect Request' UPI Scam",
-            situation: "Kabir lists his gently used study desk on a local classifieds site for ₹2,500. Within ten minutes, a buyer messages saying they want to pay immediately via UPI. Instead of sending money, the buyer triggers a 'Collect Money Request' on Kabir's phone screen with a note claiming 'Click Pay and enter your 4-digit UPI PIN to receive ₹2,500 into your bank account.'",
-            solution: "Because Kabir learned the Golden Digital Rule in Month 3—that entering a UPI PIN is ONLY required when money leaves your account and NEVER to receive money—he immediately spots the trap. He declines the collect request, blocks the scammer's number, and reports the account. By pausing for five seconds and understanding how UPI authentication works, Kabir protects his entire ₹14,000 savings balance from being drained."
-          },
-          {
-            pill: "Month 4: Scam Defense",
-            month: "Month 4: Consumer Protection • Case Study 4",
-            heading: "Spotting a Lookalike Phishing Domain & Artificial Countdown Timer",
-            situation: "While scrolling social media late at night, Riya clicks an advertisement offering flagship wireless earbuds at '85% OFF — Flash Sale Ends in 02:45 Minutes!' The checkout page asks for her debit card number, expiry date, and CVV before the countdown hits zero.",
-            solution: "Before typing a single digit, Riya inspects the browser address bar and notices the URL reads 'amaz0n-festive-deals.xyz' instead of the official retail domain, alongside broken customer support links and zero independent reviews. Recognizing artificial countdown urgency as a classic phishing tactic designed to bypass rational thinking, she closes the browser tab immediately and purchases from a verified retailer the next morning."
-          },
-          {
-            pill: "Month 5: Smart Credit",
-            month: "Month 5: Credit & Compounding • Case Study 5",
-            heading: "How Starting a ₹1,500 Monthly Savings Habit Early Beats Waiting 10 Years",
-            situation: "Two college classmates, Dev and Rohan, both want to build a long-term wealth cushion. Dev starts automating ₹1,500 every month into a disciplined compound-interest savings/investment plan at age 19, while Rohan decides to wait until age 29 when he expects to earn a much higher salary, even though Rohan ends up contributing ₹3,000 per month later.",
-            solution: "Because compound interest generates returns not just on your deposits but also on every previous year's accumulated interest, Dev's early 10-year head start allows his money to multiply far longer. Even though Dev contributes less cash out of his own pocket overall, starting early puts compound growth on his side—while avoiding high-interest 'Buy Now, Pay Later' debt traps that compound at 30%+ against borrowers."
-          },
-          {
-            pill: "Month 6: Mastery",
-            month: "Month 6: Financial Independence • Case Study 6",
-            heading: "Surviving a Sudden ₹4,800 Laptop Repair Without Borrowing a Rupee",
-            situation: "Ten days before final semester project submissions, Arjun's laptop charging port and battery fail simultaneously, and the authorized service center quotes ₹4,800 for an urgent same-day replacement.",
-            solution: "Instead of panicking, missing his submission deadline, or taking an expensive personal loan from friends, Arjun withdraws ₹4,800 from the dedicated Emergency Fund he built systematically over six months. He gets his laptop repaired the same afternoon, submits his project on time, and simply dedicates his next two months' 20% savings allocation to replenish his emergency buffer back to full strength."
-          }
-        ],
-        monthlyQuizzes: [
-          {
-            monthTitle: "Month 1 Quiz: Financial Management",
-            questions: [
-              { q: "1. According to the 50/30/20 rule, what percentage of your income goes toward essential Needs?", options: ["20%", "50%", "80%", "10%"], answer: 1, explanation: "50% covers Needs, 30% Wants, and 20% Savings." },
-              { q: "2. Which of these is a genuine NEED rather than a WANT?", options: ["Basic groceries and drinking water", "Designer sneakers", "A gaming console", "Movie VIP tickets"], answer: 0, explanation: "Needs are essentials required for health and daily living." },
-              { q: "3. If you save ₹150 every week, how much will you have after 8 weeks?", options: ["₹900", "₹1,200", "₹1,500", "₹1,050"], answer: 1, explanation: "₹150 × 8 = ₹1,200." }
-            ]
-          },
-          {
-            monthTitle: "Month 2 Quiz: Taxes & Pay Stubs",
-            questions: [
-              { q: "1. What type of tax is GST added to restaurant bills and electronics?", options: ["Direct Income Tax", "Indirect Consumption Tax", "Property Tax", "Voluntary Tip"], answer: 1, explanation: "GST is an indirect tax collected on goods and services." },
-              { q: "2. Your salary after taxes and deductions are subtracted from Gross Pay is called:", options: ["Net Take-Home Pay", "GST Surcharge", "Gross Bonus", "Tax Credit"], answer: 0, explanation: "Net Take-Home Pay is the actual spendable amount deposited in your bank." },
-              { q: "3. Who benefits from public tax revenue?", options: ["Nobody", "Society through public roads, hospitals, schools, and transit", "Only private stores", "Only foreign banks"], answer: 1, explanation: "Taxes fund public infrastructure and essential civic services." }
-            ]
-          },
-          {
-            monthTitle: "Month 3 Quiz: Banking & UPI Safety",
-            questions: [
-              { q: "1. When is your 4- or 6-digit UPI PIN required?", options: ["To receive money from a friend", "ONLY when sending money out of your bank account", "To check your phone battery", "To open a public website"], answer: 1, explanation: "You never enter a UPI PIN to receive money." },
-              { q: "2. What is the safest place to store emergency savings?", options: ["Under a bedroom pillow", "In a regulated bank savings account earning interest", "In an unlocked school locker", "In a public social media wallet"], answer: 1, explanation: "Bank savings accounts protect your funds and pay annual interest." },
-              { q: "3. Someone calls claiming to be from your bank asking for your OTP. What should you do?", options: ["Read the OTP immediately", "Hang up immediately—banks never ask for OTPs or PINs", "Text them your password", "Give them your card CVV"], answer: 1, explanation: "Never share OTPs or PINs with anyone over phone or SMS." }
-            ]
-          },
-          {
-            monthTitle: "Month 4 Quiz: Scam Defense",
-            questions: [
-              { q: "1. A website URL reads 'flipkrt-mega-offer.xyz' with an 85% discount timer. What is this?", options: ["An official festival sale", "A phishing/impersonation scam site", "A government portal", "A bank reward"], answer: 1, explanation: "Misspelled domains and fake countdown timers are classic scam indicators." },
-              { q: "2. Before buying from an unfamiliar online store, what should you check?", options: ["Whether the font is colorful", "HTTPS security, exact domain spelling, and independent reviews", "How many emojis are in the ad", "Nothing"], answer: 1, explanation: "Verifying domain authenticity and independent reviews prevents fraud." },
-              { q: "3. Why do scammers use fake '2-minute countdown timers'?", options: ["To save server electricity", "To trigger panic so you pay before thinking critically", "Because the internet closes at night", "For decoration"], answer: 1, explanation: "Artificial urgency prevents buyers from verifying legitimacy." }
-            ]
-          },
-          {
-            monthTitle: "Month 5 Quiz: Smart Credit & Compounding",
-            questions: [
-              { q: "1. What is compound interest?", options: ["Interest earned on both your principal and previously accumulated interest", "A one-time bank fee", "Zero percent interest", "A tax penalty"], answer: 0, explanation: "Compounding accelerates growth over time when saving early." },
-              { q: "2. Why are unpaid credit card balances dangerous?", options: ["They carry very high compound interest rates (often 24%–42% annually)", "They pay you bonus cash", "They never need to be repaid", "They lower prices"], answer: 0, explanation: "High-interest revolving debt compounds rapidly against you." },
-              { q: "3. What is the smartest way to buy an expensive non-essential gadget?", options: ["Save in advance until you can pay in full", "Max out a high-interest loan", "Skip paying utility bills", "Borrow without a plan"], answer: 0, explanation: "Saving ahead avoids interest charges and debt stress." }
-            ]
-          },
-          {
-            monthTitle: "Month 6 Quiz: Financial Mastery Capstone",
-            questions: [
-              { q: "1. What is the primary purpose of an Emergency Fund?", options: ["Covering unexpected medical or urgent repair shocks without debt", "Buying concert tickets", "Investing in risky lotteries", "Paying for daily snacks"], answer: 0, explanation: "An emergency buffer protects your stability during sudden crises." },
-              { q: "2. In what order should you allocate monthly income?", options: ["Wants → Impulse Buys → Needs", "Needs & Savings first → Planned Wants last", "Random spending → Savings if anything remains", "Borrowing → Spending"], answer: 1, explanation: "Paying essential needs and savings first guarantees financial progress." },
-              { q: "3. How often should you review your budget and bank statements?", options: ["Once every 5 years", "Weekly or monthly to catch leaks and stay on target", "Never", "Only when your card declines"], answer: 1, explanation: "Regular check-ins keep spending aligned with your goals." }
-            ]
-          }
-        ]
-      },
-      household: {
-        title: "Practical Household Operations",
-        icon: "🏠",
-        examples: [
-          {
-            pill: "Month 1: Home Basics",
-            month: "Month 1: Kitchen & Fire Safety • Case Study 1",
-            heading: "Smothering a Cooking-Oil Pan Flare-Up Safely Without Panic",
-            situation: "While preparing dinner on a gas stove, Maya overheats cooking oil in a shallow frying pan. The moment she drops damp vegetables into the pan, the oil ignites into a 12-inch flame right beneath the kitchen exhaust hood.",
-            solution: "Remembering that pouring water onto burning oil causes explosive steam splatter that spreads fire across the kitchen, Maya keeps her composure: she immediately turns off the gas burner knob and slides a flat metal lid sideways across the pan. Within three seconds, starving the flame of oxygen extinguishes the fire completely with zero injury or damage."
-          },
-          {
-            pill: "Month 2: Maintenance",
-            month: "Month 2: Preventive Plumbing • Case Study 2",
-            heading: "Stopping a Under-Sink Pipe Drip Before Cabinet Wood Warps",
-            situation: "On a Sunday morning, Rohan notices water pooling beneath the kitchen sink because a rubber washer in the flexible inlet pipe has cracked.",
-            solution: "Instead of stuffing towels under the leak and ignoring it until Monday, Rohan reaches behind the basin, turns the local angle shut-off valve clockwise to stop water flow immediately, places a bucket underneath to catch residual drips, and calls a plumber with the exact pipe size—saving the wooden cabinet from swelling and rot."
-          },
-          {
-            pill: "Month 3: Utilities",
-            month: "Month 3: Energy Efficiency • Case Study 3",
-            heading: "Cutting a ₹5,200 Summer Electricity Bill by Nearly 25%",
-            situation: "Two roommates notice their monthly summer electricity bill has jumped to ₹5,200 because they keep the air conditioner set to 18°C all afternoon with thin curtains open to direct sunlight and desktop power strips running overnight.",
-            solution: "They raise the AC thermostat to 24°C (which reduces compressor energy draw by roughly 6% per degree), draw thick curtains during peak afternoon heat, and switch off idle appliance strips before sleeping—bringing the very next bill down to ₹3,950 without sacrificing comfort."
-          },
-          {
-            pill: "Month 4: Organization",
-            month: "Month 4: Laundry & Care • Case Study 4",
-            heading: "Preventing Color Bleeding & Shrinking on Laundry Day",
-            situation: "Doing laundry independently for the first time at a college hostel, Ananya is about to toss a brand-new dark red cotton sweatshirt into a warm wash cycle alongside her white formal shirts.",
-            solution: "Checking the garment care tags first, she separates dark colors from whites and washes the new red sweatshirt in cold water. Her white shirts remain crisp and bright, and the sweatshirt keeps its original fit without shrinking."
-          },
-          {
-            pill: "Month 5: Toolkits",
-            month: "Month 5: Basic Home Repairs • Case Study 5",
-            heading: "Fixing a Scraping Front Door in 3 Minutes With a Basic Toolkit",
-            situation: "The main entrance door begins scraping loudly against the floor tiles every time it opens because the top brass hinge screws have gradually worked loose.",
-            solution: "Using a standard Phillips screwdriver from a compact 5-piece home toolkit, Vikram tightens all four hinge screws firmly back into the frame—solving the issue in three minutes and avoiding a ₹500 handyman call-out charge."
-          },
-          {
-            pill: "Month 6: Lease & Living",
-            month: "Month 6: Tenant Readiness • Case Study 6",
-            heading: "Protecting a ₹20,000 Apartment Security Deposit on Move-In Day",
-            situation: "Moving into his first rented apartment, Siddharth notices a hairline crack in a bathroom tile, a scratched study desk, and a slightly stained curtain already present before he unpacks.",
-            solution: "Before moving a single box inside, he records a clear timestamped walkthrough video and emails photos of every pre-existing mark to the landlord on Day 1. Eleven months later when moving out, he receives 100% of his ₹20,000 security deposit back without any dispute."
-          }
-        ],
-        monthlyQuizzes: [
-          { monthTitle: "Month 1 Quiz: Home & Kitchen Safety", questions: [
-            { q: "1. What should you NEVER pour onto a grease or cooking-oil fire?", options: ["Baking soda", "Water", "A flat metal lid", "Salt"], answer: 1, explanation: "Water causes burning oil to splatter violently." },
-            { q: "2. Which way should pot handles face on a stove?", options: ["Sticking out over the walkway", "Turned inward away from the stove edge", "Over another lit burner", "Straight up"], answer: 1, explanation: "Inward handles prevent accidental knocks and burns." },
-            { q: "3. Why is basic home cooking a major financial advantage?", options: ["It is up to 70% cheaper and healthier than daily takeout", "It uses more electricity than a factory", "It takes 6 hours per meal", "It requires restaurant equipment"], answer: 0, explanation: "Cooking at home saves significant money and improves nutrition." }
-          ]},
-          { monthTitle: "Month 2 Quiz: Home Maintenance", questions: [
-            { q: "1. You spill water on a smooth tiled floor. What is the right action?", options: ["Wipe it dry immediately", "Leave it to evaporate", "Cover it with loose paper", "Walk away"], answer: 0, explanation: "Drying spills immediately prevents dangerous slip injuries." },
-            { q: "2. What does your home's MCB box control?", options: ["Water pressure", "Electrical circuits and overload protection", "Wi-Fi speed", "Gas cylinders"], answer: 1, explanation: "The Miniature Circuit Breaker (MCB) safely cuts electrical power." },
-            { q: "3. A tap is dripping steadily. What should you do?", options: ["Report/repair the worn washer early", "Force the handle with a hammer", "Leave it running", "Ignore it for months"], answer: 0, explanation: "Early repair saves hundreds of liters of water." }
-          ]},
-          { monthTitle: "Month 3 Quiz: Utilities & Energy", questions: [
-            { q: "1. What is the optimal energy-saving AC temperature setting?", options: ["16°C", "24°C", "30°C", "18°C with windows open"], answer: 1, explanation: "24°C balances comfort and ~24% energy savings." },
-            { q: "2. Leaving windows open while the AC runs:", options: ["Cools the neighborhood and spikes your electricity bill", "Saves power", "Cleans the filter", "Helps the compressor"], answer: 0, explanation: "Open windows force the AC compressor to run continuously." },
-            { q: "3. Switching off lights and fans when leaving a room:", options: ["Reduces monthly electricity waste immediately", "Damages the bulbs", "Has zero effect", "Increases voltage"], answer: 0, explanation: "Turning off unused appliances directly lowers energy consumption." }
-          ]},
-          { monthTitle: "Month 4 Quiz: Cleaning & Laundry", questions: [
-            { q: "1. Why should white clothes be washed separately from new dark/red garments?", options: ["To prevent color dye bleeding onto whites", "Because whites dissolve in water", "To make washing take longer", "No reason"], answer: 0, explanation: "Dark dyes bleed in the wash and stain white fabrics." },
-            { q: "2. You have 15 minutes to tidy a messy room. Where do you start?", options: ["Clear main surfaces and floor walkways first", "Shove trash under the bed", "Give up", "Move mess to another room"], answer: 0, explanation: "Clearing surfaces and walkways restores order quickly." },
-            { q: "3. Where do you check whether a jacket can be machine-washed?", options: ["The sewn-in fabric care tag", "The price barcode", "The zipper brand", "Nowhere"], answer: 0, explanation: "Garment care tags specify safe wash temperatures and drying rules." }
-          ]},
-          { monthTitle: "Month 5 Quiz: Basic Home Toolkit", questions: [
-            { q: "1. Before replacing a ceiling light fixture or inspecting an outlet, always:", options: ["Switch off power at the main MCB breaker", "Stand on a wet floor", "Use metal scissors", "Keep the switch on"], answer: 0, explanation: "Cutting power at the breaker prevents electric shock." },
-            { q: "2. Which tool tightens loose cabinet and door screws?", options: ["Screwdriver", "Paintbrush", "Measuring cup", "Rolling pin"], answer: 0, explanation: "A multi-bit screwdriver handles standard household screws." },
-            { q: "3. Why keep a flashlight in your home toolkit?", options: ["Safe visibility during power outages without open candle flames", "For decoration", "To replace batteries", "To measure walls"], answer: 0, explanation: "Flashlights eliminate fire hazards during blackouts." }
-          ]},
-          { monthTitle: "Month 6 Quiz: Independent Living Capstone", questions: [
-            { q: "1. How do you protect your security deposit when moving into a rented room?", options: ["Take timestamped photos of existing condition on move-in day", "Never read the lease", "Pay cash without a receipt", "Ignore damages"], answer: 0, explanation: "Timestamped move-in documentation proves pre-existing wear." },
-            { q: "2. What is a 'notice period' in a rental agreement?", options: ["How far in advance you must inform the landlord before moving out", "Free rent month", "Electricity bill due date", "Wi-Fi password"], answer: 0, explanation: "Notice periods prevent deposit forfeiture when vacating." },
-            { q: "3. True household independence relies on:", options: ["Preventive daily habits, safety awareness, and utility discipline", "Ignoring maintenance until things break", "Ordering takeout every meal", "Leaving bills unread"], answer: 0, explanation: "Consistent preventive routines keep any home safe and affordable." }
-          ]}
-        ]
-      },
-      time: {
-        title: "Time and Energy Management",
-        icon: "⏰",
-        examples: [
-          {
-            pill: "Month 1: Prioritization",
-            month: "Month 1: Prioritization • Case Study 1",
-            heading: "Choosing Tomorrow's Graded Essay Over Desk Organizing",
-            situation: "At 5:30 PM on a Wednesday, Dev faces three options: a 1,000-word history essay due at 8:00 AM tomorrow, a messy bookshelf he has been wanting to color-code, and forty unread group chat messages.",
-            solution: "Applying the Urgent/Important Priority Matrix, Dev silences his phone and tackles the high-urgency, high-impact history essay immediately while his afternoon mental energy is still sharp. He finishes a strong draft by 7:15 PM, eats dinner relaxed, and saves bookshelf organizing for Saturday morning."
-          },
-          {
-            pill: "Month 2: Anti-Procrastination",
-            month: "Month 2: Beating Procrastination • Case Study 2",
-            heading: "Overcoming Paralysis on a 10-Page Science Project With a 5-Minute Step",
-            situation: "Neha puts off her 10-page environmental science report for four straight days because staring at a blank document feels overwhelming.",
-            solution: "Instead of forcing herself to 'finish the whole report,' she sets a 5-minute timer with one tiny goal: type four section headings and three rough bullet points. Once the headings appear on screen, mental resistance vanishes and she naturally keeps writing for 45 productive minutes."
-          },
-          {
-            pill: "Month 3: Focus Blocks",
-            month: "Month 3: Deep Focus • Case Study 3",
-            heading: "Cutting Physics Homework Time in Half With 45/10 Focus Cycles",
-            situation: "Keeping his smartphone face-up next to his notebook, Sam glances at notifications every three minutes—stretching a 50-minute physics problem set into nearly three exhausting hours.",
-            solution: "Sam puts his phone on silent in another room and runs two 45-minute uninterrupted focus blocks separated by a 10-minute screen-free stretch break. Without constant context switching, he solves every problem accurately in 90 minutes flat."
-          },
-          {
-            pill: "Month 4: Energy Pacing",
-            month: "Month 4: Biological Energy • Case Study 4",
-            heading: "Choosing 7.5 Hours of Sleep Over 2:30 AM Exam Cramming",
-            situation: "The night before a major mathematics exam, Tara debates staying awake until 2:30 AM to re-read every chapter one more time.",
-            solution: "Recognizing that sleep is when the brain consolidates formulas into long-term memory, she wraps up revision at 10:15 PM, gets 7.5 hours of uninterrupted sleep, and wakes up alert enough to spot tricky multi-step algebra shortcuts during the exam."
-          },
-          {
-            pill: "Month 5: Weekly Planning",
-            month: "Month 5: Buffer Time • Case Study 5",
-            heading: "Absorbing a Surprise Group Presentation Using a Weekly Buffer Block",
-            situation: "On Tuesday afternoon, a teacher assigns a graded group slide deck due Friday—threatening to derail Tanya's existing exam study timetable.",
-            solution: "Because Tanya only scheduled 80% of her week during her Sunday review and deliberately left a 2-hour 'Catch-Up Buffer' on Thursday evening, she slots the group slides straight into that open block without losing sleep or falling behind."
-          },
-          {
-            pill: "Month 6: Mastery",
-            month: "Month 6: Sustainable Execution • Case Study 6",
-            heading: "Balancing Final Exams, Athletics & Music Without Burnout",
-            situation: "During peak exam season, Kabir wants to maintain his morning football practice and guitar sessions alongside rigorous daily study targets.",
-            solution: "By scheduling his hardest analytical subjects during his peak morning focus window, placing football practice at 5:00 PM as an energy reset, and protecting a consistent bedtime, he achieves his highest grades of the year with steady energy."
-          }
-        ],
-        monthlyQuizzes: [
-          { monthTitle: "Month 1 Quiz: Prioritization", questions: [
-            { q: "1. Which task deserves top priority at 5:00 PM?", options: ["An assignment due tomorrow morning", "Rearranging desk pens", "Scrolling social reels", "Watching trailers"], answer: 0, explanation: "Urgent, high-impact deadlines always come first." },
-            { q: "2. Why is clock management alone incomplete?", options: ["Because mental energy fluctuates—hard tasks need peak energy hours", "Because clocks are inaccurate", "Because sleep doesn't matter", "It isn't"], answer: 0, explanation: "Matching hard tasks to high-energy windows maximizes output." },
-            { q: "3. When is the best time to write tomorrow's Top 3 priorities?", options: ["The evening before", "Never", "At midnight", "Next week"], answer: 0, explanation: "Planning the night before eliminates morning decision fatigue." }
-          ]},
-          { monthTitle: "Month 2 Quiz: Beating Procrastination", questions: [
-            { q: "1. What is the main psychological cause of procrastination?", options: ["Overwhelm from tasks feeling too large or vague", "Too much organization", "Sleeping 8 hours", "Having a checklist"], answer: 0, explanation: "Breaking big tasks into tiny steps removes overwhelm." },
-            { q: "2. How does the 5-Minute Rule work?", options: ["Commit to just 5 minutes of a starter micro-step to build momentum", "Work only 5 minutes a week", "Take 5-hour breaks", "Wait 5 days"], answer: 0, explanation: "Starting is the hardest part; 5 minutes triggers momentum." },
-            { q: "3. Which goal is easiest to start immediately?", options: ["Write 3 bullet points for the intro paragraph", "Write an award-winning book", "Master all of history", "Study everything"], answer: 0, explanation: "Specific, small actions are effortless to begin." }
-          ]},
-          { monthTitle: "Month 3 Quiz: Focus Cycles", questions: [
-            { q: "1. What happens when you check notifications every few minutes while studying?", options: ["Context switching destroys deep focus and doubles task time", "You learn faster", "Memory improves", "Nothing"], answer: 0, explanation: "Regaining deep focus after a distraction takes several minutes." },
-            { q: "2. In a 45/10 focus cycle, what should you do during the 10-minute break?", options: ["Stretch, hydrate, and rest your eyes away from screens", "Scroll short videos", "Panic", "Skip the break"], answer: 0, explanation: "Screen-free recovery restores cognitive sharpness." },
-            { q: "3. Single-tasking vs. Multitasking:", options: ["Single-tasking produces higher accuracy and faster completion", "Multitasking is always better", "They are identical", "Neither works"], answer: 0, explanation: "Focused single-tasking beats divided attention." }
-          ]},
-          { monthTitle: "Month 4 Quiz: Energy Pacing", questions: [
-            { q: "1. Why does sleep improve exam performance?", options: ["Sleep consolidates memory and restores neural energy", "It wastes study hours", "It erases formulas", "Only athletes need sleep"], answer: 0, explanation: "Memory consolidation happens during quality sleep." },
-            { q: "2. What does managing your energy mean?", options: ["Balancing focused work, movement, nutrition, and rest", "Working nonstop", "Ignoring fatigue", "Avoiding effort"], answer: 0, explanation: "Sustainable output requires deliberate recovery." },
-            { q: "3. After 90 minutes of intense problem-solving, you feel foggy. Best move?", options: ["Take a 10-minute walk and drink water", "Drink 4 sugary sodas", "Force 3 more hours", "Quit the subject"], answer: 0, explanation: "Physical movement and hydration quickly refresh brain energy." }
-          ]},
-          { monthTitle: "Month 5 Quiz: Weekly Planning", questions: [
-            { q: "1. Why leave 20% of your weekly schedule unscheduled as buffer time?", options: ["To absorb unexpected delays without derailing your week", "Because you have nothing to do", "To forget deadlines", "No reason"], answer: 0, explanation: "Buffer blocks keep schedules realistic and resilient." },
-            { q: "2. What is 'time-blocking'?", options: ["Assigning specific calendar blocks to priority tasks", "Blocking friends", "Turning off clocks", "Guessing"], answer: 0, explanation: "Time-blocking turns intentions into scheduled commitments." },
-            { q: "3. A 15-minute Sunday review helps you:", options: ["Spot upcoming deadlines early and balance workload", "Forget homework", "Add stress", "Waste time"], answer: 0, explanation: "Weekly reviews prevent last-minute surprises." }
-          ]},
-          { monthTitle: "Month 6 Quiz: Time & Energy Mastery Capstone", questions: [
-            { q: "1. Sustainable high performance comes from:", options: ["Clear priorities + distraction-free focus + consistent rest", "All-nighters", "Constant multitasking", "Waiting for motivation"], answer: 0, explanation: "Systems beat willpower every time." },
-            { q: "2. When facing three deadlines, you should:", options: ["Rank by deadline/impact and execute sequentially", "Do all three simultaneously", "Ignore them", "Start the easiest busywork"], answer: 0, explanation: "Sequential prioritization ensures timely completion." },
-            { q: "3. True productivity is measured by:", options: ["Meaningful progress on priorities while preserving health", "Hours spent staring at a screen", "Number of open tabs", "Exhaustion"], answer: 0, explanation: "Results and sustainability define real productivity." }
-          ]}
-        ]
-      },
-      media: {
-        title: "Media Literacy",
-        icon: "📰",
-        examples: [
-          {
-            pill: "Month 1: Fact-Checking",
-            month: "Month 1: Lateral Reading • Case Study 1",
-            heading: "Verifying a Viral WhatsApp 'All Schools Closed Tomorrow' Forward",
-            situation: "At 9:30 PM, a forwarded message circulates rapidly across student groups claiming all schools in the city are closed tomorrow due to weather, decorated with urgent red siren emojis but linking zero official government notice.",
-            solution: "Instead of blindly forwarding it or skipping exam prep, Priya practices Lateral Reading: she opens a new browser tab, checks the official state education department website and two established local newspapers, sees no closure order exists, and alerts her study group so nobody misses morning classes."
-          },
-          {
-            pill: "Month 2: Hidden Ads",
-            month: "Month 2: Influencer Sponsorships • Case Study 2",
-            heading: "Spotting an Undisclosed Skincare Promotion Inside a Casual Vlog",
-            situation: "A lifestyle creator casually claims a ₹2,200 face serum 'cleared my skin in 48 hours' while pinning a personalized 15% discount code in the top comment.",
-            solution: "Recognizing the affiliate referral code means the creator earns a commission on every bottle sold, Ananya searches independent dermatological ingredient reviews before spending money—discovering a standard ₹350 pharmacy moisturizer offers the exact same active ingredient."
-          },
-          {
-            pill: "Month 3: Visual Forensics",
-            month: "Month 3: Image Verification • Case Study 3",
-            heading: "Uncovering a Recycled 5-Year-Old Flood Photo Shared as Breaking News",
-            situation: "During a routine monsoon shower, a viral social post shares a dramatic photo of cars submerged underwater with the caption 'Happening right now on Main Highway!'",
-            solution: "Running a quick reverse-image search reveals the exact photograph was published five years earlier during a cyclone in another state—preventing unnecessary family panic and stopping false traffic rumors."
-          },
-          {
-            pill: "Month 4: Algorithms",
-            month: "Month 4: Echo Chambers • Case Study 4",
-            heading: "Breaking Out of a One-Sided Recommendation Feed Bubble",
-            situation: "After watching two sensational videos on a controversial science topic, Arjun notices his entire video feed now exclusively recommends extreme, one-sided commentary.",
-            solution: "Understanding that algorithms optimize for watch time rather than balance, he deliberately searches peer-reviewed summaries and reads multiple perspectives to form an evidence-backed conclusion."
-          },
-          {
-            pill: "Month 5: Digital Privacy",
-            month: "Month 5: Data Protection • Case Study 5",
-            heading: "Refusing a 'Free Flagship Phone Giveaway' Data-Harvesting Form",
-            situation: "An unverified social page asks users to comment and fill out a form with their full home address, date of birth, school name, and phone number to 'claim a guaranteed giveaway prize.'",
-            solution: "Recognizing classic personal data harvesting, Meera refuses to enter her personal information, protecting herself and her family from targeted spam calls and identity impersonation."
-          },
-          {
-            pill: "Month 6: Mastery",
-            month: "Month 6: Digital Citizenship • Case Study 6",
-            heading: "Correcting a False Medical Cure Rumor in a Family Chat Respectfully",
-            situation: "An elderly relative forwards an unverified post claiming drinking raw lemon-salt water cures serious infections without medicine.",
-            solution: "Rather than mocking anyone, Rohan shares a polite message linking the official public health advisory explaining why medical evaluation is essential—protecting loved ones with empathy and facts."
-          }
-        ],
-        monthlyQuizzes: [
-          { monthTitle: "Month 1 Quiz: Lateral Reading", questions: [
-            { q: "1. What is 'Lateral Reading'?", options: ["Opening new tabs to verify a claim across independent, reputable sources", "Reading sideways", "Trusting the post's own comments", "Counting likes"], answer: 0, explanation: "Lateral reading verifies credibility outside the original post." },
-            { q: "2. High likes and shares on a social post prove:", options: ["Nothing about factual accuracy—only emotional engagement", "100% scientific truth", "Official approval", "Expert review"], answer: 0, explanation: "Sensational misinformation often gets high engagement." },
-            { q: "3. Before forwarding urgent breaking news, you should:", options: ["Verify it with at least two credible news or official sources", "Forward immediately", "Add exclamation marks", "Assume it's real"], answer: 0, explanation: "Verification stops the spread of rumors." }
-          ]},
-          { monthTitle: "Month 2 Quiz: Hidden Sponsorships", questions: [
-            { q: "1. Which clue suggests an influencer review might be sponsored?", options: ["A personal affiliate discount code and pinned purchase link", "Balanced pros and cons", "No brand mention", "Library citation"], answer: 0, explanation: "Affiliate codes earn creators commission on sales." },
-            { q: "2. Should you rely solely on one creator's praise before buying?", options: ["No—compare independent user and expert reviews", "Yes always", "Only if they have millions of followers", "Only at night"], answer: 0, explanation: "Independent reviews give balanced reality." },
-            { q: "3. Why do brands pay influencers for casual-style videos?", options: ["Friendly recommendations feel less like traditional ads", "Because TV doesn't exist", "By accident", "For free"], answer: 0, explanation: "Native influencer marketing blends ads into entertainment." }
-          ]},
-          { monthTitle: "Month 3 Quiz: Visual Verification", questions: [
-            { q: "1. How can you check where a suspicious online photo originated?", options: ["Reverse-image search", "Zooming in on pixels", "Reading angry comments", "Guessing"], answer: 0, explanation: "Reverse search finds the earliest upload and true context." },
-            { q: "2. Out-of-context media occurs when:", options: ["A real photo from another time or place is given a false new caption", "A camera lens is dirty", "A photo is black and white", "It is printed"], answer: 0, explanation: "Recycling real images with false captions is a common tactic." },
-            { q: "3. When viewing dramatic viral video clips, always check:", options: ["Date, location, original uploader, and full unedited context", "Only the background music", "Only the thumbnail", "Nothing"], answer: 0, explanation: "Short clips can distort what happened before or after." }
-          ]},
-          { monthTitle: "Month 4 Quiz: Algorithms & Bias", questions: [
-            { q: "1. How do social media algorithms choose what you see next?", options: ["They amplify content similar to what you pause on, like, or argue with", "Randomly", "By textbook order", "By alphabetical order"], answer: 0, explanation: "Algorithms optimize for watch time and engagement." },
-            { q: "2. What is an 'echo chamber'?", options: ["An environment where you only see opinions reinforcing what you already believe", "A music studio", "A library", "A radio station"], answer: 0, explanation: "Echo chambers narrow perspective unless you seek diverse sources." },
-            { q: "3. Two articles disagree on an event. Best way to evaluate them?", options: ["Compare primary evidence, data, and cited experts", "Pick the angrier headline", "Pick the shorter one", "Ignore evidence"], answer: 0, explanation: "Primary evidence separates facts from spin." }
-          ]},
-          { monthTitle: "Month 5 Quiz: Digital Privacy", questions: [
-            { q: "1. Which information should NEVER be shared in public comments or giveaways?", options: ["Home address, phone number, and ID details", "Favorite color", "Favorite book", "Favorite sport"], answer: 0, explanation: "Personal identifiable information creates safety and fraud risks." },
-            { q: "2. Why do fake giveaways ask for your phone number and address?", options: ["To harvest and sell personal data or send phishing scams", "To mail free gold", "For school attendance", "No reason"], answer: 0, explanation: "Data harvesting is a major privacy threat." },
-            { q: "3. Once personal info is posted publicly online:", options: ["It can be screenshotted and copied permanently", "It vanishes in 5 seconds", "Only friends see it", "It is encrypted"], answer: 0, explanation: "Assume anything posted publicly is permanent." }
-          ]},
-          { monthTitle: "Month 6 Quiz: Media Literacy Capstone", questions: [
-            { q: "1. A media-literate citizen always asks:", options: ["Who created this, what is their motive, and what evidence backs it?", "How many likes does it have?", "Is it viral?", "Does it make me angry?"], answer: 0, explanation: "Source, motive, and evidence are the core pillars of media literacy." },
-            { q: "2. Stopping misinformation starts with:", options: ["Pausing to verify before sharing", "Forwarding everything fast", "Commenting angrily", "Turning off critical thinking"], answer: 0, explanation: "Individual verification breaks viral rumor chains." },
-            { q: "3. Credible journalism relies on:", options: ["Named sources, verifiable evidence, and transparent corrections", "Anonymous rumors", "Clickbait headlines", "Secret ads"], answer: 0, explanation: "Accountability and evidence define reliable reporting." }
-          ]}
-        ]
-      },
-      mental: {
-        title: "Mental Health, Stress & Confidence",
-        icon: "🧠",
-        examples: [
-          {
-            pill: "Month 1: Confidence",
-            month: "Month 1: Authentic Confidence • Case Study 1",
-            heading: "Recovering Calmly After Losing Your Place During a School Speech",
-            situation: "Halfway through presenting a project in front of 120 students and teachers, Kabir's mind goes blank and he stumbles over a key statistic.",
-            solution: "Instead of panicking or apologizing repeatedly, he takes a composed two-second breath, glances at his cue card, says 'Let me state that figure clearly,' and finishes his conclusion with steady eye contact—earning warm applause for his poise."
-          },
-          {
-            pill: "Month 2: Stress Reset",
-            month: "Month 2: Nervous System Reset • Case Study 2",
-            heading: "Using Physiological Sighs 3 Minutes Before a Tough Final Exam",
-            situation: "Sitting at her exam desk before papers are handed out, Riya feels her heart pounding rapidly and her thoughts racing.",
-            solution: "She performs three physiological sighs (two quick inhales through the nose followed by one long, slow exhale through the mouth). Within 60 seconds, her heart rate slows noticeably and she reads the first question calmly."
-          },
-          {
-            pill: "Month 3: Feedback",
-            month: "Month 3: Handling Critique • Case Study 3",
-            heading: "Turning Tough Mentor Feedback Into a Winning Pitch Deck",
-            situation: "After practicing his competition pitch, a mentor points out that three slides are overly crowded and confusing.",
-            solution: "Separating his personal self-worth from his draft slides, Arjun thanks the mentor, strips out clutter, replaces text walls with clear visual charts, and delivers a far stronger presentation on competition day."
-          },
-          {
-            pill: "Month 4: Boundaries",
-            month: "Month 4: Healthy Boundaries • Case Study 4",
-            heading: "Politely Declining Extra Favor Requests the Night Before a Test",
-            situation: "At 8:00 PM the night before her chemistry test, a friend asks Neha to format a 15-page group document from scratch.",
-            solution: "Instead of saying yes out of guilt and ruining her own exam prep, Neha replies warmly: 'I can't take this on tonight because I'm reviewing for tomorrow's chemistry test, but I can help check it tomorrow afternoon.' Her friend respects her honesty immediately."
-          },
-          {
-            pill: "Month 5: Reframing",
-            month: "Month 5: Cognitive Reframing • Case Study 5",
-            heading: "Reframing a 5/10 Mock Test Score Into a Targeted Study Roadmap",
-            situation: "Scoring 5 out of 10 on a practice quiz a week before finals tempts Dev to think 'I am hopeless at this subject.'",
-            solution: "Using cognitive reframing, he replaces that permanent label with an accurate statement: 'This mock test just showed me the exact 5 concepts to master this week.' He reviews those five topics and scores 9/10 on the real exam."
-          },
-          {
-            pill: "Month 6: Mastery",
-            month: "Month 6: Emotional Resilience • Case Study 6",
-            heading: "Leading a Team Through Last-Minute Technical Glitches With Composure",
-            situation: "Minutes before a live demonstration, a projector cable fails and team members begin blaming each other.",
-            solution: "Applying grounding breaths, calm communication, and solution-focused problem solving, Maya rallies the team to switch to backup laptop mode smoothly—turning a potential meltdown into a standout performance."
-          }
-        ],
-        monthlyQuizzes: [
-          { monthTitle: "Month 1 Quiz: Authentic Confidence", questions: [
-            { q: "1. What does authentic self-confidence mean?", options: ["Trusting you can try, adapt, and learn even when nervous", "Never feeling scared", "Being louder than everyone", "Never making mistakes"], answer: 0, explanation: "Confidence is self-trust through action, not perfection." },
-            { q: "2. What is the best way to reduce public speaking nerves?", options: ["Practice out loud beforehand and breathe slowly", "Skip the presentation", "Read silently", "Compare yourself to others"], answer: 0, explanation: "Preparation converts nervous energy into poise." },
-            { q: "3. If you misstate a word during a speech, you should:", options: ["Pause, correct yourself calmly, and continue", "Walk off stage", "Blame the audience", "Stop talking"], answer: 0, explanation: "Calm recovery demonstrates strong composure." }
-          ]},
-          { monthTitle: "Month 2 Quiz: Stress Regulation", questions: [
-            { q: "1. Which breathing pattern rapidly calms a racing nervous system?", options: ["Two quick inhales followed by a long, slow exhale", "Holding your breath for 2 minutes", "Fast shallow panting", "None"], answer: 0, explanation: "Extended exhales activate the parasympathetic calming response." },
-            { q: "2. When overwhelmed by 6 tasks at once, the best first step is:", options: ["Write them down and focus on one small step at a time", "Panic and try all 6 simultaneously", "Ignore all deadlines", "Add more tasks"], answer: 0, explanation: "Externalizing tasks reduces cognitive overload." },
-            { q: "3. Feeling nervous before a big event means:", options: ["Your body is mobilizing energy to perform—totally normal", "You are doomed to fail", "You must quit", "Something is wrong with you"], answer: 0, explanation: "Pre-performance adrenaline is normal and helpful when channeled." }
-          ]},
-          { monthTitle: "Month 3 Quiz: Handling Feedback", questions: [
-            { q: "1. How should you view constructive feedback on your work?", options: ["As helpful coaching to improve your work, not a personal attack", "As an insult", "As a reason to quit", "Ignore it completely"], answer: 0, explanation: "Separating self-worth from drafts accelerates growth." },
-            { q: "2. What is the best question to ask after receiving critique?", options: ["'Which specific change will make this project stronger?'", "'Why do they hate me?'", "'How can I make excuses?'", "Nothing"], answer: 0, explanation: "Actionable focus turns critique into progress." },
-            { q: "3. People who grow fastest:", options: ["Seek feedback early and iterate", "Hide their work forever", "Argue with every suggestion", "Avoid challenges"], answer: 0, explanation: "Early feedback prevents wasted effort." }
-          ]},
-          { monthTitle: "Month 4 Quiz: Healthy Boundaries", questions: [
-            { q: "1. Saying 'No' politely when overloaded:", options: ["Protects your mental energy and builds mutual respect", "Is always rude", "Destroys friendships", "Shows weakness"], answer: 0, explanation: "Clear boundaries prevent resentment and burnout." },
-            { q: "2. Which response sets a clear, respectful boundary?", options: ["'I can't take that on today because I'm finishing my own deadline.'", "'Fine, I'll ruin my sleep for you.'", "Ignoring them forever", "Yelling"], answer: 0, explanation: "Polite firmness communicates limits clearly." },
-            { q: "3. Overcommitting to every request leads to:", options: ["Burnout and broken promises", "Infinite energy", "Better grades", "Less stress"], answer: 0, explanation: "Knowing your bandwidth keeps commitments reliable." }
-          ]},
-          { monthTitle: "Month 5 Quiz: Cognitive Reframing", questions: [
-            { q: "1. Reframing 'I failed this chapter' into 'I need a new study method for this chapter':", options: ["Keeps setbacks temporary and solvable", "Ignores reality", "Is dishonest", "Wastes time"], answer: 0, explanation: "Growth-oriented self-talk drives problem solving." },
-            { q: "2. 'All-or-nothing' thinking means:", options: ["Believing one small mistake ruins everything", "Balanced evaluation", "Calm planning", "Patience"], answer: 0, explanation: "Recognizing partial progress prevents discouragement." },
-            { q: "3. Comparing your behind-the-scenes effort to someone else's highlight reel:", options: ["Creates unfair anxiety and distorts reality", "Helps you focus", "Is always accurate", "Improves sleep"], answer: 0, explanation: "Compare yourself to your own progress yesterday." }
-          ]},
-          { monthTitle: "Month 6 Quiz: Resilience Capstone", questions: [
-            { q: "1. Emotional resilience is:", options: ["The ability to recover, adapt, and grow after setbacks", "Never feeling sad or stressed", "Avoiding all risks", "Ignoring emotions"], answer: 0, explanation: "Resilience is adaptability under pressure." },
-            { q: "2. Combining preparation, breathing resets, and boundaries gives you:", options: ["Steady confidence across school, work, and life", "Zero challenges", "Perfection", "Luck"], answer: 0, explanation: "Practical mental habits create lasting composure." },
-            { q: "3. The best time to practice stress-management habits is:", options: ["Daily, so they are automatic during high-pressure moments", "Only once a year", "Never", "After burnout"], answer: 0, explanation: "Daily practice makes calm responses effortless." }
-          ]}
-        ]
-      },
-      skillcraft: {
-        title: "SkillCraft (Art & Culture Appreciation)",
-        icon: "🎭",
-        examples: [
-          {
-            pill: "Month 1: Visual Eye",
-            month: "Month 1: Visual Observation • Case Study 1",
-            heading: "Decoding Warm Candlelight vs. Cool Shadow Contrast in Classic Painting",
-            situation: "Visiting an art gallery, students walk past a dark 17th-century painting in two seconds assuming 'nothing much is happening.'",
-            solution: "Slowing down to apply SkillCraft observation, Ananya notices how the artist surrounded the subject's warm golden-lit hands with deep cool blue shadows—creating immediate visual contrast that guides the viewer's eye straight to the human emotion of the scene."
-          },
-          {
-            pill: "Month 2: Composition",
-            month: "Month 2: Framing & Balance • Case Study 2",
-            heading: "Using the Rule of Thirds & Leading Lines in Architectural Photography",
-            situation: "Taking travel photos of a historic monument, Rohan initially places the tower dead-center in every frame, making his shots look flat and static.",
-            solution: "Shifting the tower onto the right vertical third line and using a stone pathway in the foreground as a leading line adds instant depth, scale, and visual movement."
-          },
-          {
-            pill: "Month 3: Architecture",
-            month: "Month 3: Built Heritage • Case Study 3",
-            heading: "Reading Climate & Water Engineering in Traditional Indian Stepwells",
-            situation: "Exploring Rani ki Vav in Gujarat, visitors admire the intricate stone sculptures carved seven stories underground.",
-            solution: "Looking through an architectural lens reveals that stepwells were also ingenious civic engineering: harvesting seasonal monsoon rainwater while dropping air temperatures by 5°C–6°C at the bottom during scorching summers."
-          },
-          {
-            pill: "Month 4: Cinema Craft",
-            month: "Month 4: Film & Sound • Case Study 4",
-            heading: "Watching a Suspense Film Scene With the Audio Muted",
-            situation: "Analyzing how a filmmaker creates tension in a courtroom drama without relying on dialogue.",
-            solution: "Watching the scene once with sound muted reveals how low-angle camera shots make one character appear dominant while tight close-ups and shrinking negative space convey mounting pressure."
-          },
-          {
-            pill: "Month 5: Living Crafts",
-            month: "Month 5: Cultural Traditions • Case Study 5",
-            heading: "Appreciating Natural Indigo Chemistry & Hand-Block Alignment in Ajrakh",
-            situation: "Examining a hand-printed Ajrakh textile shawl at a craft exhibition.",
-            solution: "Understanding the 16-stage process—using carved teakwood blocks, natural indigo, madder root, and river water—transforms a piece of cloth into a living archive of regional geometry and ecological science."
-          },
-          {
-            pill: "Month 6: Mastery",
-            month: "Month 6: Creative Fluency • Case Study 6",
-            heading: "Designing Clean, High-Impact Presentation Slides Using Visual Hierarchy",
-            situation: "Preparing final slides for a national innovation pitch where judges only have 30 seconds to grasp each slide.",
-            solution: "Applying clean negative space, strong typography contrast, and a single focal visual per slide makes the team's presentation effortless to read and memorable."
-          }
-        ],
-        monthlyQuizzes: [
-          { monthTitle: "Month 1 Quiz: Visual Observation", questions: [
-            { q: "1. How do warm colors (reds, oranges) behave visually compared to cool colors (blues, greens)?", options: ["Warm colors pull energy and attention forward; cool colors create depth or calm", "Colors have zero visual effect", "Cool colors are always brighter", "They look identical"], answer: 0, explanation: "Color temperature guides viewer focus and mood." },
-            { q: "2. Why do artists use strong light-and-shadow contrast?", options: ["To highlight the focal point and create emotional drama", "Because they ran out of paint", "To hide the canvas", "By mistake"], answer: 0, explanation: "Contrast directs the human eye immediately." },
-            { q: "3. Appreciating art begins with:", options: ["Slowing down to observe composition, light, and cultural context", "Walking past in 1 second", "Touching paintings", "Ignoring history"], answer: 0, explanation: "Deliberate observation reveals hidden craft." }
-          ]},
-          { monthTitle: "Month 2 Quiz: Composition & Framing", questions: [
-            { q: "1. What does the 'Rule of Thirds' recommend?", options: ["Placing key subjects along off-center grid intersections for natural balance", "Putting everything in the exact dead center", "Using only 3 colors", "Cropping out subjects"], answer: 0, explanation: "Off-center placement creates dynamic visual flow." },
-            { q: "2. What are 'leading lines' in photography and painting?", options: ["Roads, rivers, or architectural lines that guide the viewer's eye toward the subject", "Pencil eraser marks", "Frame borders", "Random scribbles"], answer: 0, explanation: "Leading lines pull attention through the image." },
-            { q: "3. Empty 'negative space' around a subject often conveys:", options: ["Calm, scale, or focus on the subject", "An unfinished image", "A mistake", "Clutter"], answer: 0, explanation: "Negative space prevents visual overcrowding." }
-          ]},
-          { monthTitle: "Month 3 Quiz: Architecture & Design", questions: [
-            { q: "1. What does 'Form follows Function' mean in architecture?", options: ["A building's design should be shaped by its practical purpose and climate", "Beauty never matters", "All buildings look identical", "Engineering is optional"], answer: 0, explanation: "Great architecture unites practical function with aesthetic harmony." },
-            { q: "2. Traditional stepwells and courtyards were designed to:", options: ["Harvest water and naturally cool living spaces in warm climates", "Waste stone", "Block sunlight completely", "Serve no purpose"], answer: 0, explanation: "Historical architecture solved environmental challenges ingeniously." },
-            { q: "3. Noticing symmetry, materials, and sunlight on local buildings builds:", options: ["Spatial and cultural awareness", "Nothing", "Confusion", "Fatigue"], answer: 0, explanation: "Built environments reflect human history and engineering." }
-          ]},
-          { monthTitle: "Month 4 Quiz: Cinema & Storytelling", questions: [
-            { q: "1. Shooting a character from a 'low angle' (looking upward) makes them look:", options: ["Powerful, heroic, or imposing", "Tiny and helpless", "Invisible", "Blurry"], answer: 0, explanation: "Low camera angles convey strength and authority." },
-            { q: "2. How does a film's background score affect viewers?", options: ["Tempo and harmony subtly shape suspense, joy, or tension", "It has no effect", "It replaces actors", "It only fills silence"], answer: 0, explanation: "Music guides emotional pacing subconsciously." },
-            { q: "3. Watching a movie scene with the sound muted helps you notice:", options: ["Camera framing, lighting, and visual acting", "Dialogue", "Sound effects", "Nothing"], answer: 0, explanation: "Muting isolates visual storytelling choices." }
-          ]},
-          { monthTitle: "Month 5 Quiz: Cultural Heritage & Crafts", questions: [
-            { q: "1. Traditional handloom textiles and pottery preserve:", options: ["Generations of regional mathematics, ecology, and cultural storytelling", "Plastic waste", "Machine errors", "Nothing"], answer: 0, explanation: "Living crafts embody centuries of heritage and skill." },
-            { q: "2. Natural dyes in traditional textiles are derived from:", options: ["Plants, minerals, and organic ingredients like indigo and madder", "Synthetic motor oil", "Plastic", "Neon paint"], answer: 0, explanation: "Natural dye chemistry connects craft to local ecology." },
-            { q: "3. Supporting local artisans helps:", options: ["Keep endangered cultural skills and sustainable livelihoods alive", "Erase history", "Reduce creativity", "Standardize everything"], answer: 0, explanation: "Cultural patronage sustains living traditions." }
-          ]},
-          { monthTitle: "Month 6 Quiz: SkillCraft Mastery Capstone", questions: [
-            { q: "1. How does SkillCraft improve everyday work like presentations or photography?", options: ["You apply contrast, alignment, hierarchy, and clean negative space", "You add 20 clashing fonts", "You crowd every corner", "It doesn't"], answer: 0, explanation: "Visual principles elevate communication in every field." },
-            { q: "2. True cultural appreciation requires:", options: ["Curiosity, historical context, and careful observation", "Rushing through landmarks", "Judging without understanding", "Ignoring craft"], answer: 0, explanation: "Context turns objects into meaningful human stories." },
-            { q: "3. Great art and design succeed when:", options: ["Craft, emotion, and human purpose work together", "They are expensive only", "They copy trends blindly", "They ignore the viewer"], answer: 0, explanation: "Intentional craft creates lasting impact." }
-          ]}
-        ]
+    function getDailyCount() {
+      const today = new Date().toDateString();
+      if (localStorage.getItem("skillbridge_date") !== today) {
+        localStorage.setItem("skillbridge_date", today);
+        localStorage.setItem("skillbridge_daily_count", "0");
+        return 0;
       }
-    };
-
-    let activeTopicKey = null;
-    let activeExampleMonthIdx = 0;
-    let activeMonthIdx = 0;
-    let qIndex = 0;
-    let score = 0;
-
-    function getUnlockedMonth(topicKey) {
-      return parseInt(localStorage.getItem(`skillbridge_unlocked_${topicKey}`) || "0", 10);
-    }
-
-    function unlockNextMonth(topicKey, completedMonthIdx) {
-      const currentUnlocked = getUnlockedMonth(topicKey);
-      if (completedMonthIdx + 1 > currentUnlocked && completedMonthIdx + 1 < 6) {
-        localStorage.setItem(`skillbridge_unlocked_${topicKey}`, String(completedMonthIdx + 1));
-      }
+      return parseInt(localStorage.getItem("skillbridge_daily_count") || "0", 10);
     }
 
     function updateHeaderPlanBadge() {
@@ -766,252 +225,1423 @@
         pill.innerText = "★ Premium Active";
         pill.classList.add("premium");
       } else {
-        const today = new Date().toDateString();
-        const savedDate = localStorage.getItem("skillbridge_date");
-        const count = savedDate === today ? parseInt(localStorage.getItem("skillbridge_daily_count") || "0", 10) : 0;
-        const left = Math.max(0, 5 - count);
+        const left = Math.max(0, 5 - getDailyCount());
         pill.innerText = `Free (${left}/5 left today)`;
       }
     }
 
-    function buildHubLists() {
-      const exList = document.getElementById("examples-list");
-      const qzList = document.getElementById("quizzes-list");
-      exList.innerHTML = "";
-      qzList.innerHTML = "";
-
-      Object.keys(topicsData).forEach(key => {
-        const item = topicsData[key];
-        const unlocked = getUnlockedMonth(key) + 1;
-
-        const exBtn = document.createElement("button");
-        exBtn.className = "list-item-btn";
-        exBtn.onclick = () => openExamples(key);
-        exBtn.innerHTML = `
-          <div class="list-item-left">
-            <span class="list-item-icon">${item.icon}</span>
-            <span class="list-item-title">${item.title}</span>
-          </div>
-          <span class="list-item-arrow">6 Case Studies →</span>
-        `;
-        exList.appendChild(exBtn);
-
-        const qzBtn = document.createElement("button");
-        qzBtn.className = "list-item-btn";
-        qzBtn.onclick = () => openMonthQuizSelector(key);
-        qzBtn.innerHTML = `
-          <div class="list-item-left">
-            <span class="list-item-icon">${item.icon}</span>
-            <span class="list-item-title">${item.title}</span>
-          </div>
-          <span class="list-item-arrow">Month ${unlocked}/6 →</span>
-        `;
-        qzList.appendChild(qzBtn);
-      });
+    function getUnlockedMonth(topicKey) {
+      return parseInt(localStorage.getItem(`sb_unlock_${topicKey}`) || "0", 10);
     }
 
-    /* Step-by-Step Examples Reader (Same Format as Lessons) */
-    function openExamples(key) {
-      activeTopicKey = key;
-      activeExampleMonthIdx = 0;
-      document.getElementById("hub-view").style.display = "none";
-      document.getElementById("interactive-panel").style.display = "block";
-      document.getElementById("example-roadmap-box").style.display = "block";
-      document.getElementById("example-roadmap-header").innerText = `${topicsData[key].title} — 6-Month Case Studies`;
-      renderExampleMonthsBar();
-      renderExampleSlide();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function renderExampleMonthsBar() {
-      const data = topicsData[activeTopicKey];
-      const track = document.getElementById("example-months-track");
-      track.innerHTML = "";
-      data.examples.forEach((ex, idx) => {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.className = "month-pill" + (idx === activeExampleMonthIdx ? " active" : "");
-        pill.innerText = ex.pill;
-        pill.onclick = () => {
-          activeExampleMonthIdx = idx;
-          renderExampleMonthsBar();
-          renderExampleSlide();
-        };
-        track.appendChild(pill);
-      });
-    }
-
-    function renderExampleSlide() {
-      const data = topicsData[activeTopicKey];
-      const ex = data.examples[activeExampleMonthIdx];
-      const isFirst = activeExampleMonthIdx === 0;
-      const isLast = activeExampleMonthIdx === data.examples.length - 1;
-
-      document.getElementById("panel-content").innerHTML = `
-        <span class="section-tag tag-blue">${data.icon} ${ex.month}</span>
-        <h2 class="ex-reader-title">${ex.heading}</h2>
-        <p class="ex-paragraph"><strong>Real-World Situation:</strong> ${ex.situation}</p>
-        <div class="ex-action-box">
-          <h4>✅ SkillBridge Step-by-Step Resolution</h4>
-          <p>${ex.solution}</p>
-        </div>
-        <div class="slide-controls">
-          <button type="button" class="btn-nav btn-prev" ${isFirst ? "disabled" : ""} onclick="changeExampleSlide(-1)">← Previous</button>
-          <span style="font-weight: 600; color: #64748b; font-size: 0.88rem;">Case Study ${activeExampleMonthIdx + 1} of 6</span>
-          ${isLast
-            ? `<button type="button" class="btn-nav btn-next" onclick="openMonthQuizSelector('${activeTopicKey}')">Start Month 1–6 Quizzes →</button>`
-            : `<button type="button" class="btn-nav btn-next" onclick="changeExampleSlide(1)">Next: ${data.examples[activeExampleMonthIdx + 1].pill} →</button>`}
-        </div>
-      `;
-    }
-
-    function changeExampleSlide(dir) {
-      const nextIdx = activeExampleMonthIdx + dir;
-      if (nextIdx >= 0 && nextIdx < 6) {
-        activeExampleMonthIdx = nextIdx;
-        renderExampleMonthsBar();
-        renderExampleSlide();
-        window.scrollTo({ top: 140, behavior: "smooth" });
+    function setUnlockedMonth(topicKey, monthIdx) {
+      const current = getUnlockedMonth(topicKey);
+      if (monthIdx > current) {
+        localStorage.setItem(`sb_unlock_${topicKey}`, String(monthIdx));
       }
     }
 
-    /* Month 1-6 Sequential Quizzes */
-    function openMonthQuizSelector(key) {
-      activeTopicKey = key;
-      const data = topicsData[key];
-      const unlockedIdx = getUnlockedMonth(key);
+    function pickRandom(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
 
-      document.getElementById("hub-view").style.display = "none";
-      document.getElementById("example-roadmap-box").style.display = "none";
-      document.getElementById("interactive-panel").style.display = "block";
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
-      let gridHTML = data.monthlyQuizzes.map((mq, idx) => {
-        const isUnlocked = idx <= unlockedIdx;
-        const isCompleted = idx < unlockedIdx;
-        const statusClass = isCompleted ? "completed" : (isUnlocked ? "unlocked" : "locked");
-        const badgeText = isCompleted ? "✅ Passed (100%)" : (isUnlocked ? "🔓 Unlocked" : `🔒 Pass Month ${idx} (100%)`);
+    // Dynamic Question Generators (Randomizes numbers & picks 3 from a 9-question pool per month!)
+    function buildRandomizedMonthQuiz(topicKey, monthIdx) {
+      const m = monthIdx + 1;
+      const pools = {
+        finance: [
+          // Month 1 (9 variations with randomized ₹ figures)
+          () => {
+            const inc = pickRandom([4000, 5000, 6000, 8000, 10000]);
+            const save = Math.round(inc * 0.2);
+            return {
+              q: `Using the 50/30/20 rule on a monthly allowance of ₹${inc.toLocaleString()}, how much should you lock into Savings first?`,
+              options: [`₹${save.toLocaleString()} (20%)`, `₹${Math.round(inc * 0.5).toLocaleString()} (50%)`, `₹${Math.round(inc * 0.05).toLocaleString()} (5%)`, `₹0 until the last day`],
+              answer: 0
+            };
+          },
+          () => {
+            const inc = pickRandom([3000, 4500, 6000, 9000]);
+            const needs = Math.round(inc * 0.5);
+            return {
+              q: `Under the 50/30/20 budget for ₹${inc.toLocaleString()}, what is the maximum amount allocated to essential Needs?`,
+              options: [`₹${needs.toLocaleString()}`, `₹${Math.round(inc * 0.8).toLocaleString()}`, `₹${Math.round(inc * 0.1).toLocaleString()}`, `₹${inc.toLocaleString()}`],
+              answer: 0
+            };
+          },
+          () => {
+            const shoe = pickRandom([2400, 3000, 3600, 4800]);
+            const monthly = Math.round(shoe / 3);
+            return {
+              q: `You want headphones costing ₹${shoe.toLocaleString()} without borrowing money. Saving evenly across 3 months requires setting aside how much per month?`,
+              options: [`₹${monthly.toLocaleString()} per month`, `₹${Math.round(shoe / 2).toLocaleString()} per month`, `₹${shoe.toLocaleString()} per month`, `₹${Math.round(shoe / 6).toLocaleString()} per month`],
+              answer: 0
+            };
+          },
+          () => ({
+            q: "What is the primary goal of personal financial management?",
+            options: ["Assigning every rupee a clear job across needs, wants, and savings before spending.", "Spending cash immediately so none is left.", "Borrowing money for everyday snacks.", "Avoiding checking your bank balance."],
+            answer: 0
+          }),
+          () => ({
+            q: "Which expense belongs in the 'Needs (50%)' category rather than 'Wants (30%)'?",
+            options: ["Daily school bus pass and essential stationery", "Limited-edition gaming skins", "Extra movie theater snacks", "Impulse online flash-sale gadgets"],
+            answer: 0
+          }),
+          () => ({
+            q: "Why should savings be transferred at the start of the month rather than the end?",
+            options: ["Paying yourself first prevents impulse spending from eating up your savings.", "Banks close savings accounts at month-end.", "Money loses value if kept past the 15th.", "It increases your electricity bill."],
+            answer: 0
+          }),
+          () => ({
+            q: "What is an emergency fund built to cover?",
+            options: ["Unexpected urgent expenses like medical visits or essential repairs.", "Concert tickets and weekend parties.", "Daily restaurant food delivery.", "Luxury brand upgrades."],
+            answer: 0
+          }),
+          () => {
+            const inc = pickRandom([5000, 7000, 10000]);
+            const wants = Math.round(inc * 0.3);
+            return {
+              q: `If your monthly budget is ₹${inc.toLocaleString()}, what is the 30% cap for lifestyle Wants?`,
+              options: [`₹${wants.toLocaleString()}`, `₹${Math.round(inc * 0.6).toLocaleString()}`, `₹${Math.round(inc * 0.15).toLocaleString()}`, `₹${inc.toLocaleString()}`],
+              answer: 0
+            };
+          },
+          () => ({
+            q: "Tracking every rupee spent for 30 days helps reveal which hidden habit?",
+            options: ["Small daily 'leaks' like frequent impulse snacks and unused subscriptions.", "Your exact future salary.", "Government tax slabs.", "Bank server passwords."],
+            answer: 0
+          })
+        ],
+        generic: [
+          // Dynamic scenario pool used across Months 2–6 and all tracks, combined with topic-specific questions below
+        ]
+      };
 
-        return `
-          <button type="button" class="month-quiz-card ${statusClass}" ${isUnlocked ? `onclick="startMonthlyQuiz('${key}', ${idx})"` : "disabled"}>
-            <div class="mq-top">
-              <span class="section-tag ${isCompleted ? 'tag-green' : 'tag-orange'}">${badgeText}</span>
+      // Rich 9-question randomized bank per topic & month
+      const topicBanks = {
+        finance: [
+          pools.finance,
+          // Month 2: Taxes (9 questions with randomized numbers)
+          [
+            () => {
+              const bill = pickRandom([1000, 2000, 3000, 4000]);
+              const gst = pickRandom([5, 12, 18]);
+              const total = bill + Math.round((bill * gst) / 100);
+              return {
+                q: `A store bill is ₹${bill.toLocaleString()} before tax, and ${gst}% GST is added at checkout. What is the final amount you pay?`,
+                options: [`₹${total.toLocaleString()}`, `₹${bill.toLocaleString()}`, `₹${bill - Math.round((bill * gst) / 100)}`, `₹${bill + gst}`],
+                answer: 0
+              };
+            },
+            () => ({
+              q: "What is the key difference between Direct Tax and Indirect Tax?",
+              options: ["Direct tax is paid on your income; indirect tax (like GST) is added to goods and services you buy.", "Direct tax is optional; indirect tax is only for banks.", "Indirect tax applies only to salaries.", "There is no difference."],
+              answer: 0
+            }),
+            () => ({
+              q: "On a salary slip, what is 'Net Take-Home Salary'?",
+              options: ["The actual money deposited in your bank after tax and deductions.", "Total pay before any deductions.", "An annual bonus paid by customers.", "A loan from your employer."],
+              answer: 0
+            }),
+            () => ({
+              q: "How does a progressive income tax slab system work?",
+              options: ["Earners below the basic exemption limit pay ₹0, while higher income brackets pay higher rates.", "Everyone pays the exact same rupee amount regardless of income.", "Students pay 50% income tax on pocket money.", "Taxes decrease as income rises."],
+              answer: 0
+            }),
+            () => ({
+              q: "Where does tax revenue collected by the government go?",
+              options: ["Public roads, hospitals, schools, defense, and civic infrastructure.", "Private social media influencers.", "Lottery prize pools.", "Foreign gaming companies."],
+              answer: 0
+            }),
+            () => ({
+              q: "When you buy a restaurant meal and see CGST + SGST on the receipt, what type of tax is that?",
+              options: ["Indirect consumption tax (Goods & Services Tax).", "Property inheritance tax.", "Vehicle toll fee.", "Bank overdraft penalty."],
+              answer: 0
+            }),
+            () => {
+              const gross = pickRandom([40000, 50000, 60000]);
+              const tds = pickRandom([2000, 3000, 4000]);
+              return {
+                q: `If an employee's Gross Monthly Salary is ₹${gross.toLocaleString()} and ₹${tds.toLocaleString()} is deducted as TDS/provident fund, what is their Net Take-Home pay?`,
+                options: [`₹${(gross - tds).toLocaleString()}`, `₹${(gross + tds).toLocaleString()}`, `₹${gross.toLocaleString()}`, `₹${tds.toLocaleString()}`],
+                answer: 0
+              };
+            },
+            () => ({
+              q: "What does TDS stand for in Indian taxation?",
+              options: ["Tax Deducted at Source", "Total Deposit Savings", "Transfer Duty System", "Trade Discount Scheme"],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should young earners learn to read a pay stub before accepting a job offer?",
+              options: ["To understand the gap between advertised CTC/Gross pay and actual monthly take-home cash.", "To avoid opening a bank account.", "To skip paying GST at stores.", "To hide their address."],
+              answer: 0
+            })
+          ],
+          // Month 3: Banking & UPI (9 questions)
+          [
+            () => {
+              const amt = pickRandom([1500, 2500, 5000, 7500]);
+              return {
+                q: `A stranger says they are sending ₹${amt.toLocaleString()} to your UPI ID and asks you to enter your UPI PIN to 'accept' it. What happens if you enter your PIN?`,
+                options: [`₹${amt.toLocaleString()} is deducted FROM your own bank account.`, `₹${amt.toLocaleString()} is added to your bank balance.`, "Nothing happens at all.", "Your phone battery charges faster."],
+                answer: 0
+              };
+            },
+            () => ({
+              q: "When do you actually need to enter your 4- or 6-digit UPI PIN?",
+              options: ["ONLY when sending money out of your account or checking your own balance.", "Whenever someone sends you money.", "To receive a refund from an online store.", "To claim a lucky draw prize."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why is keeping money in a bank savings account better than hiding cash in a drawer?",
+              options: ["Banks protect your funds and pay annual interest that grows your balance.", "Cash turns into paper after 30 days.", "Banks double your money every week.", "Savings accounts have zero rules."],
+              answer: 0
+            }),
+            () => ({
+              q: "Which of these details must NEVER be shared with anyone over phone or chat?",
+              options: ["Your bank OTP, UPI PIN, and debit card CVV.", "Your public UPI ID when splitting dinner.", "Your first name.", "The name of your city."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is a 'Collect Request' scam on UPI apps?",
+              options: ["A fraudster sends a payment request disguised as a 'Receive Prize' button to trick you into paying them.", "A bank employee depositing interest.", "An automatic electricity discount.", "A government scholarship portal."],
+              answer: 0
+            }),
+            () => ({
+              q: "If your debit card is lost or stolen, what is your immediate first step?",
+              options: ["Block/freeze the card immediately through your banking app or official bank helpline.", "Wait two weeks to see if someone returns it.", "Post a photo of the card online.", "Share your PIN with friends."],
+              answer: 0
+            }),
+            () => ({
+              q: "How often do most Indian banks credit savings account interest?",
+              options: ["Quarterly (every 3 months)", "Every 10 minutes", "Once every 15 years", "Never"],
+              answer: 0
+            }),
+            () => ({
+              q: "Before scanning a QR code at a shop, what should you verify on your screen?",
+              options: ["That the registered merchant name matches the store you are paying.", "That the shopkeeper knows your PIN.", "That your Wi-Fi password is public.", "Nothing—scan blindly."],
+              answer: 0
+            }),
+            () => ({
+              q: "What does a 3-digit CVV number on the back of a debit card authorize?",
+              options: ["Card-not-present online transactions—so it must be kept strictly private.", "Free ATM withdrawals without a PIN.", "Receiving incoming UPI transfers.", "Changing your bank branch."],
+              answer: 0
+            })
+          ],
+          // Month 4: Scam Defense (9 questions)
+          [
+            () => {
+              const disc = pickRandom([80, 85, 90]);
+              return {
+                q: `An ad on 'amaz0n-mega-deals.xyz' offers a flagship phone at ${disc}% off with a 90-second countdown timer. What are the two red flags?`,
+                options: ["Misspelled lookalike domain name and artificial countdown urgency.", "Free shipping and clear product specs.", "Official HTTPS lock on amazon.in.", "Customer reviews from verified buyers."],
+                answer: 0
+              };
+            },
+            () => ({
+              q: "You get an SMS saying: 'Your bank KYC expires in 2 hours! Click bit.ly/kyc-now to avoid account block.' What should you do?",
+              options: ["Delete the SMS and verify directly inside your official bank app or branch.", "Click the link and enter your login password fast.", "Reply with your Aadhaar and PAN photos.", "Forward the link to family members."],
+              answer: 0
+            }),
+            () => ({
+              q: "What two emotions do online scammers rely on most to make victims act without thinking?",
+              options: ["Urgent fear (account suspension) and greed (unrealistic discounts/prizes).", "Calm curiosity and patience.", "Boredom and sleepiness.", "Gratitude and nostalgia."],
+              answer: 0
+            }),
+            () => ({
+              q: "How do 'free trial' subscription traps catch careless users?",
+              options: ["They require card details upfront and auto-charge full fees unless canceled before the trial ends.", "They pay users ₹500 to sign up.", "They delete your email account.", "They never ask for payment details."],
+              answer: 0
+            }),
+            () => ({
+              q: "Before buying from an unfamiliar online store, what is the safest verification step?",
+              options: ["Search independent reviews outside that website and check for a real physical address/return policy.", "Trust the 5-star reviews printed on their own homepage.", "Pay via direct bank transfer to a personal account.", "Ignore all spelling errors."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is 'Phishing'?",
+              options: ["Impersonating a trusted bank, brand, or delivery company to steal passwords, OTPs, or card details.", "Buying fish at a local market.", "Improving Wi-Fi router speed.", "Backing up school notes to Drive."],
+              answer: 0
+            }),
+            () => ({
+              q: "A caller claims to be from courier customs and demands an immediate UPI transfer to release a parcel you never ordered. What is this?",
+              options: ["A classic intimidation scam—hang up immediately and block the number.", "A mandatory government tax.", "A genuine delivery fee.", "A bank security upgrade."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should you use unique, strong passwords for banking and email accounts?",
+              options: ["So a data breach on one casual website cannot unlock your financial accounts.", "Because short passwords cost money.", "So friends can guess them easily.", "Websites delete long passwords."],
+              answer: 0
+            }),
+            () => ({
+              q: "What does Two-Factor Authentication (2FA) add to your accounts?",
+              options: ["A second verification layer beyond just a password, blocking unauthorized logins.", "Automatic discounts on shopping sites.", "Unlimited mobile data.", "Faster screen brightness."],
+              answer: 0
+            })
+          ],
+          // Month 5: Smart Credit (9 questions)
+          [
+            () => {
+              const apr = pickRandom([24, 36, 42]);
+              return {
+                q: `If a credit card charges ${apr}% annual interest on unpaid balances, what happens when you only pay the 'Minimum Amount Due'?`,
+                options: [`The remaining balance compounds at ${apr}% per year, multiplying your debt.`, "The bank forgives the rest of the bill.", "Interest drops to 0% permanently.", "Your credit score doubles overnight."],
+                answer: 0
+              };
+            },
+            () => ({
+              q: "How does compound interest work when you invest or save early?",
+              options: ["You earn interest on both your original money and all previously earned interest.", "You only earn interest in the very first month.", "The bank subtracts interest every year.", "It works only for billionaires."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the biggest danger of 'Buy Now, Pay Later' (BNPL) apps for impulse purchases?",
+              options: ["Stacking small installments makes overspending feel painless while hiding steep late fees.", "They give free cash back on every late payment.", "They improve your savings automatically.", "They require zero repayment."],
+              answer: 0
+            }),
+            () => ({
+              q: "Which purchase is a smart reason to save first rather than borrow?",
+              options: ["Depreciating lifestyle items like smartphones, clothes, or concert tickets.", "An urgent, life-saving hospital procedure.", "Nothing—always borrow for everything.", "School bus fare."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why does starting to save at age 18 beat starting at age 30, even with smaller monthly amounts?",
+              options: ["Extra years allow compound growth to multiply your money exponentially.", "Banks ban people over 30 from saving.", "Interest rates are 100% for teenagers.", "Inflation stops after age 25."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is a credit score?",
+              options: ["A numerical record of how reliably you repay borrowed money on time.", "Your high school math grade.", "The number of debit cards you own.", "Your monthly electricity units."],
+              answer: 0
+            }),
+            () => ({
+              q: "How do responsible credit card users avoid paying any interest at all?",
+              options: ["By paying 100% of the total statement balance before the due date every month.", "By paying only ₹100 each month.", "By ignoring the monthly bill.", "By withdrawing cash at ATMs with a credit card."],
+              answer: 0
+            }),
+            () => ({
+              q: "What does 'depreciating asset' mean?",
+              options: ["An item (like a phone or gadget) whose resale value drops rapidly after purchase.", "A savings bond that grows every year.", "A skill that increases your salary.", "Gold stored in a bank locker."],
+              answer: 0
+            }),
+            () => ({
+              q: "If a loan advertises '2% monthly interest,' what is the approximate annual interest rate?",
+              options: ["Around 24% per year (and higher with compounding).", "2% per year.", "0.2% per year.", "100% per day."],
+              answer: 0
+            })
+          ],
+          // Month 6: Mastery Capstone (9 questions)
+          [
+            () => ({
+              q: "How many months of essential living expenses should a full adult emergency fund ideally cover?",
+              options: ["3 to 6 months of essential expenses", "1 day of snacks", "50 years of luxury travel", "0 months"],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the purpose of a weekly 15-minute 'Sunday Money Check-In'?",
+              options: ["Reviewing receipts, confirming automatic savings transfers, and planning upcoming bills.", "Buying random items online.", "Deleting all bank statements.", "Guessing your bank balance."],
+              answer: 0
+            }),
+            () => ({
+              q: "Combining 50/30/20 budgeting, UPI PIN safety, and avoiding high-interest debt creates what result?",
+              options: ["Long-term financial independence and protection from financial emergencies.", "Guaranteed lottery wins.", "Zero need to ever earn an income.", "Higher GST rates."],
+              answer: 0
+            }),
+            () => ({
+              q: "Which habit best protects you when receiving an urgent payment link?",
+              options: ["Pausing to verify independently through official apps rather than clicking SMS links.", "Acting within 5 seconds.", "Sharing your OTP.", "Using public Wi-Fi without checking URLs."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the smartest sequence when your monthly income arrives?",
+              options: ["Automate savings first, cover fixed needs second, and spend remaining wants guilt-free.", "Spend on wants first and save whatever is left.", "Borrow from friends on Day 1.", "Ignore all bills until overdue."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should an emergency fund be kept in an accessible, safe savings account rather than locked in risky bets?",
+              options: ["So you can withdraw cash immediately without loss during a real crisis.", "Because savings accounts lose money daily.", "So scammers can find it.", "Because emergencies can be scheduled a year ahead."],
+              answer: 0
+            }),
+            () => ({
+              q: "Which tax applies to almost every packaged product or restaurant meal you buy?",
+              options: ["GST (Goods and Services Tax)", "Capital Gains Tax", "Property Wealth Tax", "Customs Import Duty only"],
+              answer: 0
+            }),
+            () => ({
+              q: "What makes a financial goal 'SMART'?",
+              options: ["Specific, Measurable, Achievable, Relevant, and Time-bound (e.g., saving ₹3,000 in 3 months).", "Secret, Mysterious, Arbitrary, Risky, and Temporary.", "Spending all money immediately.", "Borrowing without a plan."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the core takeaway of the Personal Finance & Taxes 6-month course?",
+              options: ["Small, consistent money habits started early build lifelong security and freedom.", "Only wealthy adults need to understand budgets.", "Credit cards are free money.", "Taxes never affect students."],
+              answer: 0
+            })
+          ]
+        ]
+      };
+
+      // For tracks 2–6, generate 9 randomized questions per month using rich scenario & numeric templates
+      if (topicKey !== "finance") {
+        return generateGeneralTrackQuiz(topicKey, monthIdx);
+      }
+
+      const selectedGenerators = shuffleArray(topicBanks.finance[monthIdx]).slice(0, 3);
+      return selectedGenerators.map(gen => {
+        const item = gen();
+        const correctText = item.options[item.answer];
+        const shuffledOpts = shuffleArray(item.options);
+        return {
+          q: item.q,
+          options: shuffledOpts,
+          answer: shuffledOpts.indexOf(correctText)
+        };
+      });
+    }
+    function generateGeneralTrackQuiz(topicKey, monthIdx) {
+      const m = monthIdx + 1;
+      const generalBanks = {
+        household: [
+          // Month 1: Kitchen & Home Foundations
+          [
+            () => ({
+              q: "Oil in a frying pan catches fire on the stove. What is the safest immediate action?",
+              options: ["Turn off the gas burner and slide a flat metal lid over the pan to smother oxygen.", "Pour cold water onto the burning oil.", "Carry the flaming pan to the bathroom.", "Fan the flames with a kitchen towel."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should pot and pan handles always be turned inward toward the back of the stove?",
+              options: ["To prevent anyone walking past from accidentally knocking boiling liquid onto themselves.", "To make food cook twice as fast.", "To keep the handle warm.", "Because stoves will not ignite otherwise."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the 'claw grip' used for in beginner kitchen prep?",
+              options: ["Curling fingertips inward while holding vegetables so the knife blade guides safely along knuckles.", "Opening tight jam jars.", "Holding hot baking trays.", "Cleaning the sink drain."],
+              answer: 0
+            }),
+            () => ({
+              q: "Roughly how much cheaper is home-cooked food compared to ordering daily restaurant delivery?",
+              options: ["Up to 60%–70% cheaper while giving full control over hygiene and nutrition.", "Exactly the same price.", "10 times more expensive.", "Only 1% cheaper."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should raw meat or unwashed vegetables never share an unwashed cutting board with ready-to-eat fruit?",
+              options: ["To prevent cross-contamination and foodborne illness.", "Because fruit turns blue.", "It dulls wooden spoons.", "It increases water bills."],
+              answer: 0
+            }),
+            () => ({
+              q: "Before leaving the kitchen after cooking, what two checks should always be done?",
+              options: ["Confirm all stove knobs/gas valves are fully off and wipe counters dry.", "Leave the burner on low overnight.", "Put wet towels directly over hot burners.", "Turn off the refrigerator."],
+              answer: 0
+            }),
+            () => ({
+              q: "What should you keep away from open gas flames while cooking?",
+              options: ["Loose sleeves, dishcloths, and paper napkins.", "Metal spoons.", "Ceramic plates.", "Glass bowls."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why is learning 3 staple 20-minute meals essential before moving to college or a PG?",
+              options: ["It prevents reliance on unhealthy, overpriced takeaway food during busy weeks.", "Because restaurants ban students.", "Cooking replaces sleeping.", "It eliminates electricity usage."],
+              answer: 0
+            }),
+            () => ({
+              q: "If you smell strong cooking gas (LPG) when entering a kitchen, what must you NOT do?",
+              options: ["Do NOT switch electrical lights on or off—open windows immediately and close the regulator valve.", "Light a match to check where the leak is.", "Turn on the exhaust fan switch.", "Close all doors and windows tightly."],
+              answer: 0
+            })
+          ],
+          // Month 2: Plumbing & Emergency Controls
+          [
+            () => ({
+              q: "A flexible pipe under the bathroom sink bursts and sprays water. What is your fastest first step?",
+              options: ["Turn the local angle shut-off valve under the sink clockwise to stop water flow immediately.", "Place paper towels over it and wait until tomorrow.", "Switch off the bedroom fan.", "Pour hot water into the sink."],
+              answer: 0
+            }),
+            () => ({
+              q: "Roughly how much water can a single steadily dripping tap waste in one month?",
+              options: ["Over 1,000 liters of clean water", "Less than 1 spoonful", "Exactly 2 liters", "Zero liters"],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should you avoid cranking a dripping tap handle with extreme force?",
+              options: ["Over-tightening crushes the internal rubber washer and damages the valve seat.", "It freezes the water inside the pipe.", "It turns cold water into boiling water.", "It trips the Wi-Fi router."],
+              answer: 0
+            }),
+            () => ({
+              q: "What are the two emergency shut-off locations every resident should find on Day 1 in a new home?",
+              options: ["The main water shut-off valve and the electrical MCB distribution box.", "The TV remote and Wi-Fi password.", "The balcony lock and mailbox.", "The kitchen spice rack."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why must water spilled on smooth ceramic bathroom or kitchen tiles be wiped dry immediately?",
+              options: ["Wet tiles are a leading cause of serious household slip-and-fall injuries.", "Water stains evaporate into toxic gas.", "Tiles dissolve in water.", "It attracts mosquitoes within seconds."],
+              answer: 0
+            }),
+            () => ({
+              q: "What causes most slow-draining bathroom floor or sink drains?",
+              options: ["Accumulated hair, soap scum, and food debris—prevented by using simple mesh drain strainers.", "Too much clean water.", "Cold weather.", "Using liquid hand soap."],
+              answer: 0
+            }),
+            () => ({
+              q: "Before unscrewing a sink trap or replacing a tap washer, what must you do?",
+              options: ["Close the local angle valve and open the tap to release remaining water pressure.", "Leave the main water supply at full pressure.", "Plug in a hairdryer near the sink.", "Pour cooking oil down the drain."],
+              answer: 0
+            }),
+            () => ({
+              q: "What does an MCB (Miniature Circuit Breaker) do when an electrical overload occurs?",
+              options: ["Automatically trips off power to prevent overheating and electrical fires.", "Increases voltage to appliances.", "Stores backup battery power.", "Filters drinking water."],
+              answer: 0
+            }),
+            () => ({
+              q: "If a circuit breaker trips repeatedly every time you plug in a specific appliance, what does that indicate?",
+              options: ["The appliance or outlet has a fault and should be unplugged and inspected safely.", "Keep forcing the breaker switch up with tape.", "Plug three more heaters into the same socket.", "Ignore it completely."],
+              answer: 0
+            })
+          ],
+          // Month 3: Utilities & Energy
+          [
+            () => {
+              const deg = pickRandom([4, 5, 6]);
+              const pct = deg * 6;
+              return {
+                q: `Raising an air conditioner thermostat by ${deg}°C (from ${24 - deg}°C to 24°C) reduces cooling electricity consumption by roughly how much?`,
+                options: [`Around ${pct}% (approx. 6% saved per degree)`, "0%—thermostats do not change power use", "95%", "It doubles the electricity bill"],
+                answer: 0
+              };
+            },
+            () => ({
+              q: "Which three household appliances typically consume over 70% of monthly residential electricity?",
+              options: ["Air conditioners, electric water heaters (geysers), and refrigerators.", "LED bulbs, phone chargers, and doorbells.", "Wi-Fi routers, calculators, and flashlights.", "Table lamps and alarm clocks."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why does leaving a window slightly open while running an AC spike your electricity bill?",
+              options: ["Warm outside air enters continuously, forcing the compressor to run nonstop at full power.", "It cools the neighborhood faster.", "ACs automatically switch to free mode.", "It cleans the air filters."],
+              answer: 0
+            }),
+            () => ({
+              q: "What unit is used to measure electricity consumption on your monthly utility bill?",
+              options: ["Kilowatt-hours (kWh / Units)", "Liters per minute", "Megabytes per second", "Kilograms"],
+              answer: 0
+            }),
+            () => ({
+              q: "How can you reduce water-heater (geyser) electricity waste in daily routines?",
+              options: ["Turn the geyser on 10–15 minutes before bathing and switch it off immediately afterward.", "Leave the geyser switched on 24 hours a day.", "Run hot water continuously with the bathroom door open.", "Set it to maximum boiling temperature all year."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should refrigerator doors never be held open while deciding what to eat?",
+              options: ["Cold air spills out immediately, forcing the compressor to work harder to re-cool the interior.", "The interior light burns out in 5 seconds.", "Food spoils instantly in room light.", "It resets the fridge clock."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is 'phantom' or standby power load?",
+              options: ["Electricity drawn by TVs, consoles, and chargers left plugged in and switched on when idle.", "Power generated by solar panels at night.", "Free electricity provided on Sundays.", "Battery power inside a remote control."],
+              answer: 0
+            }),
+            () => ({
+              q: "How do BEE Star Ratings on Indian appliances help buyers?",
+              options: ["More stars indicate higher energy efficiency and lower long-term electricity bills.", "More stars mean the appliance is heavier.", "Stars measure loud speaker volume.", "Stars show warranty expiry years."],
+              answer: 0
+            }),
+            () => ({
+              q: "Closing curtains on sun-facing windows during peak afternoon heat helps in what way?",
+              options: ["Blocks direct solar heat gain so the room stays cooler and the AC uses less power.", "Increases indoor humidity.", "Damages window glass.", "Uses extra electricity."],
+              answer: 0
+            })
+          ],
+          // Month 4: Cleaning & Laundry
+          [
+            () => ({
+              q: "Why must white clothes be washed separately from brand-new dark or red garments?",
+              options: ["Dark dyes can bleed in water and permanently stain white fabrics pink or gray.", "White clothes shrink if washed alone.", "Detergent only works on dark colors.", "Washing machines reject mixed colors."],
+              answer: 0
+            }),
+            () => ({
+              q: "How should you treat a fresh food or blood stain on a shirt?",
+              options: ["Blot gently with cold water right away—never use hot water, which bakes protein stains permanently.", "Iron over the stain on high heat immediately.", "Soak in boiling water.", "Leave it unwashed for a month."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the '15-Minute Daily Room Reset'?",
+              options: ["Spending 15 minutes every evening clearing dishes, putting laundry in the hamper, and tidying surfaces.", "Rearranging all bedroom furniture every night.", "Skipping sleep to deep-clean closets.", "Washing curtains daily."],
+              answer: 0
+            }),
+            () => ({
+              q: "Where do you check whether a garment needs cold water, gentle cycle, or hand-washing?",
+              options: ["The sewn-in fabric care label inside the garment.", "The store shopping bag.", "The shoe box.", "The washing machine power cord."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should wet laundry be removed from the washing machine promptly after the cycle ends?",
+              options: ["Leaving damp clothes trapped inside causes mildew odor and deep wrinkles.", "Clothes dissolve in damp drums.", "The machine deletes the spin cycle.", "Buttons fall off after 10 minutes."],
+              answer: 0
+            }),
+            () => ({
+              q: "What happens if you pour double the recommended detergent into a washing machine?",
+              options: ["Excess suds trap dirt and leave stiff detergent residue on fabrics instead of cleaning better.", "Clothes dry in 2 minutes.", "Colors become brighter permanently.", "It repairs torn seams."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should dark-colored clothes be turned inside-out before drying in bright sunlight?",
+              options: ["Direct UV sunlight fades outer fabric dyes rapidly.", "Inside-out clothes dry slower.", "Buttons melt in shade.", "It shrinks collars."],
+              answer: 0
+            }),
+            () => ({
+              q: "How often should bedsheets and pillowcases be washed for good skin and sleep hygiene?",
+              options: ["Every 1 to 2 weeks", "Once every 2 years", "Never", "Every 6 months"],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the easiest way to prevent clutter buildup on a study desk?",
+              options: ["Keep only current-task items on the desk and return books/pens to fixed spots nightly.", "Stack every paper in one giant pile.", "Never use folders or organizers.", "Move clutter onto the bed."],
+              answer: 0
+            })
+          ],
+          // Month 5: Toolkits & Electrical Safety
+          [
+            () => ({
+              q: "Before replacing a fused bulb or inspecting a loose wall switch, what must you turn off?",
+              options: ["The specific circuit breaker at the main MCB box (not just the wall switch).", "Only your bedroom ceiling fan.", "The kitchen water tap.", "Your phone's Wi-Fi."],
+              answer: 0
+            }),
+            () => ({
+              q: "Which five compact tools belong in a starter home toolkit?",
+              options: ["Multi-bit screwdriver, pliers, measuring tape, LED flashlight, and PVC electrical tape.", "Chainsaw, welding torch, jackhammer, anvil, and crane.", "Paint roller, garden hose, broom, and mop.", "Only a pair of scissors."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should you wear dry rubber-soled footwear when handling electrical resets or plugs?",
+              options: ["Dry rubber acts as an electrical insulator, reducing shock risk.", "It makes you walk faster.", "It charges batteries.", "Metal shoes are required."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is PVC insulation tape used for in emergency home fixes?",
+              options: ["Temporarily insulating minor nicked outer cable jackets safely until replaced.", "Fixing broken dinner plates.", "Sealing leaking water pipes under high pressure.", "Hanging heavy mirrors."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why is a retractable measuring tape essential before buying a study desk or bookshelf?",
+              options: ["To verify exact width, height, and doorway clearance so furniture actually fits.", "To weigh heavy boxes.", "To check room temperature.", "To test wall voltage."],
+              answer: 0
+            }),
+            () => ({
+              q: "What should you NEVER do with a three-prong grounded plug?",
+              options: ["Break or bend off the third grounding pin to force it into a two-pin socket.", "Push it firmly into a matching three-pin outlet.", "Keep the cord away from water.", "Unplug it by gripping the plug head."],
+              answer: 0
+            }),
+            () => ({
+              q: "How should you unplug an appliance from a wall outlet?",
+              options: ["Grip the molded plug head firmly rather than yanking the flexible cord.", "Pull hard on the wire from across the room.", "Use wet hands.", "Leave it halfway out."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why is an LED flashlight better to keep in a toolkit than relying solely on your phone light?",
+              options: ["During power outages, you preserve your phone battery for emergency calls.", "Phones do not have screens.", "Flashlights run without batteries.", "Phone lights cause power cuts."],
+              answer: 0
+            }),
+            () => ({
+              q: "What does a Phillips-head screwdriver tip look like?",
+              options: ["A cross (+) shape designed to grip cross-slotted screws without slipping.", "A single flat blade (-).", "A smooth round needle.", "A hollow hex tube."],
+              answer: 0
+            })
+          ],
+          // Month 6: Rental Leases & Deposit Protection
+          [
+            () => ({
+              q: "On Day 1 of moving into a rented flat or PG, how do you protect your security deposit?",
+              options: ["Record timestamped photos and video of all walls, fixtures, and appliances and email them to the landlord.", "Wait until move-out day to mention broken items.", "Pay rent in untracked cash without receipts.", "Throw away your copy of the lease."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is a 'Notice Period' in a rental lease agreement?",
+              options: ["The advance written notice (typically 1–2 months) required before vacating so you don't forfeit deposit.", "The time allowed to pay late rent without penalty.", "Free rent during your first month.", "A 5-minute warning before inspection."],
+              answer: 0
+            }),
+            () => ({
+              q: "What does a 'Lock-In Period' mean in a housing contract?",
+              options: ["A minimum duration (e.g., 6 months) during which neither party can terminate the lease without penalty.", "The brand of door lock installed.", "Hours when the main gate is locked at night.", "A free storage locker."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should every rent and security deposit payment be made via bank transfer/UPI with clear remarks?",
+              options: ["It creates an indisputable digital paper trail of every rupee paid.", "Cash is illegal everywhere.", "Landlords prefer guessing amounts.", "It lowers GST."],
+              answer: 0
+            }),
+            () => ({
+              q: "Before signing a lease, what utility costs should you clarify in writing?",
+              options: ["Whether monthly maintenance, water, Wi-Fi, and electricity are included or billed separately.", "Only the color of the curtains.", "The landlord's favorite restaurant.", "Nothing—assume everything is free."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is 'normal wear and tear' in a rental apartment?",
+              options: ["Minor, unavoidable aging like slight paint dullness—which landlords normally cannot deduct from deposits.", "Punching holes in doors.", "Breaking bathroom mirrors.", "Leaving piles of garbage behind."],
+              answer: 0
+            }),
+            () => ({
+              q: "Why should flatmates sign a clear written split for shared rent, Wi-Fi, and electricity bills?",
+              options: ["To prevent misunderstandings or one roommate being stuck paying everyone's share.", "Because banks require it to open accounts.", "It eliminates electricity bills.", "It doubles the apartment size."],
+              answer: 0
+            }),
+            () => ({
+              q: "When vacating a rental home, what should you do after removing your belongings?",
+              options: ["Record a final walkthrough video showing clean rooms and intact fixtures before handing over keys.", "Leave the keys under the doormat without telling anyone.", "Leave unpaid electricity bills behind.", "Take the landlord's appliances."],
+              answer: 0
+            }),
+            () => ({
+              q: "What is the biggest lesson of Practical Household Operations?",
+              options: ["Preventive habits, safety awareness, and clear documentation save money and prevent emergencies.", "Only landlords need to understand home safety.", "Ignore small leaks until pipes burst.", "Never read contracts before signing."],
+              answer: 0
+            })
+          ]
+        ],
+        time: Array.from({ length: 6 }, (_, idx) => [
+          () => {
+            const focus = pickRandom([45, 50]);
+            const brk = pickRandom([10, 15]);
+            return {
+              q: `In a structured ${focus}/${brk} Focus Cycle, what should you do during the ${brk}-minute break?`,
+              options: ["Step away from screens, stretch, drink water, or rest your eyes so your brain resets cleanly.", "Scroll rapidly through 50 short-form videos.", "Check stressful exam rumors.", "Start three new homework assignments simultaneously."],
+              answer: 0
+            };
+          },
+          () => ({
+            q: "According to the Urgent/Important Matrix, which task must be done FIRST?",
+            options: ["A graded project due tomorrow morning (High Urgency + High Importance).", "Color-coding your bookshelf (Low Urgency + Low Importance).", "Reading 40 casual group chat memes.", "Browsing online shopping deals."],
+            answer: 0
+          }),
+          () => ({
+            q: "How does the 5-Minute Micro-Step Rule defeat procrastination?",
+            options: ["By shrinking an intimidating project into a tiny 5-minute starter action that breaks mental friction.", "By waiting until midnight for panic energy.", "By promising to study for 10 hours nonstop.", "By deleting your calendar."],
+            answer: 0
+          }),
+          () => ({
+            q: "What is 'attention residue' caused by checking phone notifications while studying?",
+            options: ["Your brain takes up to 15 minutes to regain full deep focus after each quick glance.", "Notifications improve memory retention.", "Multitasking doubles reading speed.", "Your phone battery lasts longer."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why is pulling an all-nighter before an exam counterproductive?",
+            options: ["Deep sleep is when your brain transfers studied material into long-term memory.", "Exams are canceled if you don't sleep.", "Sleep erases everything you studied.", "Coffee replaces all REM sleep."],
+            answer: 0
+          }),
+          () => ({
+            q: "What is the 80/20 Buffer Rule in weekly time-blocking?",
+            options: ["Schedule 80% of your week and keep 20% open as unscheduled buffer time for unexpected delays.", "Work 80 hours and sleep 20 minutes.", "Leave 80% of assignments unfinished.", "Plan every single minute with zero breaks."],
+            answer: 0
+          }),
+          () => ({
+            q: "When should you schedule your hardest analytical study tasks?",
+            options: ["During your daily peak mental energy window rather than late at night when exhausted.", "Right after a heavy meal while half asleep.", "While watching television.", "Only during bus rides."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why does writing down your Top 3 priorities the night before boost morning productivity?",
+            options: ["It eliminates morning decision fatigue so you start acting immediately.", "It completes the tasks while you sleep.", "It locks your phone automatically.", "It shortens the school day."],
+            answer: 0
+          }),
+          () => ({
+            q: "What is the core difference between 'being busy' and 'being productive'?",
+            options: ["Busyness fills hours with low-impact tasks; productivity moves high-importance goals forward.", "Busyness means sleeping 8 hours.", "Productivity means replying to every message in 1 second.", "They mean the exact same thing."],
+            answer: 0
+          })
+        ]),
+        media: Array.from({ length: 6 }, () => [
+          () => ({
+            q: "What is 'Lateral Reading' used by professional fact-checkers?",
+            options: ["Opening new tabs to check whether independent, credible sources confirm a claim rather than trusting the post itself.", "Reading text sideways on a phone.", "Only reading comments under a viral video.", "Counting how many emojis a post uses."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why do false, outrage-inducing posts spread up to six times faster than factual news?",
+            options: ["Social algorithms reward strong emotional reactions and rapid sharing before users verify facts.", "Because fact-checkers are banned online.", "Because false posts are shorter.", "Because phones load rumors faster."],
+            answer: 0
+          }),
+          () => ({
+            q: "A creator praises a product as 'my life-saving secret' and pins a personal 20% discount code. What does this indicate?",
+            options: ["An affiliate/sponsored financial relationship where the creator earns money from your purchase.", "An unbiased scientific clinical trial.", "A government public health announcement.", "That the creator owns the factory."],
+            answer: 0
+          }),
+          () => ({
+            q: "How can you verify whether a dramatic breaking-news photo is actually from today's event?",
+            options: ["Run a Reverse Image Search (Google Lens/TinEye) to check when and where the photo first appeared online.", "Check if the photo has high brightness.", "Count the number of forwards.", "Zoom into the corner pixels."],
+            answer: 0
+          }),
+          () => ({
+            q: "How do recommendation algorithms create an 'Echo Chamber'?",
+            options: ["By repeatedly feeding you content matching your past clicks while hiding opposing evidence.", "By muting your phone speakers.", "By deleting old photos.", "By showing every viewpoint equally."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why should you avoid taking viral online quizzes that ask for your birth date, pet's name, or hometown?",
+            options: ["Scammers harvest those exact answers to guess password recovery security questions.", "Quizzes charge ₹1,000 per click.", "They slow down your Wi-Fi.", "They erase your contacts."],
+            answer: 0
+          }),
+          () => ({
+            q: "What is 'Out-of-Context Media'?",
+            options: ["Using a real photo or video from a completely different year or country with a false breaking-news caption.", "A movie without subtitles.", "A podcast without background music.", "A blurry selfie."],
+            answer: 0
+          }),
+          () => ({
+            q: "Which clue suggests a news article is reliable journalism rather than clickbait?",
+            options: ["Named authors, cited primary data/official documents, and balanced reporting without sensational caps.", "All-caps headlines promising shocking secrets.", "Zero sources linked anywhere.", "Anonymous forward chains."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why is your 'Digital Footprint' considered permanent?",
+            options: ["Posts, comments, and photos can be screenshotted or archived even after you delete them.", "Social media bans deleting posts.", "Computers never turn off.", "Only paper letters are permanent."],
+            answer: 0
+          })
+        ]),
+        mental: Array.from({ length: 6 }, () => [
+          () => ({
+            q: "What is the Physiological Sigh used to calm pre-exam or public-speaking anxiety?",
+            options: ["Two quick inhales through the nose followed by one long, slow exhale through the mouth.", "Holding your breath for 60 seconds.", "Breathing as fast as possible.", "Drinking three energy drinks."],
+            answer: 0
+          }),
+          () => ({
+            q: "What is the true definition of authentic self-confidence?",
+            options: ["Self-trust—knowing you can act, adapt, and recover even when you feel nervous.", "Never feeling nervous or making any mistakes.", "Talking louder than everyone else.", "Pretending you know everything."],
+            answer: 0
+          }),
+          () => ({
+            q: "Midway through a speech, you stumble over a sentence. What shows genuine composure?",
+            options: ["Pause calmly for 2 seconds, rephrase clearly, and continue smoothly.", "Apologize repeatedly and walk off stage.", "Blame the microphone.", "Rush through the rest without breathing."],
+            answer: 0
+          }),
+          () => ({
+            q: "How should you process constructive criticism on a project or essay?",
+            options: ["Separate your self-worth from the draft and use the feedback as free coaching to improve.", "Assume you are terrible at the subject forever.", "Argue defensively without listening.", "Delete the project immediately."],
+            answer: 0
+          }),
+          () => ({
+            q: "What makes a personal boundary 'assertive' rather than aggressive or passive?",
+            options: ["Communicating your limits clearly, honestly, and politely without guilt or hostility.", "Saying yes to everything while feeling resentful.", "Yelling at people who ask for help.", "Ignoring messages for weeks."],
+            answer: 0
+          }),
+          () => ({
+            q: "How does Cognitive Reframing transform 'I failed this test, so I'm hopeless at math'?",
+            options: ["Into 'I missed three questions on quadratics, which shows me the exact topic to practice tonight.'", "Into 'Tests shouldn't exist.'", "Into 'I will never study again.'", "By ignoring the test score completely."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why is comparing your daily life to social media feeds mentally unhealthy?",
+            options: ["You are comparing your behind-the-scenes struggles against other people's edited highlight reels.", "Social media photos are always live broadcasts.", "Everyone online has zero problems.", "Comparison improves sleep."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why does making your exhale longer than your inhale calm your body quickly?",
+            options: ["It stimulates the vagus nerve and activates your parasympathetic rest-and-digest response.", "It increases adrenaline.", "It raises blood pressure.", "It stops brain activity."],
+            answer: 0
+          }),
+          () => ({
+            q: "How is lasting confidence built over time?",
+            options: ["Through preparation, small repeated courageous actions, and keeping promises to yourself.", "By waiting until all fear disappears before trying anything.", "By avoiding every challenge.", "By copying someone else's personality."],
+            answer: 0
+          })
+        ]),
+        skillcraft: Array.from({ length: 6 }, () => [
+          () => ({
+            q: "How does the 'Rule of Thirds' improve photography and visual slide design?",
+            options: ["Placing key subjects along off-center 3×3 grid intersections creates natural balance and visual movement.", "It crops out two-thirds of the image.", "It forces every subject into the exact dead center.", "It converts photos to black and white."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why do artists pair warm golden light with cool blue shadows in a scene?",
+            options: ["Warm-vs-cool contrast guides the viewer's eye straight to the focal point and creates emotional depth.", "Because warm paint dries slower.", "To hide the main character.", "Because cool colors are invisible."],
+            answer: 0
+          }),
+          () => ({
+            q: "What are 'Leading Lines' in visual composition?",
+            options: ["Pathways, arches, rivers, or staircases that naturally guide the viewer's gaze toward the main subject.", "Text captions at the bottom of a painting.", "Ruler marks left on paper.", "Random background clutter."],
+            answer: 0
+          }),
+          () => ({
+            q: "What does the architectural principle 'Form Follows Function' mean?",
+            options: ["A building's shape and features are designed around its human purpose, local climate, and materials.", "Buildings should only be triangles.", "Decoration is more important than roofs.", "All buildings look identical."],
+            answer: 0
+          }),
+          () => ({
+            q: "How did traditional Indian stepwells (like Rani ki Vav) demonstrate smart environmental design?",
+            options: ["They harvested monsoon rainwater while naturally cooling air temperatures deep underground.", "They generated electricity from wind.", "They were built purely as indoor skating rinks.", "They blocked all rainfall."],
+            answer: 0
+          }),
+          () => ({
+            q: "In cinema, what emotional effect does a low-angle camera shot (looking upward at a character) create?",
+            options: ["It makes the character appear heroic, powerful, or imposing.", "It makes the character look tiny and helpless.", "It blurs the background completely.", "It speeds up dialogue."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why is 'Negative Space' valuable in posters, slides, and paintings?",
+            options: ["Deliberate empty space prevents clutter and lets the main subject breathe and stand out.", "It saves printer ink only.", "It shows the designer forgot to finish.", "It confuses the audience."],
+            answer: 0
+          }),
+          () => ({
+            q: "Why are traditional crafts like Ajrakh block printing or handloom weaving culturally significant?",
+            options: ["They preserve centuries of regional geometry, natural dye chemistry, and community storytelling.", "They are made purely by plastic 3D printers.", "They require zero human skill.", "They were invented last year."],
+            answer: 0
+          }),
+          () => ({
+            q: "What happens when you watch a great movie scene with the sound muted?",
+            options: ["You notice how camera framing, lighting, and facial expression tell the story visually.", "The screen turns blank.", "Subtitles disappear forever.", "Nothing happens."],
+            answer: 0
+          })
+        ])
+      };
+
+      const selectedGenerators = shuffleArray(generalBanks[topicKey][monthIdx]).slice(0, 3);
+      return selectedGenerators.map(gen => {
+        const item = gen();
+        const correctText = item.options[item.answer];
+        const shuffledOpts = shuffleArray(item.options);
+        return {
+          q: item.q,
+          options: shuffledOpts,
+          answer: shuffledOpts.indexOf(correctText)
+        };
+      });
+    }
+
+    const practiceData = {
+      finance: {
+        title: "Personal Finance and Taxes",
+        icon: "💰",
+        desc: "Real-world money examples and randomized 6-month mastery quizzes (fresh questions & numbers every attempt).",
+        months: [
+          {
+            label: "Month 1: Financial Mgmt",
+            examples: [
+              { title: "Example 1: The ₹6,000 Monthly Budget Split", text: "Aarav receives ₹6,000 monthly. He assigns 50% (₹3,000) to transport and lunch Needs, 30% (₹1,800) to weekend outings, and automatically moves 20% (₹1,200) into Savings on Day 1." },
+              { title: "Example 2: Saving for a ₹3,600 Purchase Debt-Free", text: "Instead of borrowing money for new headphones, Meera saves ₹1,200/month across 3 months and buys them outright with zero debt." }
+            ]
+          },
+          {
+            label: "Month 2: Taxes",
+            examples: [
+              { title: "Example 1: Restaurant Receipt GST", text: "A ₹1,000 restaurant bill with 5% GST adds ₹50 tax (₹25 CGST + ₹25 SGST), making the final payable total ₹1,050." },
+              { title: "Example 2: Gross vs. Net Take-Home Pay", text: "An intern's Gross stipend is ₹15,000, while Net Take-Home pay is what actually lands in the bank after statutory deductions." }
+            ]
+          },
+          {
+            label: "Month 3: Banking & UPI",
+            examples: [
+              { title: "Example 1: Fake UPI Refund Trap", text: "A buyer claims they sent ₹2,500 and asks you to enter your UPI PIN to 'accept' it. Declining immediately prevents ₹2,500 from leaving your own account." },
+              { title: "Example 2: Quarterly Bank Interest", text: "Keeping ₹10,000 in a savings account earns quarterly interest automatically instead of sitting idle as physical cash." }
+            ]
+          },
+          {
+            label: "Month 4: Scam Defense",
+            examples: [
+              { title: "Example 1: Lookalike Domain Phishing", text: "Spotting 'amaz0n-deals.xyz' with a 2-minute countdown timer reveals a fake phishing site designed to steal card details." },
+              { title: "Example 2: Free-Trial Auto-Renewal", text: "Setting a calendar reminder 48 hours before a 7-day app trial ends prevents an automatic ₹1,499 annual charge." }
+            ]
+          },
+          {
+            label: "Month 5: Smart Credit",
+            examples: [
+              { title: "Example 1: Credit Card Minimum Trap", text: "Paying only the Minimum Due on a ₹10,000 bill leaves the rest compounding at ~36% annual interest." },
+              { title: "Example 2: Early Compounding Advantage", text: "Saving ₹1,000/month starting at age 18 yields dramatically more by age 35 than starting at age 28 due to compound growth." }
+            ]
+          },
+          {
+            label: "Month 6: Mastery",
+            examples: [
+              { title: "Example 1: 15-Minute Sunday Money Check-In", text: "Reviewing weekly expenses every Sunday evening catches unused subscriptions early and keeps monthly goals on track." },
+              { title: "Example 2: 3-Month Emergency Buffer", text: "Building an accessible emergency buffer turns sudden laptop or medical expenses into calm, manageable events." }
+            ]
+          }
+        ]
+      },
+      household: {
+        title: "Practical Household Operations",
+        icon: "🏠",
+        desc: "Real-world home safety cases and randomized 6-month mastery quizzes.",
+        months: [
+          {
+            label: "Month 1: Home Basics",
+            examples: [
+              { title: "Example 1: Smothering a Pan Oil Fire", text: "Turning off the gas knob and sliding a flat metal lid over a flaming oil pan cuts off oxygen safely without water splatter." },
+              { title: "Example 2: Weekly Meal Prep Savings", text: "Cooking three staple meals at home saves over ₹2,500/month compared to ordering daily delivery." }
+            ]
+          },
+          {
+            label: "Month 2: Maintenance",
+            examples: [
+              { title: "Example 1: Isolating a Under-Sink Leak", text: "Turning the local angle valve clockwise stops water spraying from a burst pipe within 3 seconds." },
+              { title: "Example 2: Mesh Drain Strainers", text: "Using a ₹50 mesh strainer catches hair and food scraps before they clog bathroom or kitchen pipes." }
+            ]
+          },
+          {
+            label: "Month 3: Utilities",
+            examples: [
+              { title: "Example 1: The 24°C AC Rule", text: "Setting the AC to 24°C instead of 18°C cuts cooling electricity usage by roughly 24% while keeping the room comfortable." },
+              { title: "Example 2: Timed Geyser Usage", text: "Switching off the electric water heater right after bathing prevents hours of wasted standby heating." }
+            ]
+          },
+          {
+            label: "Month 4: Organization",
+            examples: [
+              { title: "Example 1: Cold-Water Stain Rescue", text: "Blotting a fresh sauce stain immediately with cold water prevents permanent fiber setting." },
+              { title: "Example 2: 15-Minute Nightly Reset", text: "Clearing dishes and laundry every night keeps exam-week rooms calm and clutter-free." }
+            ]
+          },
+          {
+            label: "Month 5: Toolkits",
+            examples: [
+              { title: "Example 1: Safe Bulb Replacement", text: "Switching off the room's MCB breaker and wearing dry rubber slippers ensures zero shock risk when changing fixtures." },
+              { title: "Example 2: Measuring Before Ordering", text: "Measuring doorway width with a tape prevents ordering a study desk that cannot fit inside the room." }
+            ]
+          },
+          {
+            label: "Month 6: Lease & Living",
+            examples: [
+              { title: "Example 1: Move-In Video Walkthrough", text: "Emailing a timestamped Day-1 video of existing wall marks to the landlord protects your full security deposit." },
+              { title: "Example 2: 60-Day Notice Reminder", text: "Marking the lease notice-period deadline on your calendar avoids losing a month's deposit." }
+            ]
+          }
+        ]
+      },
+      time: {
+        title: "Time and Energy Management",
+        icon: "⏰",
+        desc: "Real-world focus scenarios and randomized 6-month mastery quizzes.",
+        months: [
+          {
+            label: "Month 1: Foundations",
+            examples: [
+              { title: "Example 1: Urgent vs. Busywork", text: "Finishing tomorrow's graded lab report at 5 PM before organizing desk stationery protects peak energy for high-impact work." },
+              { title: "Example 2: Morning Peak Window", text: "Tackling tough math problems in the morning finishes them in half the time compared to midnight cramming." }
+            ]
+          },
+          {
+            label: "Month 2: Anti-Procrastination",
+            examples: [
+              { title: "Example 1: The 5-Minute Outline", text: "Setting a 5-minute timer just to write 3 essay headings breaks task paralysis and sparks steady writing." },
+              { title: "Example 2: Next Physical Action", text: "Writing 'Read pages 14–18 and solve Q1' removes vagueness that triggers procrastination." }
+            ]
+          },
+          {
+            label: "Month 3: Focus Blocks",
+            examples: [
+              { title: "Example 1: Phone-Free 45/10 Cycle", text: "Placing your phone in another room for 45 minutes eliminates attention residue and doubles study speed." },
+              { title: "Example 2: Screen-Free 10-Minute Break", text: "Stretching and drinking water during breaks restores alertness far better than scrolling social feeds." }
+            ]
+          },
+          {
+            label: "Month 4: Energy Pacing",
+            examples: [
+              { title: "Example 1: Sleep Over Midnight Cramming", text: "Getting 7.5 hours of sleep consolidates memory and improves exam problem-solving accuracy." },
+              { title: "Example 2: Afternoon Hydration Reset", text: "Drinking a full glass of water and walking outdoors for 15 minutes cures post-school mental fatigue." }
+            ]
+          },
+          {
+            label: "Month 5: Weekly Planning",
+            examples: [
+              { title: "Example 1: 20% Buffer Blocks", text: "Leaving Friday afternoon unscheduled absorbs surprise homework without wrecking weekend rest." },
+              { title: "Example 2: Sunday 15-Minute Review", text: "Mapping upcoming tests every Sunday evening prevents last-minute deadline surprises." }
+            ]
+          },
+          {
+            label: "Month 6: Mastery",
+            examples: [
+              { title: "Example 1: Night-Before Top 3 Card", text: "Writing tomorrow's Top 3 priorities before bed lets you start work immediately upon waking." },
+              { title: "Example 2: Sustainable Exam Pacing", text: "Combining 45/10 focus cycles with consistent sleep keeps energy steady through finals." }
+            ]
+          }
+        ]
+      },
+      media: {
+        title: "Media Literacy",
+        icon: "📰",
+        desc: "Real-world verification cases and randomized 6-month mastery quizzes.",
+        months: [
+          {
+            label: "Month 1: Fact-Checking",
+            examples: [
+              { title: "Example 1: Fake Holiday Circular", text: "Checking the official school/education portal via lateral reading stops false WhatsApp closure rumors before forwarding." },
+              { title: "Example 2: Outrage Clickbait Pause", text: "Pausing 10 seconds when a headline triggers anger prevents sharing fabricated claims." }
+            ]
+          },
+          {
+            label: "Month 2: Hidden Ads",
+            examples: [
+              { title: "Example 1: Affiliate Promo Codes", text: "Recognizing that a creator's personal 15% discount code earns them commission separates ads from independent reviews." },
+              { title: "Example 2: Cross-Checking Reviews", text: "Reading verified buyer reviews outside an influencer's comment section reveals real product pros and cons." }
+            ]
+          },
+          {
+            label: "Month 3: Visual Forensics",
+            examples: [
+              { title: "Example 1: Recycled Storm Photo", text: "Using Google Lens Reverse Image Search proves a viral 'flood today' photo actually came from another country in 2019." },
+              { title: "Example 2: Checking Street Clues", text: "Noticing foreign license plates and road signs exposes mislabeled viral videos." }
+            ]
+          },
+          {
+            label: "Month 4: Algorithms",
+            examples: [
+              { title: "Example 1: Breaking the Echo Chamber", text: "Intentionally reading full articles from multiple reputable outlets counteracts one-sided social feeds." },
+              { title: "Example 2: Primary Source Check", text: "Clicking through to the actual study cited in a sensational headline reveals what researchers really found." }
+            ]
+          },
+          {
+            label: "Month 5: Digital Privacy",
+            examples: [
+              { title: "Example 1: Quiz Data Harvesting", text: "Skipping viral 'What's your hacker name?' quizzes keeps birth dates and pet names private." },
+              { title: "Example 2: Delayed Story Posting", text: "Posting cafe or travel photos after leaving protects your real-time physical location." }
+            ]
+          },
+          {
+            label: "Month 6: Mastery",
+            examples: [
+              { title: "Example 1: Polite Group-Chat Fact Check", text: "Sharing a calm official link in family chats stops misinformation respectfully." },
+              { title: "Example 2: Complete 3-Step Verification", text: "Checking source credibility, image origin, and primary evidence before sharing any news." }
+            ]
+          }
+        ]
+      },
+      mental: {
+        title: "Mental Health, Stress & Confidence",
+        icon: "🧠",
+        desc: "Real-world resilience scenarios and randomized 6-month mastery quizzes.",
+        months: [
+          {
+            label: "Month 1: Confidence",
+            examples: [
+              { title: "Example 1: The 2-Second Speech Reset", text: "Pausing calmly for 2 seconds after losing your place on stage projects poise and self-control." },
+              { title: "Example 2: Action Before Comfort", text: "Volunteering to answer one question in class builds real confidence through practice." }
+            ]
+          },
+          {
+            label: "Month 2: Stress Reset",
+            examples: [
+              { title: "Example 1: Pre-Exam Physiological Sigh", text: "Taking three double-inhale, long-exhale breaths slows a racing heart within 60 seconds before a test." },
+              { title: "Example 2: 5-4-3-2-1 Sensory Grounding", text: "Naming nearby sights and sounds pulls racing thoughts back into the present moment." }
+            ]
+          },
+          {
+            label: "Month 3: Feedback",
+            examples: [
+              { title: "Example 1: Separating Draft From Self", text: "Treating teacher edits on an essay as free coaching turns critique into higher grades." },
+              { title: "Example 2: Asking Specific Questions", text: "Asking 'Which paragraph needs stronger evidence?' turns vague criticism into an action plan." }
+            ]
+          },
+          {
+            label: "Month 4: Boundaries",
+            examples: [
+              { title: "Example 1: Polite Exam-Night Decline", text: "Saying 'I can't help tonight because I'm revising for tomorrow's test, but I'm free tomorrow afternoon' protects study time respectfully." },
+              { title: "Example 2: Digital Wind-Down", text: "Muting non-urgent group chats 45 minutes before sleep prevents late-night stress." }
+            ]
+          },
+          {
+            label: "Month 5: Reframing",
+            examples: [
+              { title: "Example 1: Replacing 'Always/Never' Self-Talk", text: "Shifting from 'I'm terrible at science' to 'I need 30 minutes practicing chemical equations' restores motivation." },
+              { title: "Example 2: Behind-the-Scenes Reality", text: "Remembering that social media shows edited highlights prevents unfair self-comparison." }
+            ]
+          },
+          {
+            label: "Month 6: Mastery",
+            examples: [
+              { title: "Example 1: Transition Toolkit", text: "Combining physiological breathing, healthy boundaries, and cognitive reframing during college admissions or finals." },
+              { title: "Example 2: Daily Self-Trust Habit", text: "Keeping one small daily commitment reinforces steady emotional resilience." }
+            ]
+          }
+        ]
+      },
+      skillcraft: {
+        title: "SkillCraft (Art & Culture Appreciation)",
+        icon: "🎭",
+        desc: "Real-world visual & cultural analyses and randomized 6-month mastery quizzes.",
+        months: [
+          {
+            label: "Month 1: Visual Eye",
+            examples: [
+              { title: "Example 1: Warm-vs-Cool Focal Contrast", text: "Noticing how a warm candlelit face stands out against deep cool shadows reveals how painters direct attention." },
+              { title: "Example 2: The 30-Second Slow Look", text: "Observing a painting for 30 full seconds uncovers background storytelling missed in a 2-second glance." }
+            ]
+          },
+          {
+            label: "Month 2: Composition",
+            examples: [
+              { title: "Example 1: Rule of Thirds Photography", text: "Placing a monument or speaker off-center on a 3×3 grid intersection makes slides and photos feel dynamic." },
+              { title: "Example 2: Architectural Leading Lines", text: "Using a temple corridor or bridge railing to lead the viewer's eye straight toward the main subject." }
+            ]
+          },
+          {
+            label: "Month 3: Architecture",
+            examples: [
+              { title: "Example 1: Stepwell Climate Engineering", text: "Exploring how Rani ki Vav combined monsoon water storage with natural subterranean cooling." },
+              { title: "Example 2: Jali Lattice Airflow", text: "Seeing how carved stone screens filter harsh sunlight while accelerating cooling breezes." }
+            ]
+          },
+          {
+            label: "Month 4: Cinema Craft",
+            examples: [
+              { title: "Example 1: Muted-Scene Framing Study", text: "Watching a dramatic movie scene on mute reveals how low camera angles communicate heroics and power." },
+              { title: "Example 2: Tempo & Tension", text: "Noticing how a slowing musical pulse signals emotional turning points in film." }
+            ]
+          },
+          {
+            label: "Month 5: Cultural Traditions",
+            examples: [
+              { title: "Example 1: Natural Indigo & Block Printing", text: "Appreciating the multi-stage botanical dye chemistry and carved wooden geometry behind Ajrakh textiles." },
+              { title: "Example 2: Oral Folk Storytelling", text: "Recognizing how regional puppetry and folk theatre preserved history across generations." }
+            ]
+          },
+          {
+            label: "Month 6: Mastery",
+            examples: [
+              { title: "Example 1: Clean Presentation Slide Design", text: "Applying negative space, Rule of Thirds, and high contrast to create standout competition slides." },
+              { title: "Example 2: Mindful Cultural Travel", text: "Reading any city's history through its local architecture, crafts, and visual traditions." }
+            ]
+          }
+        ]
+      }
+    };
+
+    let currentMode = "examples";
+    let currentTopic = null;
+    let currentMonth = 0;
+
+    // Randomized Quiz Session State
+    let activeQuizQuestions = [];
+    let qIndex = 0;
+    let score = 0;
+
+    function switchMode(mode) {
+      currentMode = mode;
+      document.getElementById("tab-examples").classList.toggle("active", mode === "examples");
+      document.getElementById("tab-quizzes").classList.toggle("active", mode === "quizzes");
+      if (currentTopic) {
+        renderMonthGrid();
+        selectMonth(0);
+      } else {
+        renderHub();
+      }
+    }
+
+    function renderHub() {
+      const hub = document.getElementById("topics-hub");
+      hub.innerHTML = "";
+      Object.keys(practiceData).forEach(key => {
+        const item = practiceData[key];
+        const unlocked = getUnlockedMonth(key);
+        const card = document.createElement("div");
+        card.className = "topic-card";
+        card.onclick = () => openTopic(key);
+        card.innerHTML = `
+          <div>
+            <div class="topic-top">
+              <h3>${item.title}</h3>
+              <div class="topic-icon">${item.icon}</div>
             </div>
-            <div class="mq-title">${mq.monthTitle}</div>
-            <div class="mq-sub" style="margin-top:6px;">${mq.questions.length} Mastery Questions • Score 100% to unlock next</div>
-          </button>
+            <p class="topic-desc">${item.desc}</p>
+          </div>
+          <div class="topic-footer">
+            <span class="progress-badge">${currentMode === 'quizzes' ? `Quiz Unlocked: Month ${unlocked + 1}/6` : '6 Months • Real-Life Examples'}</span>
+            <button type="button" class="btn-open">${currentMode === 'quizzes' ? 'Start Randomized Quiz →' : 'View Examples →'}</button>
+          </div>
         `;
-      }).join("");
-
-      document.getElementById("panel-content").innerHTML = `
-        <span class="section-tag tag-orange">${data.icon} ${data.title}</span>
-        <h2 style="font-size: 1.85rem; font-weight: 800; color: #0f172a; margin: 10px 0 8px;">Select Monthly Quiz</h2>
-        <p style="color: #475569;">Get <strong>all questions correct (100%)</strong> in Month 1 to unlock Month 2, and progress sequentially through Month 6.</p>
-        <div class="month-quiz-grid">${gridHTML}</div>
-      `;
-      window.scrollTo({ top: 0, behavior: "smooth" });
+        hub.appendChild(card);
+      });
     }
 
-    function startMonthlyQuiz(key, monthIdx) {
-      activeTopicKey = key;
-      activeMonthIdx = monthIdx;
-      qIndex = 0;
-      score = 0;
-      document.getElementById("example-roadmap-box").style.display = "none";
-      renderQuestion();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function openTopic(key) {
+      currentTopic = key;
+      currentMonth = 0;
+      document.getElementById("topics-hub").style.display = "none";
+      document.getElementById("detail-view").style.display = "block";
+      document.getElementById("detail-topic-title").innerText = `${practiceData[key].icon} ${practiceData[key].title}`;
+      renderMonthGrid();
+      selectMonth(0);
     }
 
-    function renderQuestion() {
-      const data = topicsData[activeTopicKey];
-      const mq = data.monthlyQuizzes[activeMonthIdx];
-      const qObj = mq.questions[qIndex];
-      const total = mq.questions.length;
+    function backToHub() {
+      currentTopic = null;
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("topics-hub").style.display = "grid";
+      renderHub();
+    }
 
-      let optionsHTML = qObj.options.map((opt, idx) => `
-        <button class="option-btn" id="opt-${idx}" onclick="selectOption(${idx})">${opt}</button>
+    function renderMonthGrid() {
+      const topic = practiceData[currentTopic];
+      const unlocked = getUnlockedMonth(currentTopic);
+      const grid = document.getElementById("month-grid");
+      grid.innerHTML = "";
+
+      topic.months.forEach((m, idx) => {
+        const isLocked = (currentMode === "quizzes" && idx > unlocked);
+        const isCompleted = (currentMode === "quizzes" && idx < unlocked);
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "month-card" +
+          (idx === currentMonth ? " active" : "") +
+          (isCompleted ? " completed" : "") +
+          (isLocked ? " locked" : "");
+
+        let statusText = "📖 Open Examples";
+        if (currentMode === "quizzes") {
+          if (isLocked) statusText = "🔒 Locked (Pass Prev 100%)";
+          else if (isCompleted) statusText = "✅ Mastered (100%)";
+          else statusText = "🎯 Ready (Randomized Set)";
+        }
+
+        card.innerHTML = `
+          <span class="month-status">${statusText}</span>
+          <h4>${m.label}</h4>
+        `;
+        card.onclick = () => {
+          if (isLocked) {
+            alert(`Score 100% on ${topic.months[idx - 1].label} Quiz first to unlock ${m.label}!`);
+            return;
+          }
+          selectMonth(idx);
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    function selectMonth(idx) {
+      currentMonth = idx;
+      renderMonthGrid();
+      const topic = practiceData[currentTopic];
+      const monthObj = topic.months[idx];
+      const panel = document.getElementById("panel-content");
+
+      if (currentMode === "examples") {
+        let html = `<span class="panel-badge">${monthObj.label} • Real-Life Case Studies</span>`;
+        html += `<h2>How ${monthObj.label.split(': ')[1]} Works in Real Life</h2>`;
+        monthObj.examples.forEach(ex => {
+          html += `
+            <div class="scenario-block">
+              <h4>${ex.title}</h4>
+              <p>${ex.text}</p>
+            </div>
+          `;
+        });
+        html += `<button type="button" class="btn-primary" style="margin-top: 20px;" onclick="switchMode('quizzes')">Take ${monthObj.label} Randomized Quiz →</button>`;
+        panel.innerHTML = html;
+      } else {
+        // Generate a brand-new randomized 3-question set with shuffled options & randomized numbers!
+        activeQuizQuestions = buildRandomizedMonthQuiz(currentTopic, idx);
+        qIndex = 0;
+        score = 0;
+        renderQuizQuestion();
+      }
+    }
+
+    function renderQuizQuestion() {
+      const topic = practiceData[currentTopic];
+      const monthObj = topic.months[currentMonth];
+      const qObj = activeQuizQuestions[qIndex];
+      const panel = document.getElementById("panel-content");
+
+      let optsHTML = qObj.options.map((opt, i) => `
+        <button type="button" class="opt-btn" id="opt-${i}" onclick="submitAnswer(${i})">${opt}</button>
       `).join("");
 
-      document.getElementById("panel-content").innerHTML = `
-        <div class="quiz-progress">${data.icon} ${mq.monthTitle} • Question ${qIndex + 1} of ${total}</div>
-        <h2 class="quiz-question">${qObj.q}</h2>
-        <div class="options-grid">${optionsHTML}</div>
-        <div class="feedback-banner" id="feedback-box"></div>
-        <button class="btn-primary" id="next-q-btn" style="display:none;" onclick="nextQuestion()">
-          ${qIndex === total - 1 ? "See Quiz Result →" : "Next Question →"}
-        </button>
+      panel.innerHTML = `
+        <span class="panel-badge">${monthObj.label} • Question ${qIndex + 1} of ${activeQuizQuestions.length}</span>
+        <div class="anti-cheat-note">🔀 Anti-Copy Mode Active: Fresh randomized question pool, shuffled options, and no answer reveals on mistakes.</div>
+        <div class="quiz-question">${qObj.q}</div>
+        <div class="quiz-options">${optsHTML}</div>
+        <div class="feedback-box" id="quiz-feedback"></div>
+        <button type="button" class="btn-primary" id="next-q-btn" style="display:none;" onclick="nextQuestion()">Next Question →</button>
       `;
     }
 
-    function selectOption(selectedIdx) {
-      const qObj = topicsData[activeTopicKey].monthlyQuizzes[activeMonthIdx].questions[qIndex];
-      const buttons = document.querySelectorAll(".option-btn");
-      buttons.forEach(btn => btn.disabled = true);
+    function submitAnswer(selected) {
+      const qObj = activeQuizQuestions[qIndex];
+      const btns = document.querySelectorAll(".opt-btn");
+      btns.forEach(b => b.disabled = true);
 
-      const feedback = document.getElementById("feedback-box");
-      if (selectedIdx === qObj.answer) {
+      const fb = document.getElementById("quiz-feedback");
+      if (selected === qObj.answer) {
         score++;
-        document.getElementById(`opt-${selectedIdx}`).classList.add("correct");
-        feedback.className = "feedback-banner show feedback-correct";
-        feedback.innerHTML = `<strong>Correct!</strong> ${qObj.explanation}`;
+        document.getElementById(`opt-${selected}`).classList.add("correct");
+        fb.className = "feedback-box show ok";
+        fb.innerHTML = `<strong>Correct!</strong> Well done.`;
       } else {
-        document.getElementById(`opt-${selectedIdx}`).classList.add("wrong");
-        document.getElementById(`opt-${qObj.answer}`).classList.add("correct");
-        feedback.className = "feedback-banner show feedback-wrong";
-        feedback.innerHTML = `<strong>Incorrect.</strong> ${qObj.explanation}`;
+        // NEVER highlight or reveal the correct answer when wrong!
+        document.getElementById(`opt-${selected}`).classList.add("wrong");
+        fb.className = "feedback-box show bad";
+        fb.innerHTML = `<strong>Incorrect.</strong> Review the lesson notes and try again with a fresh randomized question set.`;
       }
-      document.getElementById("next-q-btn").style.display = "inline-block";
+
+      const nextBtn = document.getElementById("next-q-btn");
+      nextBtn.style.display = "inline-block";
+      nextBtn.innerText = (qIndex + 1 < activeQuizQuestions.length) ? "Next Question →" : "See Final Result →";
     }
 
     function nextQuestion() {
-      const mq = topicsData[activeTopicKey].monthlyQuizzes[activeMonthIdx];
-      const total = mq.questions.length;
-      qIndex++;
-
-      if (qIndex < total) {
-        renderQuestion();
+      if (qIndex + 1 < activeQuizQuestions.length) {
+        qIndex++;
+        renderQuizQuestion();
       } else {
-        const passedAll = score === total;
-        if (passedAll) {
-          unlockNextMonth(activeTopicKey, activeMonthIdx);
-        }
+        showQuizResult();
+      }
+    }
 
-        const hasNextMonth = activeMonthIdx + 1 < 6;
-        document.getElementById("panel-content").innerHTML = `
-          <span class="section-tag ${passedAll ? 'tag-green' : 'tag-orange'}">
-            ${passedAll ? "🎉 100% Perfect Score!" : "🔒 Next Month Still Locked"}
-          </span>
-          <h2 style="font-size: 1.9rem; font-weight: 800; color: #0f172a; margin: 12px 0;">
-            You scored ${score} out of ${total} on ${mq.monthTitle}!
-          </h2>
-          <p style="font-size: 1.05rem; color: #475569; line-height: 1.6; margin-bottom: 24px;">
-            ${passedAll
-              ? (hasNextMonth ? `Awesome! You answered every question correctly and unlocked <strong>Month ${activeMonthIdx + 2} Quiz</strong>!` : "Incredible! You have conquered all 6 months of quizzes in this topic!")
-              : `You must get <strong>all ${total} answers correct (100%)</strong> to unlock Month ${activeMonthIdx + 2}. Review the monthly case study and try again!`}
+    function showQuizResult() {
+      const topic = practiceData[currentTopic];
+      const monthObj = topic.months[currentMonth];
+      const total = activeQuizQuestions.length;
+      const passed = (score === total);
+      const panel = document.getElementById("panel-content");
+
+      if (passed) {
+        if (currentMonth + 1 < topic.months.length) {
+          setUnlockedMonth(currentTopic, currentMonth + 1);
+        }
+        renderMonthGrid();
+        panel.innerHTML = `
+          <span class="panel-badge" style="background:#dcfce7; color:#065f46;">100% Mastery Achieved!</span>
+          <h2>🎉 ${monthObj.label} Passed (${score}/${total})</h2>
+          <p style="font-size:1.05rem; color:#334155; margin-bottom:22px; line-height:1.6;">
+            ${currentMonth + 1 < topic.months.length
+              ? `Awesome work! <strong>${topic.months[currentMonth + 1].label}</strong> is now unlocked.`
+              : `Congratulations! You have mastered all 6 months of <strong>${topic.title}</strong>!`}
           </p>
-          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-            ${passedAll && hasNextMonth
-              ? `<button class="btn-primary" onclick="startMonthlyQuiz('${activeTopicKey}', ${activeMonthIdx + 1})">Start Month ${activeMonthIdx + 2} Quiz →</button>`
-              : `<button class="btn-primary" onclick="startMonthlyQuiz('${activeTopicKey}', ${activeMonthIdx})">Retake ${mq.monthTitle}</button>`}
-            <button class="btn-primary" style="background:#0b162c;" onclick="openMonthQuizSelector('${activeTopicKey}')">View All 6 Months</button>
+          ${currentMonth + 1 < topic.months.length
+            ? `<button type="button" class="btn-primary" onclick="selectMonth(${currentMonth + 1})">Start ${topic.months[currentMonth + 1].label} →</button>`
+            : `<button type="button" class="btn-primary" onclick="backToHub()">Choose Another Topic →</button>`}
+        `;
+      } else {
+        panel.innerHTML = `
+          <span class="panel-badge" style="background:#fee2e2; color:#991b1b;">Score: ${score}/${total} — 100% Required</span>
+          <h2>Almost There!</h2>
+          <p style="font-size:1.05rem; color:#334155; margin-bottom:22px; line-height:1.6;">
+            You need <strong>${total}/${total} (100%)</strong> to unlock the next month. Retry now with a <strong>newly randomized set of questions and numbers</strong>, or review the lesson first.
+          </p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <button type="button" class="btn-primary" onclick="selectMonth(${currentMonth})">Retry (New Randomized Set) ↻</button>
+            <button type="button" class="btn-primary" style="background:#475569;" onclick="window.location.href='lessons.html?topic=${currentTopic}'">Review Lesson Notes 📚</button>
           </div>
         `;
       }
     }
 
-    function resetHub() {
-      buildHubLists();
-      document.getElementById("example-roadmap-box").style.display = "none";
-      document.getElementById("interactive-panel").style.display = "none";
-      document.getElementById("hub-view").style.display = "grid";
-      window.history.replaceState({}, document.title, "quizzes.html");
-    }
-
     updateHeaderPlanBadge();
-    buildHubLists();
+    renderHub();
+
     const params = new URLSearchParams(window.location.search);
     const quizParam = params.get("quiz");
-    if (quizParam && topicsData[quizParam]) {
-      openMonthQuizSelector(quizParam);
+    if (quizParam && practiceData[quizParam]) {
+      currentMode = "quizzes";
+      document.getElementById("tab-examples").classList.remove("active");
+      document.getElementById("tab-quizzes").classList.add("active");
+      openTopic(quizParam);
     }
   </script>
 </body>
