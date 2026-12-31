@@ -37,6 +37,12 @@
       font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;
     }
     .status-pill.premium { background-color: #10b981; }
+    .auth-pill {
+      background-color: #ffffff; color: #0b162c; border: none; padding: 7px 15px;
+      border-radius: 20px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      white-space: nowrap; transition: 0.2s;
+    }
+    .auth-pill:hover { background-color: #e2e8f0; }
 
     /* Hero Section with Photo on Right */
     .hero {
@@ -179,18 +185,10 @@
       background: linear-gradient(180deg, #ffffff, #eff6ff);
       border-color: #3b82f6; box-shadow: 0 8px 20px rgba(59, 130, 246, 0.14);
     }
-    .badge-icon {
-      font-size: 2.8rem; display: block; margin-bottom: 10px;
-    }
-    .badge-item.locked .badge-icon {
-      filter: grayscale(100%); opacity: 0.42;
-    }
-    .badge-label {
-      font-size: 0.92rem; font-weight: 800; color: #0f172a;
-    }
-    .badge-item.locked .badge-label {
-      font-size: 1.1rem; color: #94a3b8;
-    }
+    .badge-icon { font-size: 2.8rem; display: block; margin-bottom: 10px; }
+    .badge-item.locked .badge-icon { filter: grayscale(100%); opacity: 0.42; }
+    .badge-label { font-size: 0.92rem; font-weight: 800; color: #0f172a; }
+    .badge-item.locked .badge-label { font-size: 1.1rem; color: #94a3b8; }
 
     /* First-Time-Only Spotlight Walkthrough */
     .tour-backdrop {
@@ -265,6 +263,7 @@
     <div class="nav-actions">
       <a href="#achievements" class="streak-pill" title="View Your Streak & Badges">🔥 <span id="nav-streak-count">1</span></a>
       <a href="about.html#plans" id="plan-status-pill" class="status-pill">Free (5/5 left)</a>
+      <button type="button" id="auth-btn" class="auth-pill" onclick="toggleStudentLogin()">👤 Log In</button>
     </div>
   </nav>
 
@@ -413,6 +412,30 @@
       { id: "streak_7", icon: "👑", title: "7-Day Unstoppable" }
     ];
 
+    function syncAuthButton() {
+      const savedUser = localStorage.getItem("sb_student_name");
+      const btn = document.getElementById("auth-btn");
+      if (btn) {
+        btn.textContent = savedUser ? `👤 ${savedUser}` : "👤 Log In";
+      }
+    }
+
+    function toggleStudentLogin() {
+      const savedUser = localStorage.getItem("sb_student_name");
+      if (savedUser) {
+        if (confirm(`Signed in as ${savedUser}. Do you want to sign out?`)) {
+          localStorage.removeItem("sb_student_name");
+          syncAuthButton();
+        }
+      } else {
+        const name = prompt("Enter your Student Name to sign in:");
+        if (name && name.trim()) {
+          localStorage.setItem("sb_student_name", name.trim());
+          syncAuthButton();
+        }
+      }
+    }
+
     function syncStreaksAndBadges() {
       const today = new Date().toDateString();
       const yesterday = new Date(Date.now() - 86400000).toDateString();
@@ -521,6 +544,7 @@
       );
     }
 
+    syncAuthButton();
     syncStreaksAndBadges();
     updateHeaderPlanBadge();
     initHomeSpotlightTour();
