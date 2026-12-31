@@ -23,6 +23,15 @@
       height: 100%; display: flex; align-items: center; padding: 0 16px; transition: 0.2s;
     }
     .nav-links a.active, .nav-links a:hover { background-color: #0066cc; color: #ffffff; }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: linear-gradient(135deg, #ff7b00, #ff4500);
+      color: #ffffff; padding: 6px 14px; border-radius: 20px;
+      font-weight: 800; font-size: 0.9rem; text-decoration: none;
+      box-shadow: 0 3px 10px rgba(255, 107, 0, 0.35); transition: transform 0.2s;
+    }
+    .streak-pill:hover { transform: translateY(-2px) scale(1.04); }
     .status-pill {
       background-color: #0066cc; color: #ffffff; padding: 7px 16px; border-radius: 20px;
       font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;
@@ -38,7 +47,7 @@
 
     .container { max-width: 1100px; margin: 0 auto; padding: 45px 20px 80px; }
 
-    .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; padding: 6px; border-radius: 20px; }
     .topic-select-card {
       background: #ffffff; border-radius: 18px; padding: 26px; border: 1px solid #e2e8f0;
       box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); cursor: pointer; transition: 0.2s;
@@ -68,9 +77,14 @@
     }
 
     #lesson-reader { display: none; max-width: 880px; margin: 0 auto; }
+    .reader-top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
     .back-btn {
       background: none; border: none; color: #0066cc; font-weight: 700; font-size: 0.95rem;
-      cursor: pointer; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 6px;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .autosave-pill {
+      background: #dcfce7; color: #166534; font-size: 0.82rem; font-weight: 700;
+      padding: 5px 12px; border-radius: 14px;
     }
 
     .roadmap-box {
@@ -153,6 +167,40 @@
       border-radius: 26px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
     }
 
+    /* First-Time Interactive Spotlight Walkthrough */
+    .tour-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 22, 44, 0.72);
+      z-index: 9990; display: none;
+    }
+    .tour-spotlight {
+      position: relative !important; z-index: 9995 !important;
+      background-color: #f4f7fa;
+      box-shadow: 0 0 0 6px #ff9900, 0 0 30px rgba(255, 153, 0, 0.85) !important;
+    }
+    .tour-tooltip {
+      position: fixed; z-index: 9999; background: #ffffff; color: #0f172a;
+      max-width: 350px; padding: 20px 22px; border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); border: 3px solid #ff9900;
+      display: none;
+    }
+    .tour-hand {
+      font-size: 2.1rem; display: inline-block;
+      animation: handTap 0.9s infinite ease-in-out; margin-bottom: 6px;
+    }
+    @keyframes handTap {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.12); }
+    }
+    .tour-tooltip p {
+      font-size: 0.98rem; line-height: 1.5; font-weight: 600;
+      color: #1e293b; margin-bottom: 14px;
+    }
+    .tour-actions { display: flex; justify-content: flex-end; }
+    .btn-tour-next {
+      background: #0066cc; color: #ffffff; border: none; padding: 9px 18px;
+      border-radius: 20px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+
     .mobile-bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #0b162c; border-top: 1px solid #1e293b; z-index: 1500;
@@ -183,10 +231,14 @@
     <div class="nav-links">
       <a href="index.html">Home</a>
       <a href="lessons.html" class="active">Lessons</a>
-      <a href="quizzes.html">Quizzes &amp; Examples</a>
+      <a href="quizzes.html" id="nav-quizzes-link">Quizzes &amp; Examples</a>
+      <a href="quests.html">Quests</a>
       <a href="about.html">About Us</a>
     </div>
-    <a href="about.html#plans" id="plan-status-pill" class="status-pill">Free (5/5 left)</a>
+    <div class="nav-actions">
+      <a href="index.html#achievements" class="streak-pill" title="View Your Streak & Badges">🔥 <span id="nav-streak-count">1</span></a>
+      <a href="about.html#plans" id="plan-status-pill" class="status-pill">Free (5/5 left)</a>
+    </div>
   </nav>
 
   <div class="page-banner">
@@ -198,7 +250,10 @@
     <div id="topic-hub" class="topics-grid"></div>
 
     <div id="lesson-reader">
-      <button class="back-btn" onclick="showHub()">← Back to All 6 Courses</button>
+      <div class="reader-top-row">
+        <button class="back-btn" onclick="showHub()">← Back to All 6 Courses</button>
+        <span class="autosave-pill" id="autosave-status">💾 Auto-Saved Progress</span>
+      </div>
 
       <div class="roadmap-box">
         <div class="roadmap-title" id="roadmap-header">6-Month Course • Click Any Month</div>
@@ -233,6 +288,16 @@
     </div>
   </div>
 
+  <!-- First-Time Interactive Spotlight Walkthrough -->
+  <div class="tour-backdrop" id="tour-backdrop"></div>
+  <div class="tour-tooltip" id="tour-tooltip">
+    <div class="tour-hand" id="tour-hand">👆</div>
+    <p id="tour-text"></p>
+    <div class="tour-actions">
+      <button class="btn-tour-next" id="tour-next-btn">Got it ✓</button>
+    </div>
+  </div>
+
   <footer>
     <p>&copy; 2026 SkillBridge — Bridging the gap between classroom education and real-world readiness.</p>
   </footer>
@@ -241,7 +306,7 @@
     <a href="index.html" class="mobile-tab"><span class="icon">🏠</span>Home</a>
     <a href="lessons.html" class="mobile-tab active"><span class="icon">📚</span>Lessons</a>
     <a href="quizzes.html" class="mobile-tab"><span class="icon">🎯</span>Quizzes</a>
-    <a href="about.html" class="mobile-tab"><span class="icon">💎</span>Plans</a>
+    <a href="quests.html" class="mobile-tab"><span class="icon">🧭</span>Quests</a>
   </div>
 
   <script>
@@ -983,7 +1048,7 @@
                   "Three physiological sighs (double nasal inhale followed by a long, slow mouth exhale).",
                   "Holding your breath for as long as possible.",
                   "Fast, shallow breathing.",
-                  " frantically flipping through ten chapters at once."
+                  "Frantically flipping through ten chapters at once."
                 ],
                 answer: 0,
                 explanation: "Long, controlled exhales stimulate the parasympathetic nervous system and quickly reduce acute physical stress."
@@ -1191,9 +1256,33 @@
       }
     };
 
+    const TRACK_BADGE_MAP = {
+      finance: "finance_master",
+      household: "household_master",
+      time: "time_master",
+      media: "media_master",
+      mental: "mental_master",
+      skillcraft: "skillcraft_master"
+    };
+
     let currentTopicKey = null;
     let currentMonthIndex = 0;
     let currentStepIndex = 0;
+
+    function syncLessonStreak() {
+      const streakData = JSON.parse(localStorage.getItem("sb_streak_data") || '{"current":1}');
+      const el = document.getElementById("nav-streak-count");
+      if (el) el.textContent = streakData.current || 1;
+    }
+
+    function unlockBadge(badgeId) {
+      if (!badgeId) return;
+      const unlocked = JSON.parse(localStorage.getItem("sb_unlocked_badges") || "[]");
+      if (!unlocked.includes(badgeId)) {
+        unlocked.push(badgeId);
+        localStorage.setItem("sb_unlocked_badges", JSON.stringify(unlocked));
+      }
+    }
 
     function renderHub() {
       const hub = document.getElementById("topic-hub");
@@ -1221,20 +1310,24 @@
       });
     }
 
-    function openCourse(key) {
-      if (!recordLessonView()) return;
+    function openCourse(key, startMonth = 0, startStep = 0, isResumed = false) {
+      if (!isResumed && !recordLessonView()) return;
       currentTopicKey = key;
-      currentMonthIndex = 0;
-      currentStepIndex = 0;
+      currentMonthIndex = startMonth;
+      currentStepIndex = startStep;
       document.getElementById("topic-hub").style.display = "none";
       document.getElementById("lesson-reader").style.display = "block";
       document.getElementById("roadmap-header").innerText = `${courses[key].title} — 6-Month Course`;
+      document.getElementById("autosave-status").innerText = isResumed
+        ? "🔄 Resumed Where You Left Off"
+        : "💾 Auto-Saved Progress";
       renderMonthsBar();
       renderStep();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showHub() {
+      localStorage.removeItem("sb_lesson_resume");
       document.getElementById("lesson-reader").style.display = "none";
       document.getElementById("topic-hub").style.display = "grid";
       window.history.replaceState({}, document.title, "lessons.html");
@@ -1264,6 +1357,19 @@
       const course = courses[currentTopicKey];
       const monthObj = course.months[currentMonthIndex];
       const step = monthObj.steps[currentStepIndex];
+
+      // Automatic Save & Resume Bookmark
+      localStorage.setItem("sb_lesson_resume", JSON.stringify({
+        topicKey: currentTopicKey,
+        monthIndex: currentMonthIndex,
+        stepIndex: currentStepIndex
+      }));
+
+      // Unlock track mastery badge on Month 6 Capstone
+      if (currentMonthIndex === course.months.length - 1) {
+        unlockBadge(TRACK_BADGE_MAP[currentTopicKey]);
+        unlockBadge("fast_track");
+      }
 
       const badgeEl = document.getElementById("slide-step-badge");
       badgeEl.innerText = step.badge;
@@ -1300,7 +1406,10 @@
 
       if (isLastMonth && isLastStep) {
         nextBtn.innerText = "Take Month 1–6 Quizzes →";
-        nextBtn.onclick = () => window.location.href = `quizzes.html?quiz=${currentTopicKey}`;
+        nextBtn.onclick = () => {
+          localStorage.setItem("sb_tour_stage", "go_quizzes");
+          window.location.href = `quizzes.html?quiz=${currentTopicKey}`;
+        };
       } else if (isLastStep) {
         nextBtn.innerText = `Next: ${course.months[currentMonthIndex + 1].label} →`;
         nextBtn.onclick = () => changeSlide(1);
@@ -1325,6 +1434,20 @@
         document.getElementById(`inline-opt-${step.answer}`).classList.add("correct");
         fb.className = "inline-feedback show bad";
         fb.innerHTML = `<strong>Review Note:</strong> ${step.explanation}`;
+      }
+
+      // First-time walkthrough: after completing a lesson check, guide user to Quizzes & Examples
+      if (localStorage.getItem("sb_tour_stage") === "lessons_reading") {
+        localStorage.setItem("sb_tour_stage", "go_quizzes");
+        showTourStep(
+          document.getElementById("nav-quizzes-link"),
+          "👆",
+          "Nice work! Next, head to \"Quizzes & Examples\" to test your judgment with a quiz or Spot the Trap—or explore a Real-Life Example!",
+          "Go to Quizzes & Examples →",
+          () => {
+            window.location.href = "quizzes.html";
+          }
+        );
       }
     }
 
@@ -1355,13 +1478,69 @@
       window.scrollTo({ top: 150, behavior: "smooth" });
     }
 
+    function showTourStep(targetEl, handEmoji, message, btnLabel, onNext) {
+      if (!targetEl) return;
+      const backdrop = document.getElementById("tour-backdrop");
+      const tooltip = document.getElementById("tour-tooltip");
+      const hand = document.getElementById("tour-hand");
+      const text = document.getElementById("tour-text");
+      const nextBtn = document.getElementById("tour-next-btn");
+
+      document.querySelectorAll(".tour-spotlight").forEach(el => el.classList.remove("tour-spotlight"));
+
+      backdrop.style.display = "block";
+      targetEl.classList.add("tour-spotlight");
+      hand.textContent = handEmoji;
+      text.textContent = message;
+      nextBtn.textContent = btnLabel;
+
+      const rect = targetEl.getBoundingClientRect();
+      tooltip.style.display = "block";
+      tooltip.style.top = Math.min(window.innerHeight - 190, Math.max(82, rect.top + 20)) + "px";
+      tooltip.style.left = Math.max(16, Math.min(window.innerWidth - 370, rect.left + 20)) + "px";
+
+      nextBtn.onclick = onNext;
+    }
+
+    function initLessonsTour() {
+      const tourStage = localStorage.getItem("sb_tour_stage");
+      const hubEl = document.getElementById("topic-hub");
+
+      if (tourStage === "lessons_grid" && hubEl && hubEl.style.display !== "none") {
+        showTourStep(
+          hubEl,
+          "👆",
+          "Choose any track from these six topics and read through your first chapter!",
+          "Got it ✓",
+          () => {
+            document.getElementById("tour-backdrop").style.display = "none";
+            document.getElementById("tour-tooltip").style.display = "none";
+            hubEl.classList.remove("tour-spotlight");
+            localStorage.setItem("sb_tour_stage", "lessons_reading");
+          }
+        );
+      }
+    }
+
+    syncLessonStreak();
     updateHeaderPlanBadge();
     renderHub();
+
     const urlParams = new URLSearchParams(window.location.search);
     const topicParam = urlParams.get("topic");
+    const selectedFromHome = localStorage.getItem("sb_selected_topic");
+    const savedResume = JSON.parse(localStorage.getItem("sb_lesson_resume") || "null");
+
     if (topicParam && courses[topicParam]) {
       openCourse(topicParam);
+    } else if (selectedFromHome && courses[selectedFromHome]) {
+      localStorage.removeItem("sb_selected_topic");
+      openCourse(selectedFromHome);
+    } else if (savedResume && courses[savedResume.topicKey]) {
+      openCourse(savedResume.topicKey, savedResume.monthIndex || 0, savedResume.stepIndex || 0, true);
     }
+
+    initLessonsTour();
   </script>
 </body>
 </html>
