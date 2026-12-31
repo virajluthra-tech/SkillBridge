@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0066cc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
-  <title>SkillBridge – 6-Month Mastery Course</title>
+  <title>SkillBridge – 6-Month Guided Lessons</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -23,15 +23,12 @@
       height: 100%; display: flex; align-items: center; padding: 0 16px; transition: 0.2s;
     }
     .nav-links a.active, .nav-links a:hover { background-color: #0066cc; color: #ffffff; }
-    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
     .streak-pill {
-      display: inline-flex; align-items: center; gap: 5px;
-      background: linear-gradient(135deg, #ff7b00, #ff4500);
-      color: #ffffff; padding: 6px 14px; border-radius: 20px;
-      font-weight: 800; font-size: 0.9rem; text-decoration: none;
-      box-shadow: 0 3px 10px rgba(255, 107, 0, 0.35); transition: transform 0.2s;
+      background-color: #1e293b; color: #fbbf24; border: 1px solid #334155;
+      padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.82rem;
+      text-decoration: none; white-space: nowrap;
     }
-    .streak-pill:hover { transform: translateY(-2px) scale(1.04); }
     .status-pill {
       background-color: #0066cc; color: #ffffff; padding: 7px 16px; border-radius: 20px;
       font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;
@@ -40,44 +37,49 @@
 
     .page-banner {
       background: linear-gradient(135deg, #0066cc, #004c99); color: #ffffff;
-      padding: 48px 5%; text-align: center;
+      padding: 46px 5%; text-align: center;
     }
     .page-banner h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 10px; }
-    .page-banner p { font-size: 1.05rem; color: #e0f2fe; max-width: 680px; margin: 0 auto; }
+    .page-banner p { font-size: 1.05rem; color: #e0f2fe; max-width: 720px; margin: 0 auto; }
 
-    .container { max-width: 1100px; margin: 0 auto; padding: 45px 20px 80px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 40px 20px 80px; }
 
-    .topics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; padding: 6px; border-radius: 20px; }
+    /* 2x3 Topic Selector Grid */
+    .topic-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; border-radius: 22px; }
     .topic-select-card {
       background: #ffffff; border-radius: 18px; padding: 26px; border: 1px solid #e2e8f0;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); cursor: pointer; transition: 0.2s;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); cursor: pointer; transition: 0.22s;
       display: flex; flex-direction: column; justify-content: space-between;
     }
     .topic-select-card:hover { transform: translateY(-4px); border-color: #0066cc; box-shadow: 0 12px 26px rgba(0, 102, 204, 0.14); }
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 12px; }
-    .card-top h3 { font-size: 1.3rem; font-weight: 700; color: #0f172a; line-height: 1.3; }
-    .card-icon {
-      font-size: 2.1rem; background: #f0f7ff; width: 60px; height: 60px; flex-shrink: 0;
-      display: flex; align-items: center; justify-content: center; border-radius: 14px;
-    }
     .guided-pill {
-      display: inline-block; background: #e0f2fe; color: #0066cc; font-size: 0.76rem;
-      font-weight: 700; padding: 4px 12px; border-radius: 12px; margin-bottom: 10px; width: fit-content;
+      display: inline-block; align-self: flex-start; background: #e0f2fe; color: #0066cc;
+      font-size: 0.74rem; font-weight: 800; text-transform: uppercase; padding: 4px 11px;
+      border-radius: 12px; margin-bottom: 12px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .card-top h3 { font-size: 1.28rem; font-weight: 700; color: #0f172a; }
+    .card-icon {
+      font-size: 2rem; background: #f0f7ff; width: 58px; height: 58px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; border-radius: 14px;
     }
     .card-desc { font-size: 0.94rem; color: #475569; line-height: 1.55; margin-bottom: 18px; }
     .card-meta {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding-top: 14px; border-top: 1px solid #f1f5f9;
+      display: flex; justify-content: space-between; align-items: center; padding-top: 14px;
+      border-top: 1px solid #f1f5f9; gap: 10px;
     }
-    .track-info { font-size: 0.84rem; font-weight: 600; color: #64748b; }
+    .track-info { font-size: 0.84rem; font-weight: 700; color: #0066cc; }
     .btn-chapter-start {
       background: #0066cc; color: #ffffff; border: none; padding: 9px 18px;
-      border-radius: 20px; font-size: 0.86rem; font-weight: 700; cursor: pointer;
-      white-space: nowrap;
+      border-radius: 20px; font-size: 0.86rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
 
+    /* Sequential Course Reader */
     #lesson-reader { display: none; max-width: 880px; margin: 0 auto; }
-    .reader-top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .reader-top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 18px;
+    }
     .back-btn {
       background: none; border: none; color: #0066cc; font-weight: 700; font-size: 0.95rem;
       cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
@@ -88,93 +90,91 @@
     }
 
     .roadmap-box {
-      background: #ffffff; border-radius: 16px; padding: 18px 20px; margin-bottom: 22px;
-      border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      background: #ffffff; border-radius: 18px; padding: 20px 24px; margin-bottom: 22px;
+      border: 1px solid #e2e8f0; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
-    .roadmap-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #64748b; letter-spacing: 0.5px; margin-bottom: 10px; }
+    .roadmap-title { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; color: #64748b; margin-bottom: 12px; }
     .months-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .month-pill {
-      padding: 9px 6px; border-radius: 10px; text-align: center; font-size: 0.76rem; font-weight: 700;
-      background: #f1f5f9; color: #475569; border: 1px solid #e2e8f0; cursor: pointer;
+      padding: 10px 8px; border-radius: 12px; background: #f1f5f9; color: #475569;
+      font-size: 0.8rem; font-weight: 700; text-align: center; border: 2px solid transparent; cursor: pointer; transition: 0.2s;
     }
-    .month-pill.active { background: #0066cc; color: #ffffff; border-color: #0066cc; }
+    .month-pill:hover { border-color: #93c5fd; color: #0066cc; }
+    .month-pill.active { background: #e0f2fe; color: #0066cc; border-color: #0066cc; }
 
     .slide-card {
-      background: #ffffff; border-radius: 22px; padding: 38px; border: 1px solid #e2e8f0;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+      background: #ffffff; border-radius: 22px; padding: 38px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07); border: 1px solid #e2e8f0;
     }
     .slide-badge {
       display: inline-block; background: #e0f2fe; color: #0066cc; font-weight: 700;
-      font-size: 0.84rem; padding: 6px 14px; border-radius: 20px; margin-bottom: 14px;
+      font-size: 0.82rem; padding: 5px 14px; border-radius: 20px; margin-bottom: 14px;
     }
-    .slide-badge.quiz-type { background: #ffedd5; color: #ea580c; }
-    .slide-card h2 { font-size: 1.8rem; font-weight: 800; color: #0f172a; margin-bottom: 18px; line-height: 1.25; }
-    .slide-body p { font-size: 1.05rem; color: #334155; line-height: 1.78; margin-bottom: 18px; }
+    .slide-badge.quiz-type { background: #fef3c7; color: #b45309; }
+    .slide-card h2 { font-size: 1.75rem; font-weight: 800; color: #0f172a; margin-bottom: 18px; line-height: 1.3; }
+    .slide-body p { font-size: 1.05rem; color: #334155; line-height: 1.78; margin-bottom: 16px; }
     .key-box {
       background: #f8fafc; border-left: 4px solid #0066cc; padding: 18px 22px;
-      border-radius: 0 12px 12px 0; margin: 22px 0;
+      border-radius: 0 12px 12px 0; margin-top: 18px;
     }
     .key-box h4 { font-size: 0.96rem; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
-    .key-box p { font-size: 0.98rem; margin-bottom: 0; color: #475569; line-height: 1.65; }
+    .key-box p { font-size: 0.95rem; margin-bottom: 0; color: #475569; }
 
-    .inline-options { display: flex; flex-direction: column; gap: 12px; margin: 18px 0; }
+    /* Inline Concept Check Quiz */
+    .inline-options { display: flex; flex-direction: column; gap: 12px; margin-top: 18px; }
     .inline-opt-btn {
       padding: 15px 18px; border-radius: 14px; border: 2px solid #e2e8f0; background: #ffffff;
-      text-align: left; font-size: 0.98rem; font-weight: 600; color: #1e293b; cursor: pointer;
+      text-align: left; font-size: 0.98rem; font-weight: 600; color: #1e293b; cursor: pointer; transition: 0.15s;
     }
     .inline-opt-btn:hover:not(:disabled) { border-color: #0066cc; background: #f0f7ff; }
     .inline-opt-btn.correct { border-color: #10b981; background: #ecfdf5; color: #065f46; }
     .inline-opt-btn.wrong { border-color: #ef4444; background: #fef2f2; color: #991b1b; }
-
     .inline-feedback {
-      padding: 15px 18px; border-radius: 12px; font-size: 0.96rem; line-height: 1.55;
-      margin-top: 12px; display: none;
+      margin-top: 16px; padding: 15px 18px; border-radius: 12px; font-size: 0.95rem; line-height: 1.55; display: none;
     }
     .inline-feedback.show { display: block; }
     .inline-feedback.ok { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .inline-feedback.bad { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 
     .slide-controls {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      margin-top: 32px; padding-top: 22px; border-top: 1px solid #e2e8f0;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 30px; padding-top: 22px; border-top: 1px solid #f1f5f9; gap: 12px;
     }
     .btn-nav {
-      padding: 12px 24px; border-radius: 28px; font-weight: 700; font-size: 0.92rem;
-      cursor: pointer; border: none;
+      padding: 12px 24px; border-radius: 26px; font-weight: 700; font-size: 0.94rem;
+      border: none; cursor: pointer; transition: 0.2s;
     }
     .btn-prev { background: #e2e8f0; color: #334155; }
-    .btn-prev:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-next { background: #0066cc; color: #ffffff; }
+    .btn-next:hover { background: #0052a3; }
+    .btn-nav:disabled { opacity: 0.4; cursor: not-allowed; }
 
-    .paywall-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(11, 22, 44, 0.72);
-      z-index: 2500; align-items: center; justify-content: center; padding: 20px;
+    /* Daily 5-Lesson Limit Modal */
+    .limit-overlay {
+      position: fixed; inset: 0; background: rgba(11, 22, 44, 0.72);
+      display: none; align-items: center; justify-content: center; z-index: 2000; padding: 20px;
     }
-    .paywall-overlay.show { display: flex; }
-    .paywall-box {
-      background: #ffffff; border-radius: 22px; max-width: 460px; width: 100%; padding: 34px;
-      text-align: center; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+    .limit-overlay.open { display: flex; }
+    .limit-box {
+      background: #ffffff; border-radius: 24px; max-width: 450px; width: 100%;
+      padding: 34px; text-align: center; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
     }
-    .paywall-box h3 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin: 12px 0; }
-    .paywall-box p { font-size: 0.98rem; color: #475569; line-height: 1.6; margin-bottom: 24px; }
-    .paywall-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .btn-paywall-upgrade {
-      background: #0066cc; color: #ffffff; border: none; padding: 13px 24px;
-      border-radius: 26px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    .limit-box h3 { font-size: 1.5rem; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
+    .limit-box p { font-size: 0.98rem; color: #475569; line-height: 1.6; margin-bottom: 22px; }
+    .btn-upgrade-now {
+      display: block; width: 100%; background: #0066cc; color: #ffffff; padding: 14px;
+      border-radius: 28px; font-weight: 700; text-decoration: none; margin-bottom: 10px;
     }
-    .btn-paywall-close {
-      background: #e2e8f0; color: #334155; border: none; padding: 13px 20px;
-      border-radius: 26px; font-weight: 700; font-size: 0.95rem; cursor: pointer;
-    }
+    .btn-close-limit { background: none; border: none; color: #64748b; font-weight: 600; cursor: pointer; }
 
     /* First-Time Interactive Spotlight Walkthrough */
     .tour-backdrop {
-      position: fixed; inset: 0; background: rgba(11, 22, 44, 0.72);
+      position: fixed; inset: 0; background: rgba(11, 22, 44, 0.74);
       z-index: 9990; display: none;
     }
     .tour-spotlight {
       position: relative !important; z-index: 9995 !important;
-      background-color: #f4f7fa;
+      background-color: #ffffff;
       box-shadow: 0 0 0 6px #ff9900, 0 0 30px rgba(255, 153, 0, 0.85) !important;
     }
     .tour-tooltip {
@@ -201,6 +201,7 @@
       border-radius: 20px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
     }
 
+    /* Mobile Bottom Tab Bar */
     .mobile-bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #0b162c; border-top: 1px solid #1e293b; z-index: 1500;
@@ -218,9 +219,9 @@
     @media (max-width: 850px) {
       .nav-links { display: none; }
       .mobile-bottom-nav { display: flex; }
-      .topics-grid { grid-template-columns: 1fr; }
+      .topic-grid { grid-template-columns: 1fr; }
       .months-track { grid-template-columns: repeat(3, 1fr); }
-      .slide-card { padding: 24px 20px; }
+      .slide-card { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -242,16 +243,16 @@
   </nav>
 
   <div class="page-banner">
-    <h1>6-Month Mastery Course</h1>
-    <p>Free Explorer includes 5 lesson steps per day. Upgrade to Premium Mastery (₹150/month) for unlimited daily learning across all 6 tracks.</p>
+    <h1>6-Month Guided Life-Skills Courses</h1>
+    <p>Select any of the 6 topics below and click any month or Next → to master deep real-world chapters and concept checks.</p>
   </div>
 
   <main class="container">
-    <div id="topic-hub" class="topics-grid"></div>
+    <div id="topic-hub" class="topic-grid"></div>
 
     <div id="lesson-reader">
-      <div class="reader-top-row">
-        <button class="back-btn" onclick="showHub()">← Back to All 6 Courses</button>
+      <div class="reader-top-bar">
+        <button type="button" class="back-btn" onclick="showHub()">← Back to All 6 Courses</button>
         <span class="autosave-pill" id="autosave-status">💾 Auto-Saved Progress</span>
       </div>
 
@@ -266,35 +267,31 @@
         <div class="slide-body" id="slide-body"></div>
 
         <div class="slide-controls">
-          <button class="btn-nav btn-prev" id="btn-prev" onclick="changeSlide(-1)">← Previous</button>
+          <button type="button" class="btn-nav btn-prev" id="btn-prev" onclick="changeSlide(-1)">← Previous</button>
           <span id="slide-counter" style="font-weight: 600; color: #64748b; font-size: 0.86rem;">Step 1</span>
-          <button class="btn-nav btn-next" id="btn-next" onclick="changeSlide(1)">Next →</button>
+          <button type="button" class="btn-nav btn-next" id="btn-next" onclick="changeSlide(1)">Next →</button>
         </div>
       </div>
     </div>
   </main>
 
-  <div class="paywall-overlay" id="paywall-modal">
-    <div class="paywall-box">
-      <div style="font-size: 3rem;">🔒</div>
-      <h3>Daily Free Limit Reached (5/5)</h3>
-      <p>
-        You have used all <strong>5 free lesson steps</strong> included today in the <strong>Free Explorer</strong> plan. Upgrade to <strong>Premium Mastery (₹150/month)</strong> for unlimited daily lessons across all 6 courses!
-      </p>
-      <div class="paywall-btns">
-        <button type="button" class="btn-paywall-upgrade" onclick="instantUpgradeFromPaywall()">Unlock Unlimited (₹150/mo)</button>
-        <button type="button" class="btn-paywall-close" onclick="closePaywall()">Maybe Later</button>
-      </div>
+  <div class="limit-overlay" id="limit-modal">
+    <div class="limit-box">
+      <div style="font-size: 2.8rem; margin-bottom: 10px;">🔒</div>
+      <h3>Daily 5-Lesson Limit Reached</h3>
+      <p>You have completed your <strong>5 free lessons</strong> for today on the Free Explorer plan. Upgrade to <strong>Premium Mastery (₹150/month)</strong> for unlimited daily lessons!</p>
+      <a href="about.html#plans" class="btn-upgrade-now">Upgrade to Premium (₹150/mo)</a>
+      <button type="button" class="btn-close-limit" onclick="document.getElementById('limit-modal').classList.remove('open')">Maybe Tomorrow</button>
     </div>
   </div>
 
-  <!-- First-Time Interactive Spotlight Walkthrough -->
+  <!-- First-Time-Only Spotlight Walkthrough -->
   <div class="tour-backdrop" id="tour-backdrop"></div>
   <div class="tour-tooltip" id="tour-tooltip">
     <div class="tour-hand" id="tour-hand">👆</div>
     <p id="tour-text"></p>
     <div class="tour-actions">
-      <button class="btn-tour-next" id="tour-next-btn">Got it ✓</button>
+      <button type="button" class="btn-tour-next" id="tour-next-btn">Got it ✓</button>
     </div>
   </div>
 
@@ -332,13 +329,26 @@
       }
     }
 
-    function recordLessonView() {
-      const isPremium = localStorage.getItem("skillbridge_premium") === "true";
-      if (isPremium) return true;
+    function syncLessonStreak() {
+      const streakData = JSON.parse(localStorage.getItem("sb_streak_data") || '{"current":1}');
+      const el = document.getElementById("nav-streak-count");
+      if (el) el.textContent = streakData.current || 1;
+    }
 
+    function unlockBadge(badgeId) {
+      if (!badgeId) return;
+      const unlocked = JSON.parse(localStorage.getItem("sb_unlocked_badges") || "[]");
+      if (!unlocked.includes(badgeId)) {
+        unlocked.push(badgeId);
+        localStorage.setItem("sb_unlocked_badges", JSON.stringify(unlocked));
+      }
+    }
+
+    function recordLessonView() {
+      if (localStorage.getItem("skillbridge_premium") === "true") return true;
       const count = getDailyCount();
       if (count >= 5) {
-        document.getElementById("paywall-modal").classList.add("show");
+        document.getElementById("limit-modal").classList.add("open");
         return false;
       }
       localStorage.setItem("skillbridge_daily_count", String(count + 1));
@@ -346,22 +356,20 @@
       return true;
     }
 
-    function instantUpgradeFromPaywall() {
-      localStorage.setItem("skillbridge_premium", "true");
-      document.getElementById("paywall-modal").classList.remove("show");
-      updateHeaderPlanBadge();
-      alert("🎉 Premium Mastery (₹150/month) Unlocked! You now have unlimited daily lessons.");
-    }
-
-    function closePaywall() {
-      document.getElementById("paywall-modal").classList.remove("show");
-    }
+    const TRACK_BADGE_MAP = {
+      finance: "finance_master",
+      household: "household_master",
+      time: "time_master",
+      media: "media_master",
+      mental: "mental_master",
+      skillcraft: "skillcraft_master"
+    };
 
     const courses = {
       finance: {
         title: "Personal Finance and Taxes",
         icon: "💰",
-        desc: "A 6-month mastery course starting with Financial Management foundations, followed by Taxes, Banking, Scam Protection, Smart Credit, and Wealth Building.",
+        desc: "A 6-month structured curriculum starting with Financial Management (What, Why & Examples), Taxes, Banking & UPI, Scam Defense, and Credit.",
         months: [
           {
             label: "Month 1: Financial Mgmt",
@@ -371,38 +379,36 @@
                 badge: "Month 1: Financial Management • Lesson 1",
                 title: "What is Financial Management?",
                 paragraphs: [
-                  "Financial management is the structured practice of planning, organizing, tracking, and controlling every rupee that enters and leaves your life. Rather than letting money disappear on impulse buys and wondering at the end of the month where your cash went, financial management puts you in the driver's seat before you spend a single rupee.",
-                  "At its core, financial management rests on four pillars: Earning (how money comes in through allowances, stipends, or salaries), Budgeting (assigning every rupee a clear job), Saving (setting aside money for emergencies and future goals), and Protecting (avoiding fraud, predatory loans, and wasteful fees).",
-                  "Even if you currently manage a small monthly allowance or part-time income, the habits you build with ₹1,000 are the exact same habits that govern ₹1,00,000 later in adulthood."
+                  "Personal Financial Management is the deliberate practice of planning, tracking, saving, and protecting every rupee that enters and leaves your life. Rather than wondering at the end of the month where your pocket money or internship stipend vanished, financial management assigns every rupee a clear job before you spend it.",
+                  "At its core, money management rests on three pillars: Cash Flow Awareness (knowing exact income vs. expenses), Priority Allocation (separating true survival needs from impulse lifestyle wants), and Future Protection (building emergency reserves and avoiding high-interest debt)."
                 ],
                 highlightTitle: "Core Definition",
-                highlightText: "Financial management is not about restricting your life—it is about ensuring your money goes toward things that genuinely matter to you."
+                highlightText: "Financial management is not about how much money you earn—it is about how much money you keep, control, and grow."
               },
               {
                 type: "lesson",
                 badge: "Month 1: Financial Management • Lesson 2",
-                title: "Why Financial Management Is Essential & When You Use It in Real Life",
+                title: "Why Financial Management Matters & Real-Life Examples",
                 paragraphs: [
-                  "Traditional schools teach advanced algebra and calculus, yet most students graduate without knowing how to split a monthly paycheck, compare interest rates, or build an emergency fund. Without financial management, even high earners fall into debt traps and live paycheck-to-paycheck.",
-                  "In real life, you use financial management almost every single day: when deciding whether to buy lunch out or pack food from home, when comparing mobile data plans, when saving up over four months for a laptop instead of borrowing money, and when splitting rent and electricity bills in college.",
-                  "When you have savings set aside, an unexpected expense—like a broken phone screen or urgent medical visit—becomes a minor inconvenience instead of a crisis."
+                  "Schools teach complex algebra, yet most young adults graduate without knowing how to budget ₹5,000 a month. Without a system, small daily leaks—like ₹150 food delivery fees, unused app subscriptions, and flash-sale impulse buys—silently drain ₹4,500+ every single month.",
+                  "Real-Life Example 1 (The 50/30/20 Split): Suppose Aarav receives ₹6,000/month. Using the 50/30/20 rule, he caps essential Needs (bus pass, lunch, stationery) at 50% (₹3,000), limits Wants (movies, outings, gaming) to 30% (₹1,800), and transfers 20% (₹1,200) into Savings on Day 1.",
+                  "Real-Life Example 2 (Goal Sinking Fund): Instead of borrowing money for ₹3,600 headphones, Meera saves ₹1,200/month for 3 months and buys them outright debt-free."
                 ],
-                highlightTitle: "Real-Life Example: The 50 / 30 / 20 Allocation",
-                highlightText: "Suppose you receive ₹6,000 for the month. You immediately allocate 50% (₹3,000) to Needs like transport and supplies, 30% (₹1,800) to Wants like outings, and 20% (₹1,200) directly into Savings before spending anything."
+                highlightTitle: "The 50/30/20 Golden Rule",
+                highlightText: "Pay yourself first: move your 20% savings into a separate account the very day money arrives."
               },
               {
                 type: "check",
-                badge: "Month 1: Financial Management • Concept Check",
-                title: "Quick Check: Applying Financial Management",
-                question: "Rohan receives ₹4,000 at the start of the month. He wants new sneakers costing ₹3,200, but also needs ₹1,500 for bus fare and lunch. Using financial management rules, what should Rohan do first?",
+                badge: "Month 1 • Concept Check",
+                title: "Quick Check: Applying the 50/30/20 Budget",
+                question: "If your monthly allowance or stipend is ₹8,000, how much should you lock into Savings first under the 50/30/20 rule?",
                 options: [
-                  "Buy the ₹3,200 sneakers right away and figure out bus fare later.",
-                  "Cover his ₹1,500 essential needs first, lock 20% (₹800) into savings, and save across 2–3 months for the sneakers.",
-                  "Borrow ₹1,000 from a friend so he can buy the sneakers this week.",
-                  "Spend the entire ₹4,000 on smaller wants."
+                  "₹1,600 (20% moved immediately to savings)",
+                  "₹400 (5% only if money is left on the 30th)",
+                  "₹4,000 (50% spent on entertainment wants)"
                 ],
-                answer: 1,
-                explanation: "Financial management always prioritizes essential needs and savings first, turning big purchases into planned, debt-free goals."
+                answer: 0,
+                explanation: "20% of ₹8,000 is ₹1,600. Moving it first prevents impulse spending from eating your savings."
               }
             ]
           },
@@ -414,37 +420,35 @@
                 badge: "Month 2: Taxes • Lesson 1",
                 title: "What Are Taxes & Why Do Governments Collect Them?",
                 paragraphs: [
-                  "A tax is a mandatory financial contribution collected by local, state, and national governments from individuals and businesses. While many people view taxes simply as money deducted from their income or added to a shopping bill, taxes are actually the pooled funding that keeps an entire country functioning.",
-                  "Think about everything you use before 9:00 AM: paved roads, streetlights, public transit, municipal water pipelines, government hospitals, public schools, and national defense. None of these operate for free—they are built, maintained, and staffed using tax revenue.",
-                  "Understanding taxes is critical because every adult interacts with the tax system both as a consumer (every time you buy goods or services) and as an earner (when filing annual income tax returns)."
+                  "A tax is a mandatory financial contribution collected by the government from individuals and businesses to fund public infrastructure—highways, public hospitals, government schools, metro networks, national defense, and digital public systems.",
+                  "In India, taxes fall into two primary categories: Direct Taxes (paid directly on your personal income, such as Income Tax and TDS) and Indirect Taxes (embedded inside the price of goods and services you purchase every day, such as GST)."
                 ],
-                highlightTitle: "Key Principle",
-                highlightText: "Taxes are the shared price we pay for public infrastructure, healthcare, education, and national security."
+                highlightTitle: "Direct vs. Indirect Tax",
+                highlightText: "You pay Direct Tax when you earn money; you pay Indirect Tax (GST) whenever you spend money."
               },
               {
                 type: "lesson",
                 badge: "Month 2: Taxes • Lesson 2",
-                title: "Direct Taxes vs. Indirect Taxes (Income Tax & GST)",
+                title: "GST Receipts, Salary Slips & Progressive Tax Slabs",
                 paragraphs: [
-                  "1. Direct Taxes (Income Tax): Paid directly by an individual or company based on how much money they earn. India uses a progressive tax slab system—meaning people who earn below the basic exemption limit pay ₹0 income tax, while higher income brackets pay a gradually higher percentage.",
-                  "2. Indirect Taxes (GST — Goods and Services Tax): Collected on everyday purchases rather than your salary. When you buy a restaurant meal, a smartphone, or movie tickets, the shopkeeper adds GST (such as 5%, 12%, 18%, or 28%) to your bill and passes it to the government."
+                  "Every time you eat at a restaurant or buy electronics, look at the bottom of your bill: you will see CGST (Central GST) and SGST (State GST) split equally—for example, an 18% GST charge appears as 9% CGST + 9% SGST on a ₹1,000 item, making your final bill ₹1,180.",
+                  "When you start your first job or paid internship, your offer letter quotes 'Gross Pay' (or CTC), while your bank receives 'Net Take-Home Salary' after statutory deductions like TDS (Tax Deducted at Source). Under India's progressive slab system, low earners below the exemption threshold pay ₹0 income tax, while higher income brackets pay progressively higher percentages."
                 ],
-                highlightTitle: "Real-Life Example: Receipt & Pay Stub",
-                highlightText: "If a meal costs ₹1,000 plus 5% GST, you pay ₹1,050 total (₹50 goes to tax). On a job pay stub, 'Gross Salary' is total pay before tax, while 'Net Take-Home Salary' is what actually lands in your bank after TDS."
+                highlightTitle: "Real-World Paycheck Rule",
+                highlightText: "Always budget using your Net Take-Home Pay—never your pre-tax Gross Salary."
               },
               {
                 type: "check",
-                badge: "Month 2: Taxes • Concept Check",
-                title: "Quick Check: Direct vs. Indirect Tax",
-                question: "Ananya buys headphones online and notices an 18% GST charge added at checkout. What type of tax is GST?",
+                badge: "Month 2 • Concept Check",
+                title: "Quick Check: Calculating GST on a Bill",
+                question: "You buy a study desk listed at ₹3,000 plus 12% GST at checkout. What is your total payable bill?",
                 options: [
-                  "A direct property tax paid once every ten years.",
-                  "An indirect tax on goods and services collected by the seller at purchase.",
-                  "A voluntary tip given to the delivery driver.",
-                  "An income tax deducted only from company CEOs."
+                  "₹3,360 (₹3,000 + ₹360 GST)",
+                  "₹3,012 (₹3,000 + ₹12)",
+                  "₹2,640 (GST is subtracted from the price)"
                 ],
-                answer: 1,
-                explanation: "GST is an indirect consumption tax included in the price of goods and services."
+                answer: 0,
+                explanation: "12% of ₹3,000 is ₹360, which is added to the base price for a total of ₹3,360."
               }
             ]
           },
@@ -453,29 +457,27 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 3: Banking & Digital Safety • Lesson 1",
-                title: "How Savings Accounts, Bank Interest & UPI Systems Actually Work",
+                badge: "Month 3 • Lesson 1",
+                title: "Savings Accounts, Compound Interest & UPI PIN Safety",
                 paragraphs: [
-                  "Keeping physical cash in a drawer or backpack earns zero return and leaves you vulnerable to loss or theft. When you deposit money into a regulated bank savings account, the bank safeguards your balance and pays you annual interest (typically 3% to 6% in India) credited quarterly simply for keeping your funds with them.",
-                  "Modern banking also connects your account to instant digital rails like UPI (Unified Payments Interface) and debit cards. While these tools let you pay for groceries or split dinner bills in seconds, convenience requires strict authentication habits: your 4- or 6-digit UPI PIN is your digital signature that authorizes money to LEAVE your account.",
-                  "Because scammers frequently trick first-time users into approving fake 'Collect Requests' disguised as incoming prizes or refunds, knowing how authentication works protects every rupee you save."
+                  "Keeping cash in a bedroom drawer earns 0% growth and risks theft. A bank savings account safeguards your funds under RBI supervision and pays quarterly interest—meaning your balance grows automatically over time.",
+                  "Digital payments via UPI are fast and convenient, but follow one ironclad security rule: you ONLY enter your 4- or 6-digit UPI PIN when sending money OUT of your bank account or checking your own balance. You NEVER enter a UPI PIN to receive money or claim a refund."
                 ],
-                highlightTitle: "Golden Digital Rule",
-                highlightText: "You NEVER need to enter a UPI PIN, ATM PIN, or bank OTP to receive money into your account—authentication is strictly for sending money out."
+                highlightTitle: "Golden UPI Security Rule",
+                highlightText: "Entering a UPI PIN always deducts money from your account—never enter it to receive funds."
               },
               {
                 type: "check",
-                badge: "Month 3: Banking & Digital Safety • Concept Check",
-                title: "Quick Check: Authenticating Digital Payments",
-                question: "A buyer on a secondhand marketplace says they are sending ₹2,000 for your old bicycle and asks you to enter your UPI PIN on a pop-up request to 'accept' the payment. What should you do?",
+                badge: "Month 3 • Concept Check",
+                title: "Quick Check: Secondhand Marketplace Trap",
+                question: "An online buyer says they sent ₹2,500 for your old cycle and asks you to enter your UPI PIN to 'accept' the payment. What happens if you enter your PIN?",
                 options: [
-                  "Enter your UPI PIN quickly before the request expires.",
-                  "Decline immediately—entering a UPI PIN ALWAYS sends money out of your bank account, never brings money in.",
-                  "Share your debit card CVV instead.",
-                  "Send ₹10 first to verify the buyer."
+                  "₹2,500 is deducted FROM your own bank account",
+                  "₹2,500 is deposited into your account",
+                  "Your bank verifies your identity safely"
                 ],
-                answer: 1,
-                explanation: "Scammers send fake Collect Requests disguised as incoming payments. Entering your PIN deducts money from your own account."
+                answer: 0,
+                explanation: "Scammers send disguised 'Collect Requests'—entering your PIN authorizes outgoing payment from your account."
               }
             ]
           },
@@ -484,29 +486,27 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 4: Consumer Protection • Lesson 1",
-                title: "Anatomy of Phishing, Lookalike Websites & Predatory Traps",
+                badge: "Month 4 • Lesson 1",
+                title: "Spotting Phishing Links, OTP Traps & Fake Discounts",
                 paragraphs: [
-                  "Online fraudsters rarely hack bank servers directly; instead, they engineer psychological traps built around two intense emotions: fear ('Your bank KYC has expired—your account will be frozen in 2 hours unless you click here!') and greed ('Congratulations! Claim a flagship phone at 85% off—only 3 minutes left!').",
-                  "Whenever you encounter an unexpected link or too-good-to-be-true discount, pause for ten seconds and run a three-point inspection: first, check the exact spelling of the website domain in the address bar (scammers use lookalikes like 'amaz0n-deals.xyz'); second, search independent customer reviews outside that site; and third, never enter card numbers or CVVs on unverified pages.",
-                  "Being a sharp consumer also means reading subscription fine print—many 'free 7-day trials' automatically charge full annual fees unless you cancel at least 24 hours before the trial ends."
+                  "Online fraudsters rely on two psychological triggers: urgent fear ('Your bank KYC expires in 30 minutes—click here or your account will be blocked!') and unrealistic greed ('Win a free smartphone or 90% discount on amaz0n-deals.xyz!').",
+                  "Protect yourself with Three-Point Verification: inspect the exact domain spelling, never share OTPs or 3-digit debit card CVV numbers over phone or chat, and set calendar reminders before free app trials auto-renew."
                 ],
-                highlightTitle: "Consumer Shield",
-                highlightText: "Artificial countdown timers and account-suspension threats are classic scam signatures. Legitimate banks never ask you to verify KYC via random SMS links."
+                highlightTitle: "Zero-Trust Rule",
+                highlightText: "Banks and government offices never ask for your password, PIN, or OTP via SMS links or phone calls."
               },
               {
                 type: "check",
-                badge: "Month 4: Consumer Protection • Concept Check",
-                title: "Quick Check: Spotting Lookalike Phishing Sites",
-                question: "An ad offers brand-new earbuds at 85% off on 'flipkrt-flash-sale.xyz' with a 2-minute countdown timer. What is the safest move?",
+                badge: "Month 4 • Concept Check",
+                title: "Quick Check: Urgent KYC SMS",
+                question: "You receive an SMS stating your bank account will be frozen in 1 hour unless you click a shortened bit.ly link to update KYC. What should you do?",
                 options: [
-                  "Enter your debit card details fast before the timer hits zero.",
-                  "Close the tab immediately—the misspelled domain and fake countdown urgency are unmistakable signs of a phishing scam.",
-                  "Share the link with all your friends so they can buy too.",
-                  "Pay using a relative's card."
+                  "Delete the SMS and check directly inside your official banking app or branch",
+                  "Click the link quickly and type your net-banking password",
+                  "Reply with a photo of your debit card"
                 ],
-                answer: 1,
-                explanation: "Misspelled URLs and high-pressure countdown timers are designed to steal card credentials before you think critically."
+                answer: 0,
+                explanation: "Never use shortened or lookalike links from SMS alerts; always verify independently through official channels."
               }
             ]
           },
@@ -515,29 +515,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 5: Credit & Compounding • Lesson 1",
-                title: "How Compound Interest Builds Wealth—Or Multiplies Debt Traps",
+                badge: "Month 5 • Lesson 1",
+                title: "How Debt, BNPL & Compound Growth Work",
                 paragraphs: [
-                  "Albert Einstein famously called compound interest the eighth wonder of the world because it calculates interest not just on your original deposit, but also on all the interest accumulated in previous years. When you start saving even ₹1,000 a month in your late teens or early twenties, time does the heavy lifting and multiplies your wealth exponentially.",
-                  "However, compound interest works in reverse when you borrow money recklessly. Credit cards and 'Buy Now, Pay Later' apps often charge 24% to 42% annual interest on unpaid balances. If you only pay the 'Minimum Amount Due' each month, interest compounds on the remaining balance—turning a ₹6,000 impulse purchase into a ₹14,000 debt burden.",
-                  "The golden rule of credit is simple: use debit or saved cash for everyday lifestyle purchases, and never borrow money for items that lose value the moment you open the box."
+                  "Credit cards and 'Buy Now, Pay Later' (BNPL) apps make overspending feel painless today while charging 24% to 42% annual interest if you only pay the 'Minimum Amount Due.' Never borrow for depreciating lifestyle items like phones, clothes, or concert tickets.",
+                  "Conversely, starting to save and invest small amounts at age 18 harnesses compound interest—where your earned interest generates its own interest year after year."
                 ],
-                highlightTitle: "Wealth Rule",
-                highlightText: "Make compound interest work FOR you through early, consistent saving—never pay compound interest on depreciating impulse buys."
-              },
-              {
-                type: "check",
-                badge: "Month 5: Credit & Compounding • Concept Check",
-                title: "Quick Check: Credit Cards & Compounding",
-                question: "Why is paying only the 'Minimum Amount Due' on a credit card bill a costly financial trap?",
-                options: [
-                  "Because the remaining unpaid balance accrues massive compound interest (often 24%–42% annually).",
-                  "Because banks reward minimum payments with free cash.",
-                  "Because it erases the rest of your debt automatically.",
-                  "It is not a trap at all."
-                ],
-                answer: 0,
-                explanation: "Paying only the minimum leaves the bulk of your balance compounding at steep annual interest rates."
+                highlightTitle: "Credit Card Rule",
+                highlightText: "Pay 100% of your total statement balance before the due date every month—or don't swipe."
               }
             ]
           },
@@ -546,15 +531,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 6: Financial Independence • Capstone",
-                title: "Your Complete 6-Month Financial Blueprint & Weekly Money Routine",
+                badge: "Month 6 • Capstone",
+                title: "Your Lifelong Financial Independence Blueprint",
                 paragraphs: [
-                  "Over six months, you have progressed from mastering foundational financial management and the 50/30/20 allocation rule to decoding direct and indirect taxes, securing digital UPI accounts, spotting phishing scams, and harnessing compound growth.",
-                  "Real-world financial mastery does not require complex spreadsheets or hours of daily work—it relies on a consistent 15-minute Sunday Money Check-In. Every Sunday evening, review your past week's receipts, verify that your 20% savings transfer went through automatically, check upcoming bills, and set clear spending boundaries for the week ahead.",
-                  "By combining an emergency buffer of 3–6 months of essential expenses with disciplined, debt-free habits, you step into adulthood with genuine financial freedom and peace of mind."
+                  "True financial freedom comes from combining simple habits consistently: automate your 20% savings on Day 1, build a 3-to-6-month emergency buffer, verify every payment request calmly, and review your expenses for 15 minutes every Sunday.",
+                  "You have completed all 6 months of Personal Finance and Taxes! Head to the Quizzes tab to unlock all 6 mastery levels and earn your Finance & Tax Pro badge."
                 ],
-                highlightTitle: "Course Milestone Unlocked",
-                highlightText: "You have completed all 6 months of Personal Finance & Taxes! Test your knowledge in the sequential Month 1–6 Quizzes."
+                highlightTitle: "Track Capstone Complete",
+                highlightText: "Click below to test your knowledge in the randomized Personal Finance & Taxes quizzes!"
               }
             ]
           }
@@ -563,47 +547,45 @@
       household: {
         title: "Practical Household Operations",
         icon: "🏠",
-        desc: "A 6-month course covering Home Independence, Kitchen & Cooking Safety, Plumbing & Electrical Basics, Energy Conservation, and Tenant Readiness.",
+        desc: "A 6-month guide covering Kitchen & Fire Safety, Plumbing & Electrical Basics, Energy Savings, Laundry Care, Toolkits, and Rental Leases.",
         months: [
           {
             label: "Month 1: Home Basics",
             steps: [
               {
                 type: "lesson",
-                badge: "Month 1: Home Foundations • Lesson 1",
-                title: "What Are Practical Household Operations & Why Do They Matter?",
+                badge: "Month 1: Kitchen & Fire Safety • Lesson 1",
+                title: "Stove Safety, Grease Fires & Knife Fundamentals",
                 paragraphs: [
-                  "Practical household operations encompass all the everyday systems required to keep a living space safe, hygienic, efficient, and financially manageable—from cooking nutritious meals and handling laundry properly to managing monthly utility bills and preventing minor leaks from becoming costly structural repairs.",
-                  "Thousands of students move away for college hostels, PG accommodations, or their first job completely unprepared for basic home maintenance. Without these skills, young adults waste huge sums on daily restaurant delivery, suffer inflated electricity bills, and panic during minor household emergencies.",
-                  "Mastering household operations early builds genuine self-reliance: no matter what city or apartment you live in, you know how to keep yourself well-fed, safe, and organized."
+                  "Cooking your own staple meals saves up to 60%–70% compared to daily restaurant delivery while giving you complete control over nutrition and hygiene. Before lighting a stove, always turn pot handles inward so nobody walking past knocks boiling liquid onto themselves.",
+                  "Crucial Fire Rule: If cooking oil catches fire inside a pan, NEVER pour water on it—water sinks under hot oil and vaporizes instantly, blasting burning oil across the kitchen. Turn off the gas burner and slide a flat metal lid or baking sheet over the pan to smother oxygen."
                 ],
-                highlightTitle: "Independence Rule",
-                highlightText: "A well-run home isn't built on luck—it is built on simple, repeatable daily routines."
+                highlightTitle: "Emergency Grease Fire Rule",
+                highlightText: "Gas off + flat metal lid on. Never throw water onto an oil fire."
               },
               {
                 type: "lesson",
-                badge: "Month 1: Kitchen & Cooking • Lesson 2",
-                title: "Why Basic Cooking & Kitchen Fire Safety Come First",
+                badge: "Month 1: Kitchen & Fire Safety • Lesson 2",
+                title: "The Claw Grip & LPG Gas Leak Protocol",
                 paragraphs: [
-                  "Learning to cook basic, balanced meals is one of the highest-return life skills you will ever acquire. Home-cooked meals cost up to 70% less than restaurant delivery and give you complete control over nutrition, hygiene, and oil or salt levels.",
-                  "Before lighting a stove, master non-negotiable kitchen safety: never leave active burners unattended, always turn pot handles inward so nobody accidentally knocks boiling liquids off the counter, keep dish towels away from open flames, and NEVER pour water onto a grease or cooking-oil fire—water causes burning oil to splatter violently. Instead, turn off the gas and slide a flat metal lid over the pan to smother the oxygen."
+                  "When chopping vegetables, curl your fingertips inward into a 'claw grip' so the flat side of the knife blade rests safely against your knuckles—never against exposed fingertips. Keep raw meat separate from ready-to-eat fruit to prevent cross-contamination.",
+                  "If you ever smell strong cooking gas (LPG) when entering a kitchen, do NOT switch electrical lights or exhaust fans on or off (a tiny switch spark can ignite gas). Immediately open all windows and doors, turn off the cylinder regulator valve, and step outside."
                 ],
-                highlightTitle: "Beginner Milestone",
-                highlightText: "Master the 'claw grip' (curling fingertips inward when chopping) and learn three nutritious 20-minute staple dishes from scratch."
+                highlightTitle: "LPG Leak Rule",
+                highlightText: "No sparks, no light switches—open windows and close the regulator valve immediately."
               },
               {
                 type: "check",
-                badge: "Month 1: Home Foundations • Concept Check",
-                title: "Quick Check: Kitchen Fire Safety",
-                question: "While heating oil in a pan to cook dinner, the oil suddenly catches fire. What is the safest immediate action?",
+                badge: "Month 1 • Concept Check",
+                title: "Quick Check: Pan Oil Fire Response",
+                question: "Oil overheats in a frying pan and bursts into flames. What is the safest immediate step?",
                 options: [
-                  "Throw a jug of cold water directly onto the burning oil.",
-                  "Turn off the stove burner and slide a flat metal lid over the pan to smother the oxygen.",
-                  "Carry the flaming pan across the kitchen to the sink.",
-                  "Blow air onto the flames."
+                  "Turn off the burner and cover the pan tightly with a flat metal lid",
+                  "Throw a jug of cold tap water onto the flames",
+                  "Carry the flaming pan across the room to the sink"
                 ],
-                answer: 1,
-                explanation: "Water causes burning oil to splatter explosively. Turning off the heat and covering the pan with a metal lid safely starves the fire of oxygen."
+                answer: 0,
+                explanation: "Smothering the pan with a metal lid cuts off oxygen safely without spreading burning oil."
               }
             ]
           },
@@ -612,29 +594,27 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 2: Preventive Maintenance • Lesson 1",
-                title: "Handling Plumbing Leaks, Floor Spills & Emergency Shut-Off Valves",
+                badge: "Month 2: Plumbing & Electrical • Lesson 1",
+                title: "Shut-Off Valves, Dripping Taps & MCB Breakers",
                 paragraphs: [
-                  "Small household issues escalate rapidly when ignored. A single dripping bathroom tap wastes over 1,000 liters of water in a single month, while water spilled on smooth ceramic tiles is one of the leading causes of serious home slip-and-fall injuries.",
-                  "On your very first day in any home or hostel, locate two critical safety controls: first, the main water shut-off valve (and local angle valves under sinks) so you can stop flooding immediately if a pipe bursts; and second, the electrical MCB (Miniature Circuit Breaker) distribution box so you can safely cut power if an appliance sparks or overheats.",
-                  "When a tap starts dripping, avoid cranking the handle with excessive force—that crushes the internal rubber washer further. Instead, close the local valve and replace the inexpensive washer early."
+                  "On Day 1 in any home, hostel, or rented flat, locate two critical controls: the main water shut-off valve (plus the small angle valves under each sink) and the electrical MCB (Miniature Circuit Breaker) distribution box.",
+                  "If a flexible sink pipe bursts, turning the under-sink angle valve clockwise stops water flow in 3 seconds. For dripping taps, avoid cranking the handle with brute force—that crushes the internal rubber washer. Always use mesh strainers over drains to prevent hair and food clogs."
                 ],
-                highlightTitle: "Safety Habit",
-                highlightText: "Wipe liquid floor spills dry immediately and know where your main water valve and electrical MCB box are located."
+                highlightTitle: "Day-1 Home Habit",
+                highlightText: "Know where your water shut-off valves and MCB breaker box are before an emergency happens."
               },
               {
                 type: "check",
-                badge: "Month 2: Preventive Maintenance • Concept Check",
-                title: "Quick Check: Emergency Home Controls",
-                question: "A flexible water pipe under the bathroom sink bursts and begins spraying water. What is your fastest first step?",
+                badge: "Month 2 • Concept Check",
+                title: "Quick Check: Burst Sink Pipe",
+                question: "Water suddenly sprays from a loose pipe under the bathroom sink. What stops the flood fastest?",
                 options: [
-                  "Turn the local angle shut-off valve under the sink clockwise to stop the water flow immediately.",
-                  "Put paper towels over the spraying pipe and wait until tomorrow.",
-                  "Switch off the bedroom ceiling fan.",
-                  "Pour hot water over the pipe."
+                  "Turn the local angle shut-off valve under the sink clockwise",
+                  "Stuff paper towels around the pipe and wait",
+                  "Switch off the bedroom ceiling fan"
                 ],
                 answer: 0,
-                explanation: "Closing the local angle valve isolates the broken pipe within seconds and prevents floor flooding."
+                explanation: "Closing the local angle valve isolates that fixture immediately without cutting water to the whole building."
               }
             ]
           },
@@ -643,29 +623,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 3: Energy & Utilities • Lesson 1",
-                title: "Slashing Electricity Waste & Reading Monthly Utility Bills",
+                badge: "Month 3: Energy & Bills • Lesson 1",
+                title: "Cutting Electricity Bills Without Sacrificing Comfort",
                 paragraphs: [
-                  "Air conditioners, electric water heaters (geysers), and refrigerators account for over 70% of a typical household's monthly electricity bill. Many people unknowingly double their power consumption by setting the AC to 18°C while leaving bedroom windows slightly ajar or curtains open to direct afternoon sunlight.",
-                  "According to energy efficiency standards, every 1°C increase in your air conditioner thermostat reduces electricity consumption by approximately 6%. Setting your AC to a comfortable 24°C instead of 18°C cuts cooling electricity costs by nearly 24% without sacrificing comfort.",
-                  "Learning to read your monthly electricity bill—checking total units consumed (kWh), fixed meter charges, and slab rates—helps you spot sudden spikes caused by faulty appliances or forgotten geysers."
+                  "Air conditioners, electric water heaters (geysers), and refrigerators typically account for over 70% of a household's monthly electricity units (kWh). Setting your AC to 24°C instead of 18°C cuts cooling power consumption by roughly 24% while keeping the room comfortable.",
+                  "Always close windows and sun-facing curtains when running an AC, switch off geysers 10–15 minutes after heating water, and unplug idle chargers and consoles to eliminate phantom standby power drain."
                 ],
-                highlightTitle: "Utility Rule",
-                highlightText: "Set ACs to 24°C, keep doors and windows sealed while cooling, and turn off geysers immediately after use."
-              },
-              {
-                type: "check",
-                badge: "Month 3: Energy & Utilities • Concept Check",
-                title: "Quick Check: Smart Cooling Efficiency",
-                question: "Roughly how much cooling electricity do you save by setting an air conditioner to 24°C instead of 18°C?",
-                options: [
-                  "Around 24% (roughly 6% saved per degree raised)",
-                  "0%—temperature settings do not affect power usage",
-                  "95%",
-                  "It actually uses more electricity"
-                ],
-                answer: 0,
-                explanation: "Raising the thermostat from 18°C to 24°C reduces compressor runtime and saves roughly 24% on cooling energy."
+                highlightTitle: "The 24°C AC Rule",
+                highlightText: "Every 1°C increase in AC thermostat setting saves roughly 6% in cooling electricity."
               }
             ]
           },
@@ -674,15 +639,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 4: Cleaning & Laundry • Lesson 1",
-                title: "Garment Care, Stain Prevention & The 15-Minute Daily Room Reset",
+                badge: "Month 4: Laundry & Room Reset • Lesson 1",
+                title: "Fabric Care, Stain Rescue & The 15-Minute Nightly Reset",
                 paragraphs: [
-                  "Ruining favorite clothes in the washing machine is an expensive beginner mistake. Always separate white and light-colored garments from dark or brand-new dyed fabrics (especially reds and dark blues) so dye bleeding does not turn white shirts pink. Checking the sewn-in care label tells you whether a garment requires cold water, gentle cycles, or air-drying.",
-                  "Treat food or ink stains immediately by blotting gently with cold water rather than rubbing harshly—hot water permanently bakes protein stains into fabric fibers.",
-                  "To prevent living spaces from turning chaotic during busy exam weeks, run a '15-Minute Daily Reset' every evening: clear food dishes to the kitchen, put dirty laundry in the hamper, clear desk surfaces, and sweep high-traffic floor areas."
+                  "Separate white garments from brand-new dark or red clothes so dyes never bleed in the wash, and turn dark clothes inside-out before drying in direct sunlight to prevent UV fading. Treat fresh food stains immediately with cold water—hot water bakes protein stains permanently into fabric.",
+                  "Spend 15 minutes every evening clearing dishes, placing laundry in the hamper, and resetting your study desk so clutter never snowballs during exam weeks."
                 ],
-                highlightTitle: "Daily System",
-                highlightText: "Sort whites from darks, treat stains with cold water immediately, and spend 15 minutes resetting your space each night."
+                highlightTitle: "Stain Rescue Rule",
+                highlightText: "Always blot fresh stains with cold water first—never hot water or high-heat ironing."
               }
             ]
           },
@@ -691,14 +655,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 5: Basic Home Toolkit • Lesson 1",
-                title: "5 Essential Tools Every Home Needs & Basic Electrical Safety",
+                badge: "Month 5: Home Toolkit • Lesson 1",
+                title: "The 5-Item Starter Toolkit & Electrical Safety",
                 paragraphs: [
-                  "You do not need a professional workshop to handle everyday home fixes. Keeping five compact tools in a drawer—a multi-bit screwdriver (flathead and Phillips), combination pliers, a retractable measuring tape, a bright LED flashlight, and PVC electrical insulation tape—lets you tighten loose cabinet hinges, assemble study desks, and measure furniture spaces accurately.",
-                  "Whenever you replace a fused light bulb or inspect a loose wall switch, follow strict electrical safety: turn off the specific circuit breaker at the main MCB box first, verify the power is off, wear dry rubber-soled footwear, and never touch exposed copper wires."
+                  "Every student apartment needs five compact tools: a multi-bit screwdriver (flat + Phillips), slip-joint pliers, a retractable measuring tape, a dedicated LED flashlight (preserving phone battery during outages), and PVC electrical insulation tape.",
+                  "Before changing a fused bulb or inspecting a loose fixture, switch off the circuit at the MCB box and wear dry rubber-soled footwear. Never break off the third grounding pin on a 3-prong plug."
                 ],
-                highlightTitle: "Safety First",
-                highlightText: "Always cut power at the main MCB breaker—not just the wall switch—before inspecting any light fixture or outlet."
+                highlightTitle: "Electrical Safety Rule",
+                highlightText: "Turn off the MCB breaker—not just the wall switch—before touching light fixtures."
               }
             ]
           },
@@ -707,14 +671,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 6: Independent Living • Capstone",
-                title: "Understanding Rental Agreements, Notice Periods & Security Deposits",
+                badge: "Month 6 • Capstone",
+                title: "Rental Agreements, Move-In Videos & Security Deposits",
                 paragraphs: [
-                  "When renting your first apartment, flatshare, or PG accommodation, never sign a lease agreement without reading four critical clauses: the monthly rent and maintenance split, the lock-in period (minimum months you must stay), the notice period (usually 1 to 2 months' advance written notice required before moving out), and security deposit refund terms.",
-                  "On move-in day—before unpacking a single box—record a clear timestamped video and take photos of every wall, bathroom fixture, appliance, and furniture item. Emailing those photos to the landlord on Day 1 creates indisputable proof of pre-existing wear so your entire security deposit is protected when you vacate."
+                  "Before signing any PG or flat lease, check two key clauses: the Lock-In Period (minimum stay duration) and the Notice Period (usually 30–60 days' written notice required before vacating so you don't forfeit your security deposit).",
+                  "On Day 1 of move-in, record a timestamped video walkthrough of every wall, tap, and appliance and email it to your landlord—and pay all rent via UPI/bank transfer so you have an indisputable digital paper trail."
                 ],
-                highlightTitle: "Course Milestone Unlocked",
-                highlightText: "You have completed Practical Household Operations! Test your readiness in the Month 1–6 Quizzes."
+                highlightTitle: "Deposit Protection Rule",
+                highlightText: "Timestamped Day-1 photos + written notice on time protect 100% of your security deposit."
               }
             ]
           }
@@ -723,7 +687,7 @@
       time: {
         title: "Time and Energy Management",
         icon: "⏰",
-        desc: "A 6-month course on Prioritization, Focus Cycles, Beating Procrastination, Energy Pacing, and Long-Term Goal Execution.",
+        desc: "A 6-month course on Prioritization, Beating Procrastination, 45/10 Focus Cycles, Energy Pacing, Buffer Planning, and Burnout Prevention.",
         months: [
           {
             label: "Month 1: Foundations",
@@ -731,28 +695,26 @@
               {
                 type: "lesson",
                 badge: "Month 1: Time & Energy • Lesson 1",
-                title: "What is Time & Energy Management & Why Is Clock-Watching Not Enough?",
+                title: "Managing Biological Energy Alongside Your Clock",
                 paragraphs: [
-                  "Every human being receives the exact same 1,440 minutes each day, yet some students complete assignments, play sports, learn music, and sleep 8 hours while others stay awake until 2:00 AM feeling perpetually behind. The difference lies in managing both your calendar priorities and your biological mental energy.",
-                  "Sitting at a desk for three hours while exhausted and checking phone notifications every two minutes yields less comprehension than 50 minutes of uninterrupted, high-energy concentration. True productivity means matching your hardest analytical tasks to your highest-energy hours of the day.",
-                  "Using the Urgent/Important Priority Matrix helps you immediately separate true deadlines (high urgency, high impact) from tempting distractions like reorganizing stationery or scrolling social feeds."
+                  "Everyone gets the exact same 1,440 minutes each day, yet top performers accomplish far more without burning out because they manage mental energy—not just clock hours. Your brain has a 2-to-3-hour peak alertness window each day when complex problem-solving feels effortless.",
+                  "Using the Urgent/Important Matrix, protect that peak biological window for high-impact tasks (exam prep, graded essays, coding projects) instead of wasting it on low-impact busywork like color-coding folders or scrolling group chats."
                 ],
                 highlightTitle: "Core Principle",
-                highlightText: "Protect your peak daily energy window for your most challenging priority—never waste your sharpest hours on passive scrolling."
+                highlightText: "Match your hardest analytical work to your highest-energy hours of the day."
               },
               {
                 type: "check",
-                badge: "Month 1: Time & Energy • Concept Check",
-                title: "Quick Check: Prioritizing an Evening Schedule",
-                question: "At 5:30 PM, you have a graded essay due tomorrow at 8:00 AM, a clean bookshelf you want to color-code, and 35 unread group messages. Which task should come first?",
+                badge: "Month 1 • Concept Check",
+                title: "Quick Check: Urgent vs. Busywork",
+                question: "It is 5:00 PM and your graded science lab report is due tomorrow at 8:00 AM. Which task should you do first?",
                 options: [
-                  "Read all 35 group messages and watch reels to 'warm up.'",
-                  "Color-code your bookshelf first.",
-                  "Complete the graded essay due tomorrow while your afternoon energy is still strong.",
-                  "Wait until 1:00 AM when panic forces you to rush."
+                  "Draft the core sections of the graded science lab report",
+                  "Reorganize your bookshelf and color-code desktop icons",
+                  "Reply to 30 casual memes in your group chat"
                 ],
-                answer: 2,
-                explanation: "High-urgency, high-importance deadlines always take top priority over low-impact busywork."
+                answer: 0,
+                explanation: "High-urgency, high-importance deadlines must always come before comfortable low-impact busywork."
               }
             ]
           },
@@ -761,29 +723,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 2: Overcoming Procrastination • Lesson 1",
-                title: "Shrinking the Starting Line With the 5-Minute Micro-Step Rule",
+                badge: "Month 2: Anti-Procrastination • Lesson 1",
+                title: "The 5-Minute Micro-Step Rule",
                 paragraphs: [
-                  "Procrastination is rarely a sign of laziness—psychologists have shown it is actually emotional avoidance triggered when a task feels overwhelming, ambiguous, or intimidating. When your brain sees 'Write 10-page research report,' it experiences friction and looks for an immediate distraction.",
-                  "The cure is shrinking the starting line using the 5-Minute Micro-Step Rule: give yourself permission to work for just five minutes on one tiny, concrete starter action—such as opening a blank document and typing four section headings.",
-                  "Once you cross that tiny five-minute threshold, mental resistance dissolves and natural momentum carries you forward effortlessly."
+                  "Procrastination is rarely laziness—it is emotional friction triggered when a project feels vague or overwhelming ('Write 1,500-word history paper'). Your brain avoids vague pain by seeking quick dopamine on your phone.",
+                  "Defeat task paralysis by shrinking the task into a tiny 5-minute physical starter action: 'Open a blank document and type 3 section headings.' Once you cross the 5-minute threshold, momentum naturally carries you forward."
                 ],
                 highlightTitle: "Action Formula",
-                highlightText: "Replace vague mountains ('Study Physics') with tiny, specific starter actions ('Solve the first 2 example problems in 5 minutes')."
-              },
-              {
-                type: "check",
-                badge: "Month 2: Overcoming Procrastination • Concept Check",
-                title: "Quick Check: Breaking Task Paralysis",
-                question: "You have been putting off a major history project for three days because it feels too big. Which action best applies the 5-Minute Micro-Step Rule?",
-                options: [
-                  "Set a 5-minute timer just to create the document and write 3 outline headings.",
-                  "Promise yourself you will finish the entire project in one 8-hour marathon tomorrow.",
-                  "Watch productivity videos for two hours instead of starting.",
-                  "Wait until the night before submission."
-                ],
-                answer: 0,
-                explanation: "A tiny, concrete 5-minute starter step eliminates overwhelm and triggers immediate momentum."
+                highlightText: "Replace vague goals with a tiny 5-minute physical next action."
               }
             ]
           },
@@ -793,14 +740,13 @@
               {
                 type: "lesson",
                 badge: "Month 3: Deep Focus • Lesson 1",
-                title: "45/10 Focus Cycles & Eliminating Context-Switching Costs",
+                title: "45/10 Focus Cycles & Eliminating Attention Residue",
                 paragraphs: [
-                  "Research on human attention reveals that every time you glance at a smartphone notification or switch browser tabs, your brain suffers 'attention residue'—taking up to 15 minutes to regain full deep concentration.",
-                  "To double your study and work output, use structured 45/10 Focus Cycles: place your phone on silent in another room, close all unrelated browser tabs, and focus deeply on a single task for 45 minutes.",
-                  "When the 45-minute timer rings, take a genuine 10-minute screen-free break—stretch, drink water, or look out a window—so your brain resets cleanly for the next cycle."
+                  "Every time you glance at a phone notification while studying, your brain suffers 'attention residue'—taking up to 15 minutes to regain full deep concentration. Studying with a buzzing phone nearby cuts retention in half.",
+                  "Use structured 45/10 Focus Cycles: place your phone in another room or on Do Not Disturb for 45 minutes of single-tasked work, followed by a 10-minute screen-free break (stretching, water, fresh air)."
                 ],
-                highlightTitle: "Focus Habit",
-                highlightText: "Focused single-tasking finishes work in half the time with dramatically fewer careless errors than multitasking."
+                highlightTitle: "Deep Work Habit",
+                highlightText: "Out of sight, out of mind: putting your phone in another room doubles study speed."
               }
             ]
           },
@@ -809,14 +755,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 4: Biological Energy • Lesson 1",
-                title: "Sleep, Hydration & Movement as Cognitive Performance Multipliers",
+                badge: "Month 4: Recovery • Lesson 1",
+                title: "Why Sleep Beats Midnight All-Nighters",
                 paragraphs: [
-                  "Pulling all-nighters to cram before exams is one of the most counterproductive study habits. During deep sleep, your brain transfers newly studied concepts from fragile short-term memory into durable long-term memory.",
-                  "Sacrificing sleep impairs problem-solving, slows recall speed, and increases anxiety. Pairing 7.5 to 8 hours of consistent sleep with regular hydration and 20 minutes of daily outdoor movement keeps cognitive energy steady across the entire semester."
+                  "Pulling an all-nighter before an exam feels heroic in the moment, yet skipping deep REM sleep prevents short-term study notes from consolidating into long-term recall and slows math/logic accuracy by over 30%.",
+                  "Treat 7.5 to 8 hours of sleep, steady hydration, and a 15-minute afternoon walk as non-negotiable academic performance tools."
                 ],
-                highlightTitle: "Energy Rule",
-                highlightText: "Recovery is not the opposite of productivity—quality sleep and hydration are the biological fuel that makes focus possible."
+                highlightTitle: "Memory Consolidation Rule",
+                highlightText: "Sleep is when your brain saves what you studied—without sleep, revision evaporates."
               }
             ]
           },
@@ -825,14 +771,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 5: Time-Blocking • Lesson 1",
-                title: "Sunday Weekly Reviews & The 80/20 Buffer Rule",
+                badge: "Month 5: Weekly Architecture • Lesson 1",
+                title: "The 80/20 Buffer Rule & Sunday 15-Minute Review",
                 paragraphs: [
-                  "Rigid schedules that pack every single hour from morning until night inevitably collapse the moment a bus runs late or a teacher assigns surprise homework. Once a packed schedule breaks, people often abandon planning altogether.",
-                  "Instead, spend 15 minutes every Sunday evening reviewing upcoming deadlines and time-blocking only 80% of your week—deliberately leaving 20% open as unscheduled 'Catch-Up Buffer Blocks' to absorb unexpected tasks calmly."
+                  "Scheduling 100% of every hour from morning to night guarantees collapse the moment a bus runs late or a teacher assigns surprise homework. Always schedule 80% of your week and keep 20% open as unscheduled buffer blocks.",
+                  "Spend 15 minutes every Sunday evening reviewing upcoming tests and placing your Top 3 priorities onto your calendar before Monday morning starts."
                 ],
                 highlightTitle: "Planning Habit",
-                highlightText: "Schedule 80% of your week and protect 20% as open buffer time so unexpected delays never derail you."
+                highlightText: "Plan 80%, buffer 20%—buffers absorb real-world surprises without stress."
               }
             ]
           },
@@ -841,14 +787,13 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 6: Sustainable Mastery • Capstone",
-                title: "Designing Your Long-Term Routine Without Burnout",
+                badge: "Month 6 • Capstone",
+                title: "Calm, Burnout-Free Execution for Life",
                 paragraphs: [
-                  "Over six months, you have built a complete personal operating system: prioritizing high-impact deadlines, defeating procrastination with 5-minute starter steps, protecting 45-minute distraction-free focus blocks, and honoring sleep and buffer time.",
-                  "Writing down your Top 3 priorities the evening before ensures you wake up every morning with clarity and momentum rather than decision fatigue."
+                  "Write tomorrow's Top 3 priorities on a card before sleeping so you eliminate morning decision fatigue. By combining peak-energy scheduling, 5-minute micro-steps, 45/10 focus cycles, and 20% buffers, you stay consistently ahead without last-minute panic."
                 ],
-                highlightTitle: "Course Milestone Unlocked",
-                highlightText: "You have completed Time and Energy Management! Test your mastery in the Month 1–6 Quizzes."
+                highlightTitle: "Track Capstone Complete",
+                highlightText: "Head to Quizzes & Examples to unlock all 6 Time & Energy Management levels!"
               }
             ]
           }
@@ -865,28 +810,26 @@
               {
                 type: "lesson",
                 badge: "Month 1: Information Verification • Lesson 1",
-                title: "What is Media Literacy & Why Do Viral Claims Mislead Millions?",
+                title: "What is Media Literacy & Lateral Reading?",
                 paragraphs: [
-                  "Modern social media algorithms are engineered to maximize watch time and emotional engagement—not factual accuracy. Research shows that posts triggering outrage, fear, or shock spread up to six times faster than calm, verified reporting because strong emotions compel people to hit 'Share' before pausing to check the source.",
-                  "Media literacy equips you with the single most effective habit used by professional fact-checkers: Lateral Reading. Instead of staring closely at a suspicious post to judge whether its fonts or logos look official, you immediately open a new browser tab and search whether independent, reputable news outlets and official institutions confirm the claim.",
-                  "Practicing lateral reading protects you from forwarding panic-inducing rumors, fake school-closure notices, and fabricated scientific claims."
+                  "Viral sensational claims spread 6 times faster on social media than verified facts because outrage and shock trigger immediate shares before readers pause to verify. Media literacy is the discipline of evaluating who created a message, what evidence supports it, and what might be missing.",
+                  "Professional fact-checkers use Lateral Reading: instead of staying on a suspicious webpage or reading comments underneath a viral post, open a new browser tab immediately and search whether at least two independent, reputable news organizations or official databases report the same event."
                 ],
                 highlightTitle: "Golden Verification Rule",
-                highlightText: "High likes, views, or forwards from trusted relatives never prove that a post is factual—always verify outside the original post."
+                highlightText: "High view counts, viral forwards, and verified checkmarks are never proof of factual accuracy."
               },
               {
                 type: "check",
-                badge: "Month 1: Information Verification • Concept Check",
-                title: "Quick Check: Applying Lateral Reading",
-                question: "A forwarded WhatsApp message claims all schools in your city are closed tomorrow due to an emergency, using urgent red siren emojis but linking no official government circular. What is the smartest action?",
+                badge: "Month 1 • Concept Check",
+                title: "Quick Check: Viral Shocking Headline",
+                question: "A forwarded message claims schools nationwide are closed all next week due to a sudden rule change, with zero official links. What is the smartest first step?",
                 options: [
-                  "Forward it immediately to every classmate.",
-                  "Open a new tab to check official education department portals and established local news outlets before acting or sharing.",
-                  "Assume it is true because a relative sent it.",
-                  "Skip morning preparation without checking."
+                  "Open a new tab and check the official Education Board website or established news outlets",
+                  "Forward it to all class groups immediately so nobody misses out",
+                  "Believe it because 200 people liked the post"
                 ],
-                answer: 1,
-                explanation: "Lateral reading—checking official portals and credible news outlets independently—stops false rumors immediately."
+                answer: 0,
+                explanation: "Lateral reading on official portals stops false rumors before they spread."
               }
             ]
           },
@@ -895,29 +838,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 2: Persuasion & Sponsorships • Lesson 1",
-                title: "Decoding Influencer Marketing & Undisclosed Brand Sponsorships",
+                badge: "Month 2: Sponsored Content • Lesson 1",
+                title: "Spotting Undisclosed Influencer Sponsorships",
                 paragraphs: [
-                  "Traditional television commercials clearly announce when an advertisement begins, whereas modern digital advertising often disguises itself as friendly advice from a favorite creator. Brands pay influencers to weave products casually into daily vlogs, 'unboxing' videos, and 'get ready with me' clips.",
-                  "To separate genuine product testing from paid promotion, look for three telltale signs: personalized affiliate discount codes (where the creator earns a commission on every sale), pinned purchase links in the description, and one-sided hype that ignores drawbacks or cheaper alternatives.",
-                  "Before spending money on any hyped product, cross-check independent consumer reviews and ingredient or specification comparisons."
+                  "Modern advertising rarely looks like a traditional TV commercial—it often appears as a 'casual morning routine' or 'honest gadget review' by a favorite creator. Look closely for custom discount codes, affiliate bio links, pinned brand comments, and overly rehearsed talking points that mention zero flaws.",
+                  "Always cross-check a creator's praise against independent user reviews on neutral forums before spending money."
                 ],
-                highlightTitle: "Critical Lens",
-                highlightText: "When a creator shares a personal promo code or affiliate link, treat the video as an advertisement rather than an independent review."
-              },
-              {
-                type: "check",
-                badge: "Month 2: Persuasion & Sponsorships • Concept Check",
-                title: "Quick Check: Spotting Sponsored Content",
-                question: "A creator calls a ₹2,000 skincare product 'my overnight miracle' and pins a personal 15% discount code in the comments. What does that discount code indicate?",
-                options: [
-                  "The creator likely earns an affiliate commission or sponsorship fee when viewers buy through that code.",
-                  "The product is guaranteed by doctors to work for everyone.",
-                  "The creator paid full retail price out of pocket.",
-                  "It is a government health subsidy."
-                ],
-                answer: 0,
-                explanation: "Affiliate codes track sales referred by the creator, signaling a financial incentive behind the endorsement."
+                highlightTitle: "Critical Consumer Lens",
+                highlightText: "Separate independent product testing from paid brand promotions."
               }
             ]
           },
@@ -927,14 +855,13 @@
               {
                 type: "lesson",
                 badge: "Month 3: Visual Verification • Lesson 1",
-                title: "Reverse Image Search & Uncovering Out-of-Context Media",
+                title: "Reverse Image Search & Out-of-Context Media",
                 paragraphs: [
-                  "Seeing is no longer believing online. One of the easiest ways misinformation spreads during storms, protests, or breaking news events is 'Out-of-Context Media'—where someone takes a real, dramatic photograph from five years ago or from another continent and attaches a false caption claiming 'Happening right now in our city!'",
-                  "Using a free Reverse Image Search tool (such as Google Lens or TinEye) lets you upload or right-click any suspicious photo to trace where and when it first appeared on the internet.",
-                  "Checking weather details, street signs, license plates, and upload timestamps takes less than 30 seconds and prevents you from falling for recycled clickbait."
+                  "One of the most common misinformation tactics is taking a real photograph or video from a past flood, concert, or protest years ago in another country and reposting it with a fabricated caption about today's news.",
+                  "Use Reverse Image Search (Google Lens) to find the earliest original upload date and location of any dramatic photo—and look closely at shadows, backgrounds, and unnaturally smooth textures to spot AI-generated deepfakes."
                 ],
                 highlightTitle: "Visual Check",
-                highlightText: "Dramatic photos paired with breaking-news captions are frequently recycled from older events—always verify the original upload date."
+                highlightText: "Real photos from old events are frequently recycled with misleading captions."
               }
             ]
           },
@@ -943,14 +870,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 4: Algorithmic Awareness • Lesson 1",
-                title: "How Recommendation Algorithms Create Filter Bubbles & Echo Chambers",
+                badge: "Month 4: Feed Psychology • Lesson 1",
+                title: "Breaking Out of Algorithmic Echo Chambers",
                 paragraphs: [
-                  "Every time you pause on a video, replay a clip, or leave an angry comment, recommendation algorithms log that behavior and immediately serve you dozens more posts with the exact same viewpoint. Over weeks, this builds an 'Echo Chamber'—making one extreme perspective appear unanimous while hiding counter-evidence.",
-                  "Intellectual independence requires intentionally stepping outside your automated feed: read full articles beyond sensational headlines, check whether claims cite primary data or peer-reviewed research, and compare multiple credible perspectives before forming strong opinions."
+                  "Recommendation algorithms track every millisecond you pause, replay, or comment on—and feed you increasingly extreme versions of that exact topic to maximize screen time.",
+                  "Train your feed intentionally: follow credible science, economics, and journalism channels, and deliberately seek primary data rather than emotional commentary."
                 ],
-                highlightTitle: "Awareness Habit",
-                highlightText: "Your social feed is a personalized mirror of past clicks—not an objective window into the entire world."
+                highlightTitle: "Algorithm Rule",
+                highlightText: "Your feed shows what keeps you scrolling—not a balanced picture of reality."
               }
             ]
           },
@@ -959,14 +886,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 5: Data Protection • Lesson 1",
-                title: "Safeguarding Your Personal Information & Permanent Digital Footprint",
+                badge: "Month 5: Privacy & Footprints • Lesson 1",
+                title: "Guarding Personal Data & Digital Footprints",
                 paragraphs: [
-                  "Every comment, photo, location tag, and online form you submit contributes to your permanent Digital Footprint. Even if you delete a post minutes later, automated scrapers or screenshots may already have saved copies.",
-                  "Protect your physical safety and identity by never posting your home address, school ID card, phone number, or live real-time location publicly. Beware of viral 'personality quizzes' or 'free giveaway' forms that ask for your birth date, mother's maiden name, or phone number—scammers use those exact answers to guess security questions and reset passwords."
+                  "Screenshots outlive deleted posts. Never post photos showing your school ID badge, boarding pass barcode, home street sign, or phone number on public accounts or 'free giveaway' comment threads.",
+                  "Enable Two-Factor Authentication (2FA) via an authenticator app on your primary email and social accounts so a leaked password alone cannot lock you out."
                 ],
                 highlightTitle: "Privacy Shield",
-                highlightText: "Guard personal data like cash—never trade your address, ID details, or phone number for online giveaways or viral quizzes."
+                highlightText: "Protect personal identifiers and 2FA codes just like physical house keys."
               }
             ]
           },
@@ -975,14 +902,13 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 6: Media Mastery • Capstone",
-                title: "Becoming a Responsible, Fact-Driven Digital Citizen",
+                badge: "Month 6 • Capstone",
+                title: "Responsible Digital Citizenship",
                 paragraphs: [
-                  "Across six months of Media Literacy, you have mastered lateral reading, spotting hidden sponsorships, reverse-image forensics, breaking algorithmic echo chambers, and protecting personal privacy.",
-                  "Whenever you see a sensational claim in a family or friend group chat, pausing to share a polite, evidence-backed clarification helps elevate the information quality of your entire community."
+                  "By pausing before sharing, verifying laterally, and protecting your digital footprint, you become an anchor of calm truth in your school and family groups."
                 ],
-                highlightTitle: "Course Milestone Unlocked",
-                highlightText: "You have completed Media Literacy! Test your verification instincts in the Month 1–6 Quizzes."
+                highlightTitle: "Track Capstone Complete",
+                highlightText: "Head to Quizzes & Examples to earn your Truth Detective badge!"
               }
             ]
           }
@@ -991,7 +917,7 @@
       mental: {
         title: "Mental Health, Stress & Confidence",
         icon: "🧠",
-        desc: "A 6-month course combining Emotional Resilience, Public Speaking Composure, Constructive Feedback, Healthy Boundaries, and Stress Recovery.",
+        desc: "A 6-month course combining Authentic Confidence, Physiological Stress Resets, Constructive Feedback, Healthy Boundaries, and Resilience.",
         months: [
           {
             label: "Month 1: Confidence",
@@ -999,28 +925,26 @@
               {
                 type: "lesson",
                 badge: "Month 1: Authentic Confidence • Lesson 1",
-                title: "What is Authentic Self-Confidence & How Do You Build It?",
+                title: "What is Authentic Self-Confidence?",
                 paragraphs: [
-                  "One of the biggest myths in school and career life is that confident people never feel nervous, awkward, or uncertain. In reality, authentic confidence is not the absence of fear—it is self-trust: knowing that even if your hands shake or you stumble over a sentence, you can recover, adapt, and keep going.",
-                  "Confidence cannot be built simply by wishing for fear to disappear before you act; it is built through preparation and small repeated actions—practicing presentations out loud, maintaining steady posture and eye contact, and keeping small daily promises to yourself.",
-                  "When you speak clearly at a calm pace and pause instead of rushing, audiences immediately perceive poise and credibility."
+                  "Many people mistakenly wait until they feel 100% fearless before raising their hand, pitching an idea, or speaking on stage. In reality, authentic confidence is not the absence of nervousness—it is trusting that you can prepare, try, adapt, and learn even when your heart is beating fast.",
+                  "Competence builds confidence: small, repeated reps outside your comfort zone teach your nervous system that unfamiliar challenges are survivable and rewarding."
                 ],
                 highlightTitle: "Mindset Shift",
-                highlightText: "Courage comes first; authentic confidence is the natural result of stepping up and practicing despite nerves."
+                highlightText: "Courageous action comes first; genuine confidence grows as a result of taking action."
               },
               {
                 type: "check",
-                badge: "Month 1: Authentic Confidence • Concept Check",
-                title: "Quick Check: Recovering From a Presentation Slip",
-                question: "Midway through a class speech in front of 100 students, you lose your place and misstate a sentence. What demonstrates real composure and confidence?",
+                badge: "Month 1 • Concept Check",
+                title: "Quick Check: Pre-Presentation Nerves",
+                question: "Your hands feel shaky 5 minutes before presenting your project to judges. What is the healthiest response?",
                 options: [
-                  "Apologize five times and walk back to your seat.",
-                  "Take a calm 2-second breath, say 'Let me rephrase that clearly,' and continue smoothly.",
-                  "Blame the audience for distracting you.",
-                  "Rush through the rest of your notes at triple speed without breathing."
+                  "Treat the adrenaline as natural readiness energy and focus on delivering your opening sentence clearly",
+                  "Assume you are bad at public speaking and rush through without looking up",
+                  "Cancel your turn and let someone else speak"
                 ],
-                answer: 1,
-                explanation: "A brief, calm pause and self-correction shows poise and signals to the audience that you are completely in control."
+                answer: 0,
+                explanation: "Physical excitement and nervousness feel identical—channeling that energy into a practiced opening builds real poise."
               }
             ]
           },
@@ -1029,29 +953,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 2: Nervous System Regulation • Lesson 1",
-                title: "Physiological Grounding & De-Escalating Exam Overwhelm",
+                badge: "Month 2: Nervous System Reset • Lesson 1",
+                title: "The Physiological Sigh & 60-Second Grounding",
                 paragraphs: [
-                  "When high-stakes exams, deadlines, or social pressure trigger a racing heart and shallow breathing, telling yourself 'stop stressing' rarely works because your body's sympathetic fight-or-flight response has already been activated.",
-                  "Neuroscientists have identified one of the fastest ways to calm the nervous system in real time: the Physiological Sigh. Take two quick inhales through your nose (a deep breath followed by a short top-off inhale to expand lung air sacs) and then release one long, slow exhale through your mouth.",
-                  "Repeating three physiological sighs sends an immediate signal via the vagus nerve to slow your heart rate within 60 seconds, restoring clear thinking before an exam or speech."
+                  "When exam panic or social overwhelm hits, your sympathetic nervous system triggers shallow chest breathing and racing thoughts. You can manually activate your calming parasympathetic response in under 60 seconds using the Physiological Sigh.",
+                  "How it works: take two quick inhales through your nose (one deep breath, plus a quick top-up sip of air to fully inflate lung sacs), followed by one long, slow exhale through your mouth. Repeat 3 times."
                 ],
-                highlightTitle: "Instant Reset",
-                highlightText: "Making your exhale longer than your inhale activates your body's natural calming response within 60 seconds."
-              },
-              {
-                type: "check",
-                badge: "Month 2: Nervous System Regulation • Concept Check",
-                title: "Quick Check: Calming Pre-Exam Anxiety",
-                question: "Three minutes before a major exam begins, your heart is racing and your thoughts feel scattered. Which physical technique rapidly slows your heart rate?",
-                options: [
-                  "Three physiological sighs (double nasal inhale followed by a long, slow mouth exhale).",
-                  "Holding your breath for as long as possible.",
-                  "Fast, shallow breathing.",
-                  "Frantically flipping through ten chapters at once."
-                ],
-                answer: 0,
-                explanation: "Long, controlled exhales stimulate the parasympathetic nervous system and quickly reduce acute physical stress."
+                highlightTitle: "Instant Calm Formula",
+                highlightText: "Double nasal inhale + long slow mouth exhale lowers heart rate within 60 seconds."
               }
             ]
           },
@@ -1061,13 +970,13 @@
               {
                 type: "lesson",
                 badge: "Month 3: Growth & Critique • Lesson 1",
-                title: "Separating Your Personal Identity From Constructive Feedback",
+                title: "Separating Your Self-Worth From Critique",
                 paragraphs: [
-                  "Receiving critical feedback on an essay, coding project, or presentation often triggers defensiveness because our brains confuse 'My draft has flaws' with 'I am not smart enough.'",
-                  "High performers treat every project as an evolving prototype and view constructive critique as free expert coaching. When a teacher or mentor points out weak sections, separate your self-worth from the draft, ask 'Which specific change will make this work stronger?', and apply the insight immediately."
+                  "When a teacher, mentor, or teammate points out flaws in your draft or code, our ego instinctively feels attacked. Train yourself to separate 'I am bad at this' from 'Version 1 of my project has three specific areas I can upgrade.'",
+                  "Ask one clarifying question ('Which specific part should I strengthen first?') to turn uncomfortable critique into free expert coaching."
                 ],
                 highlightTitle: "Growth Habit",
-                highlightText: "Feedback evaluates a current draft—never your permanent potential. Extract the useful edit and level up."
+                highlightText: "Critique evaluates your current draft—never your permanent potential."
               }
             ]
           },
@@ -1076,14 +985,14 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 4: Assertive Communication • Lesson 1",
-                title: "Setting Healthy Boundaries & Saying 'No' Respectfully",
+                badge: "Month 4: Healthy Boundaries • Lesson 1",
+                title: "Saying 'No' Clearly Without Guilt",
                 paragraphs: [
-                  "Saying 'yes' to every last-minute favor out of fear of disappointing people inevitably leads to exhaustion, missed personal deadlines, and quiet resentment. Healthy boundaries protect your mental bandwidth so you can show up reliably for your real commitments.",
-                  "Assertive communication is warm, direct, and honest—without aggression or guilt. Saying 'I can't take that on tonight because I'm studying for tomorrow's test, but I can help tomorrow afternoon' communicates clear limits while preserving mutual respect."
+                  "Saying 'yes' to every last-minute favor while secretly feeling resentful or exhausted leads directly to burnout. Healthy boundaries protect your sleep, study blocks, and mental peace.",
+                  "Use calm, appreciative phrasing: 'Thanks for thinking of me! I'm locked into exam revision tonight so I can't take this on, but I hope it goes great.'"
                 ],
                 highlightTitle: "Boundary Rule",
-                highlightText: "Clear, polite honesty is far kinder than saying yes and burning yourself out or failing to follow through."
+                highlightText: "Clear, polite limits build deeper mutual respect than overpromising."
               }
             ]
           },
@@ -1093,13 +1002,12 @@
               {
                 type: "lesson",
                 badge: "Month 5: Cognitive Reframing • Lesson 1",
-                title: "Challenging All-or-Nothing Self-Talk & Social Comparison",
+                title: "Replacing All-or-Nothing Self-Talk",
                 paragraphs: [
-                  "During setbacks, automatic inner self-talk often slips into permanent exaggerations like 'I failed this quiz, so I am terrible at math.' Cognitive reframing trains you to replace distorted labels with accurate, actionable reality: 'I missed three questions on quadratic equations, which shows me the exact topic to practice tonight.'",
-                  "Similarly, avoid comparing your behind-the-scenes daily struggle against other people's curated social media highlight reels—measure your progress against who you were last month."
+                  "After a disappointing test score or awkward conversation, catch catastrophic thoughts like 'I always mess everything up.' Replace permanent labels with specific, solvable facts: 'I struggled with Chapter 4 timing—I will practice 10 timed problems tomorrow.'"
                 ],
                 highlightTitle: "Reframing Shift",
-                highlightText: "Replace permanent self-labels ('I'm hopeless') with temporary, solvable next steps ('Here is what I'll practice next')."
+                highlightText: "Keep setbacks specific, temporary, and actionable."
               }
             ]
           },
@@ -1108,14 +1016,13 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 6: Emotional Resilience • Capstone",
-                title: "Sustaining Mental Fitness Through Life's Big Transitions",
+                badge: "Month 6 • Capstone",
+                title: "Lifelong Composure & Emotional Resilience",
                 paragraphs: [
-                  "Over six months, you have assembled a lifelong toolkit for emotional resilience: building confidence through action, resetting acute stress with physiological breathing, welcoming feedback, protecting boundaries, and reframing setbacks.",
-                  "Carrying these daily habits into college, careers, and leadership lets you navigate pressure with grounded calm and steady self-trust."
+                  "Carry your physiological breathing reset, assertive boundaries, and growth mindset into every stage, exam, and career milestone ahead."
                 ],
-                highlightTitle: "Course Milestone Unlocked",
-                highlightText: "You have completed Mental Health, Stress & Confidence! Test your mastery in the Month 1–6 Quizzes."
+                highlightTitle: "Track Capstone Complete",
+                highlightText: "Head to Quizzes & Examples to earn your Mindset Master badge!"
               }
             ]
           }
@@ -1124,67 +1031,50 @@
       skillcraft: {
         title: "SkillCraft (Art & Culture Appreciation)",
         icon: "🎭",
-        desc: "A 6-month course exploring Visual Composition, Color Psychology, Architectural Storytelling, Cinema Craft, and Cultural Heritage.",
+        desc: "A 6-month course exploring Visual Composition, Color Psychology, Architectural Storytelling, Cinema Craft, and Living Heritage.",
         months: [
           {
-            label: "Month 1: Visual Eye",
+            label: "Month 1: Composition",
             steps: [
               {
                 type: "lesson",
-                badge: "Month 1: Visual Observation • Lesson 1",
-                title: "What is SkillCraft & Why Does Art & Culture Appreciation Matter?",
+                badge: "Month 1: Visual Composition • Lesson 1",
+                title: "How Artists Guide the Human Eye (Rule of Thirds & Leading Lines)",
                 paragraphs: [
-                  "In a fast-scrolling digital world, the average museum visitor glances at a painting for less than three seconds before moving on—missing 95% of the craft, symbolism, and human emotion embedded inside the work. SkillCraft trains you to slow down and decode the visual and cultural language behind human creativity.",
-                  "Artists, designers, and filmmakers use deliberate tools—such as warm-vs-cool color temperature and strong light-and-shadow contrast—to guide where your eyes look first and how a scene makes you feel.",
-                  "Developing this visual literacy enriches how you experience galleries, cinema, music, and travel while sharpening your own design instincts for presentations and photography."
+                  "Great paintings, photographs, and posters never happen by accident—artists deliberately choreograph where your eyes land first, second, and third. Instead of placing a subject dead-center every time, the Rule of Thirds divides a frame into a 3×3 grid and places focal points along the intersecting lines for natural balance and dynamism.",
+                  "Artists also use Leading Lines—rivers, staircases, railway tracks, or architectural arches—to draw your gaze straight toward the story's emotional center."
                 ],
-                highlightTitle: "The Observer's Rule",
-                highlightText: "Great art never shouts randomly—every line, shadow, and color choice guides your attention with purpose."
+                highlightTitle: "Visual Observation Rule",
+                highlightText: "Look at any iconic painting or photo and ask: 'What did my eye look at first, and what line led me there?'"
               },
               {
                 type: "check",
-                badge: "Month 1: Visual Observation • Concept Check",
-                title: "Quick Check: Color Temperature & Light Contrast",
-                question: "In a classic painting or film frame, why does an artist surround a warm golden-lit subject with deep, cool blue shadows?",
+                badge: "Month 1 • Concept Check",
+                title: "Quick Check: Visual Storytelling",
+                question: "A photographer frames a winding stone pathway leading directly toward a lone musician standing on the right third intersection. What two techniques are working together?",
                 options: [
-                  "Because they ran out of warm paint.",
-                  "To create visual contrast that immediately pulls the viewer's eye to the focal point and establishes mood.",
-                  "To hide the main character from the audience.",
-                  "Color contrast has no effect on human perception."
+                  "Leading Lines and the Rule of Thirds",
+                  "Random cropping and monochrome inversion",
+                  "Symmetrical dead-centering only"
                 ],
-                answer: 1,
-                explanation: "Warm-vs-cool contrast is a foundational visual technique used to establish focal point and emotional atmosphere."
+                answer: 0,
+                explanation: "The winding pathway acts as a leading line guiding the viewer's eye straight to the subject placed on the third intersection."
               }
             ]
           },
           {
-            label: "Month 2: Composition",
+            label: "Month 2: Color & Light",
             steps: [
               {
                 type: "lesson",
-                badge: "Month 2: Framing & Balance • Lesson 1",
-                title: "The Rule of Thirds, Leading Lines & Negative Space",
+                badge: "Month 2: Color Psychology • Lesson 1",
+                title: "Warm vs. Cool Contrast & Chiaroscuro Lighting",
                 paragraphs: [
-                  "Beginners almost always place their subject dead-center in every photograph or slide, which often creates a stiff, static image. Visual artists use the Rule of Thirds—dividing a frame into a 3×3 grid and placing key subjects along off-center intersections—to create natural balance and visual energy.",
-                  "They also use 'Leading Lines' (such as pathways, rivers, staircases, or architectural arches) to pull the viewer's gaze smoothly through the image toward the focal point.",
-                  "Equally important is 'Negative Space'—deliberate empty area around a subject that prevents clutter and conveys calm, scale, or solitude."
+                  "Color sets emotional temperature before a single word is spoken: warm golds, ochres, and reds evoke energy, intimacy, and celebration, while cool blues, teals, and slate grays evoke solitude, mystery, or calm reflection.",
+                  "Master painters and cinematographers pair complementary colors (like warm amber candlelight against deep blue twilight) and strong light-shadow contrast (chiaroscuro) to give flat surfaces dramatic three-dimensional depth."
                 ],
-                highlightTitle: "Composition Clue",
-                highlightText: "Empty negative space is never wasted space—it gives the viewer's eye room to breathe and makes the subject stand out."
-              },
-              {
-                type: "check",
-                badge: "Month 2: Framing & Balance • Concept Check",
-                title: "Quick Check: Architectural Photography Framing",
-                question: "How do 'Leading Lines' improve a photograph or painting?",
-                options: [
-                  "Roads, arches, or pathways naturally guide the viewer's eye through the frame toward the main subject.",
-                  "They erase the background completely.",
-                  "They force everything into the dead center.",
-                  "They add random clutter."
-                ],
-                answer: 0,
-                explanation: "Leading lines create visual depth and direct viewer attention intentionally."
+                highlightTitle: "Color Contrast Principle",
+                highlightText: "Warm highlights paired with cool shadows create instant depth and mood."
               }
             ]
           },
@@ -1194,13 +1084,12 @@
               {
                 type: "lesson",
                 badge: "Month 3: Built Heritage • Lesson 1",
-                title: "Form Follows Function: Reading Historical & Modern Architecture",
+                title: "Reading Climate-Smart Architecture & Cultural Design",
                 paragraphs: [
-                  "Buildings are three-dimensional history books written in stone, brick, timber, and glass. The core architectural principle 'Form Follows Function' explains that great structures are shaped by human purpose, local materials, and climate.",
-                  "In arid regions of western India, ancient architects engineered intricate subterranean Stepwells (like Rani ki Vav) that harvested seasonal monsoon rainwater while naturally dropping air temperatures by 5°C–6°C at the bottom. Similarly, traditional ventilated courtyards and lattice screens (jalis) cooled homes centuries before electric air conditioning."
+                  "Historic buildings are textbooks carved in stone, brick, and timber. Across India, traditional stepwells (baolis), shaded courtyards, and carved sandstone jali screens weren't merely decorative—they accelerated cool airflow and filtered harsh desert sunlight centuries before electric air conditioning existed."
                 ],
                 highlightTitle: "Architectural Lens",
-                highlightText: "When exploring any monument or modern skyscraper, look at how climate, light, and human utility shaped its structure."
+                highlightText: "Great traditional architecture blends local climate engineering with cultural symbolism."
               }
             ]
           },
@@ -1209,30 +1098,30 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 4: Film & Sound • Lesson 1",
-                title: "Camera Angles, Visual Pacing & Musical Subtext in Cinema",
+                badge: "Month 4: Film & Stage • Lesson 1",
+                title: "Camera Angles, Sound Design & Subtext",
                 paragraphs: [
-                  "Great cinema communicates emotion visually before a single line of dialogue is spoken. Shooting a character from a low camera angle (looking upward) makes them appear heroic, powerful, or imposing, whereas a high-angle shot looking down conveys vulnerability or isolation.",
-                  "Meanwhile, editing rhythm and musical score subtly guide your heartbeat—slowing tempo during quiet reflection and accelerating tension before a plot twist. Try watching a favorite movie scene once with the sound completely muted to see how much story the camera framing tells alone."
+                  "Watch any memorable film scene with the sound muted for 60 seconds: low-angle shots looking upward make a character appear powerful or heroic, while high-angle wide shots make a character appear isolated or vulnerable.",
+                  "Next, listen with your eyes closed—ambient foley sounds (rain on tin, ticking clocks, distant trains) build tension silently without heavy dialogue."
                 ],
-                highlightTitle: "Cinema Insight",
-                highlightText: "Camera angles, lighting, and musical tempo silently shape how an audience feels about every character."
+                highlightTitle: "Cinema Rule",
+                highlightText: "Show, don't just tell: camera framing and sound design carry half the emotional story."
               }
             ]
           },
           {
-            label: "Month 5: Cultural Traditions",
+            label: "Month 5: Living Crafts",
             steps: [
               {
                 type: "lesson",
-                badge: "Month 5: Living Crafts • Lesson 1",
-                title: "Preserving Traditional Crafts, Textiles & Folk Storytelling",
+                badge: "Month 5: Heritage & Craft • Lesson 1",
+                title: "Indigenous Textiles, Folk Art & Supporting Artisans",
                 paragraphs: [
-                  "Across India and the world, living craft traditions—such as Ajrakh and Bagru hand-block printing, Banarasi and Kanjeevaram handloom weaving, terracotta pottery, and folk theatre—carry centuries of regional geometry, natural dye chemistry, and oral history.",
-                  "Behind a single hand-printed textile lies a multi-stage process using carved wooden blocks, natural indigo, madder root, and mineral pigments developed through generations of sustainable ecological knowledge."
+                  "From Madhubani and Warli storytelling murals to handloom Banarasi, Pochampally Ikat, and block-printed textiles, regional crafts preserve centuries of mathematical geometry and natural-dye chemistry.",
+                  "Learning to distinguish authentic hand-crafted heritage work from mass-printed factory imitations empowers you to value and sustain living cultural traditions."
                 ],
                 highlightTitle: "Cultural Appreciation",
-                highlightText: "Traditional crafts are living archives of mathematics, natural chemistry, and community storytelling."
+                highlightText: "Every handmade textile or folk motif encodes regional history, geometry, and patience."
               }
             ]
           },
@@ -1241,14 +1130,13 @@
             steps: [
               {
                 type: "lesson",
-                badge: "Month 6: Cultural Fluency • Capstone",
-                title: "Bringing Creative Observation Into Everyday Life & Design",
+                badge: "Month 6 • Capstone",
+                title: "Walking Through the World With an Observant Eye",
                 paragraphs: [
-                  "Over six months of SkillCraft, you have trained your eye to recognize light contrast, Rule of Thirds composition, climate-responsive architecture, cinematic framing, and living cultural heritage.",
-                  "These exact principles elevate your everyday work—whether designing clean competition presentation slides, taking memorable photographs, or exploring new cities with deeper curiosity."
+                  "Whether visiting a museum, watching cinema, or walking past neighborhood architecture, you now possess the vocabulary to decode composition, light, sound, and cultural heritage with genuine appreciation."
                 ],
-                highlightTitle: "Course Milestone Unlocked",
-                highlightText: "You have completed SkillCraft! Test your visual and cultural fluency in the Month 1–6 Quizzes."
+                highlightTitle: "Track Capstone Complete",
+                highlightText: "Head to Quizzes & Examples to earn your Culture Connoisseur badge!"
               }
             ]
           }
@@ -1256,42 +1144,35 @@
       }
     };
 
-    const TRACK_BADGE_MAP = {
-      finance: "finance_master",
-      household: "household_master",
-      time: "time_master",
-      media: "media_master",
-      mental: "mental_master",
-      skillcraft: "skillcraft_master"
-    };
-
     let currentTopicKey = null;
     let currentMonthIndex = 0;
     let currentStepIndex = 0;
+    let lessonStartTime = Date.now();
 
-    function syncLessonStreak() {
-      const streakData = JSON.parse(localStorage.getItem("sb_streak_data") || '{"current":1}');
-      const el = document.getElementById("nav-streak-count");
-      if (el) el.textContent = streakData.current || 1;
+    function saveLessonBookmark() {
+      if (!currentTopicKey) return;
+      localStorage.setItem(
+        "sb_lesson_resume",
+        JSON.stringify({
+          topicKey: currentTopicKey,
+          monthIdx: currentMonthIndex,
+          stepIdx: currentStepIndex
+        })
+      );
     }
 
-    function unlockBadge(badgeId) {
-      if (!badgeId) return;
-      const unlocked = JSON.parse(localStorage.getItem("sb_unlocked_badges") || "[]");
-      if (!unlocked.includes(badgeId)) {
-        unlocked.push(badgeId);
-        localStorage.setItem("sb_unlocked_badges", JSON.stringify(unlocked));
-      }
+    function clearLessonBookmark() {
+      localStorage.removeItem("sb_lesson_resume");
     }
 
     function renderHub() {
       const hub = document.getElementById("topic-hub");
       hub.innerHTML = "";
-      Object.keys(courses).forEach(key => {
+      Object.keys(courses).forEach((key) => {
         const course = courses[key];
         const card = document.createElement("div");
         card.className = "topic-select-card";
-        card.onclick = () => openCourse(key);
+        card.onclick = () => openCourse(key, 0, 0);
         card.innerHTML = `
           <div>
             <span class="guided-pill">6-Month Course • Guided Track</span>
@@ -1302,7 +1183,7 @@
             <p class="card-desc">${course.desc}</p>
           </div>
           <div class="card-meta">
-            <span class="track-info">6 Months • Full Mastery Lessons</span>
+            <span class="track-info">6 Months • Sequential Lessons</span>
             <button type="button" class="btn-chapter-start">Start Chapter 1 →</button>
           </div>
         `;
@@ -1310,24 +1191,24 @@
       });
     }
 
-    function openCourse(key, startMonth = 0, startStep = 0, isResumed = false) {
-      if (!isResumed && !recordLessonView()) return;
+    function openCourse(key, monthIdx = 0, stepIdx = 0, skipLimitCount = false) {
+      if (!skipLimitCount && !recordLessonView()) return;
       currentTopicKey = key;
-      currentMonthIndex = startMonth;
-      currentStepIndex = startStep;
+      currentMonthIndex = monthIdx;
+      currentStepIndex = stepIdx;
+      lessonStartTime = Date.now();
+
       document.getElementById("topic-hub").style.display = "none";
       document.getElementById("lesson-reader").style.display = "block";
       document.getElementById("roadmap-header").innerText = `${courses[key].title} — 6-Month Course`;
-      document.getElementById("autosave-status").innerText = isResumed
-        ? "🔄 Resumed Where You Left Off"
-        : "💾 Auto-Saved Progress";
+
       renderMonthsBar();
       renderStep();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showHub() {
-      localStorage.removeItem("sb_lesson_resume");
+      clearLessonBookmark();
       document.getElementById("lesson-reader").style.display = "none";
       document.getElementById("topic-hub").style.display = "grid";
       window.history.replaceState({}, document.title, "lessons.html");
@@ -1358,18 +1239,7 @@
       const monthObj = course.months[currentMonthIndex];
       const step = monthObj.steps[currentStepIndex];
 
-      // Automatic Save & Resume Bookmark
-      localStorage.setItem("sb_lesson_resume", JSON.stringify({
-        topicKey: currentTopicKey,
-        monthIndex: currentMonthIndex,
-        stepIndex: currentStepIndex
-      }));
-
-      // Unlock track mastery badge on Month 6 Capstone
-      if (currentMonthIndex === course.months.length - 1) {
-        unlockBadge(TRACK_BADGE_MAP[currentTopicKey]);
-        unlockBadge("fast_track");
-      }
+      saveLessonBookmark();
 
       const badgeEl = document.getElementById("slide-step-badge");
       badgeEl.innerText = step.badge;
@@ -1378,7 +1248,7 @@
 
       const bodyEl = document.getElementById("slide-body");
       if (step.type === "lesson") {
-        let html = step.paragraphs.map(p => `<p>${p}</p>`).join("");
+        let html = step.paragraphs.map((p) => `<p>${p}</p>`).join("");
         html += `
           <div class="key-box">
             <h4>💡 ${step.highlightTitle}</h4>
@@ -1387,9 +1257,12 @@
         `;
         bodyEl.innerHTML = html;
       } else {
-        let optsHTML = step.options.map((opt, i) => `
-          <button type="button" class="inline-opt-btn" id="inline-opt-${i}" onclick="checkInlineAnswer(${i})">${opt}</button>
-        `).join("");
+        let optsHTML = step.options
+          .map(
+            (opt, i) =>
+              `<button type="button" class="inline-opt-btn" id="inline-opt-${i}" onclick="checkInlineAnswer(${i})">${opt}</button>`
+          )
+          .join("");
         bodyEl.innerHTML = `
           <p style="font-weight: 600; color: #1e293b;">${step.question}</p>
           <div class="inline-options">${optsHTML}</div>
@@ -1398,31 +1271,41 @@
       }
 
       document.getElementById("slide-counter").innerText = `${monthObj.label} • Step ${currentStepIndex + 1}/${monthObj.steps.length}`;
-      document.getElementById("btn-prev").disabled = (currentMonthIndex === 0 && currentStepIndex === 0);
+      document.getElementById("btn-prev").disabled = currentMonthIndex === 0 && currentStepIndex === 0;
 
       const isLastMonth = currentMonthIndex === course.months.length - 1;
       const isLastStep = currentStepIndex === monthObj.steps.length - 1;
       const nextBtn = document.getElementById("btn-next");
 
       if (isLastMonth && isLastStep) {
+        unlockBadge(TRACK_BADGE_MAP[currentTopicKey]);
+        if (Date.now() - lessonStartTime < 120000) {
+          unlockBadge("fast_scholar");
+        }
         nextBtn.innerText = "Take Month 1–6 Quizzes →";
         nextBtn.onclick = () => {
-          localStorage.setItem("sb_tour_stage", "go_quizzes");
+          triggerPostLessonTour();
           window.location.href = `quizzes.html?quiz=${currentTopicKey}`;
         };
       } else if (isLastStep) {
         nextBtn.innerText = `Next: ${course.months[currentMonthIndex + 1].label} →`;
-        nextBtn.onclick = () => changeSlide(1);
+        nextBtn.onclick = () => {
+          triggerPostLessonTour();
+          changeSlide(1);
+        };
       } else {
         nextBtn.innerText = "Next →";
-        nextBtn.onclick = () => changeSlide(1);
+        nextBtn.onclick = () => {
+          triggerPostLessonTour();
+          changeSlide(1);
+        };
       }
     }
 
     function checkInlineAnswer(selectedIdx) {
       const step = courses[currentTopicKey].months[currentMonthIndex].steps[currentStepIndex];
       const btns = document.querySelectorAll(".inline-opt-btn");
-      btns.forEach(b => b.disabled = true);
+      btns.forEach((b) => (b.disabled = true));
 
       const fb = document.getElementById("inline-feedback");
       if (selectedIdx === step.answer) {
@@ -1434,20 +1317,6 @@
         document.getElementById(`inline-opt-${step.answer}`).classList.add("correct");
         fb.className = "inline-feedback show bad";
         fb.innerHTML = `<strong>Review Note:</strong> ${step.explanation}`;
-      }
-
-      // First-time walkthrough: after completing a lesson check, guide user to Quizzes & Examples
-      if (localStorage.getItem("sb_tour_stage") === "lessons_reading") {
-        localStorage.setItem("sb_tour_stage", "go_quizzes");
-        showTourStep(
-          document.getElementById("nav-quizzes-link"),
-          "👆",
-          "Nice work! Next, head to \"Quizzes & Examples\" to test your judgment with a quiz or Spot the Trap—or explore a Real-Life Example!",
-          "Go to Quizzes & Examples →",
-          () => {
-            window.location.href = "quizzes.html";
-          }
-        );
       }
     }
 
@@ -1478,69 +1347,83 @@
       window.scrollTo({ top: 150, behavior: "smooth" });
     }
 
-    function showTourStep(targetEl, handEmoji, message, btnLabel, onNext) {
+    /* First-Time Spotlight Walkthrough on Lessons */
+    function showLessonTour(targetEl, handEmoji, msg, btnText, onAction) {
       if (!targetEl) return;
       const backdrop = document.getElementById("tour-backdrop");
       const tooltip = document.getElementById("tour-tooltip");
-      const hand = document.getElementById("tour-hand");
-      const text = document.getElementById("tour-text");
-      const nextBtn = document.getElementById("tour-next-btn");
-
-      document.querySelectorAll(".tour-spotlight").forEach(el => el.classList.remove("tour-spotlight"));
+      document.querySelectorAll(".tour-spotlight").forEach((el) => el.classList.remove("tour-spotlight"));
 
       backdrop.style.display = "block";
       targetEl.classList.add("tour-spotlight");
-      hand.textContent = handEmoji;
-      text.textContent = message;
-      nextBtn.textContent = btnLabel;
+      document.getElementById("tour-hand").textContent = handEmoji;
+      document.getElementById("tour-text").textContent = msg;
+      const btn = document.getElementById("tour-next-btn");
+      btn.textContent = btnText;
 
       const rect = targetEl.getBoundingClientRect();
       tooltip.style.display = "block";
-      tooltip.style.top = Math.min(window.innerHeight - 190, Math.max(82, rect.top + 20)) + "px";
-      tooltip.style.left = Math.max(16, Math.min(window.innerWidth - 370, rect.left + 20)) + "px";
+      tooltip.style.top = Math.min(window.innerHeight - 190, Math.max(82, rect.top + 24)) + "px";
+      tooltip.style.left = Math.max(16, Math.min(window.innerWidth - 370, rect.left + 24)) + "px";
 
-      nextBtn.onclick = onNext;
+      btn.onclick = () => {
+        backdrop.style.display = "none";
+        tooltip.style.display = "none";
+        targetEl.classList.remove("tour-spotlight");
+        if (onAction) onAction();
+      };
     }
 
-    function initLessonsTour() {
-      const tourStage = localStorage.getItem("sb_tour_stage");
-      const hubEl = document.getElementById("topic-hub");
-
-      if (tourStage === "lessons_grid" && hubEl && hubEl.style.display !== "none") {
-        showTourStep(
-          hubEl,
+    function initLessonsWalkthrough() {
+      const stage = localStorage.getItem("sb_tour_stage");
+      if (stage === "go_lessons") {
+        const hub = document.getElementById("topic-hub");
+        showLessonTour(
+          hub,
           "👆",
           "Choose any track from these six topics and read through your first chapter!",
           "Got it ✓",
           () => {
-            document.getElementById("tour-backdrop").style.display = "none";
-            document.getElementById("tour-tooltip").style.display = "none";
-            hubEl.classList.remove("tour-spotlight");
-            localStorage.setItem("sb_tour_stage", "lessons_reading");
+            localStorage.setItem("sb_tour_stage", "reading_lesson");
           }
         );
       }
     }
 
-    syncLessonStreak();
+    function triggerPostLessonTour() {
+      const stage = localStorage.getItem("sb_tour_stage");
+      if (stage === "reading_lesson") {
+        localStorage.setItem("sb_tour_stage", "go_quizzes");
+        const quizNav = document.getElementById("nav-quizzes-link");
+        if (quizNav && window.innerWidth > 850) {
+          showLessonTour(
+            quizNav,
+            "👆",
+            "Nice progress! Next, head to Quizzes & Examples to test your judgment—or explore a Real-Life Example!",
+            "Go to Quizzes →",
+            () => {
+              window.location.href = "quizzes.html";
+            }
+          );
+        }
+      }
+    }
+
     updateHeaderPlanBadge();
+    syncLessonStreak();
     renderHub();
 
     const urlParams = new URLSearchParams(window.location.search);
     const topicParam = urlParams.get("topic");
-    const selectedFromHome = localStorage.getItem("sb_selected_topic");
-    const savedResume = JSON.parse(localStorage.getItem("sb_lesson_resume") || "null");
+    const savedBookmark = JSON.parse(localStorage.getItem("sb_lesson_resume") || "null");
 
     if (topicParam && courses[topicParam]) {
-      openCourse(topicParam);
-    } else if (selectedFromHome && courses[selectedFromHome]) {
-      localStorage.removeItem("sb_selected_topic");
-      openCourse(selectedFromHome);
-    } else if (savedResume && courses[savedResume.topicKey]) {
-      openCourse(savedResume.topicKey, savedResume.monthIndex || 0, savedResume.stepIndex || 0, true);
+      openCourse(topicParam, 0, 0);
+    } else if (savedBookmark && courses[savedBookmark.topicKey]) {
+      openCourse(savedBookmark.topicKey, savedBookmark.monthIdx || 0, savedBookmark.stepIdx || 0, true);
+    } else {
+      initLessonsWalkthrough();
     }
-
-    initLessonsTour();
   </script>
 </body>
 </html>

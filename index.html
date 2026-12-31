@@ -6,12 +6,14 @@
   <meta name="theme-color" content="#0066cc" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="manifest.json" />
-  <title>SkillBridge – About Us &amp; Plans</title>
+  <title>SkillBridge – Bridge the Gap Between School &amp; Real Life</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
     body { background-color: #f4f7fa; color: #111827; padding-bottom: 70px; }
 
+    /* Top Navigation Bar */
     nav {
       background-color: #0b162c; color: #ffffff; display: flex; justify-content: space-between;
       align-items: center; padding: 0 5%; height: 64px; position: sticky; top: 0; z-index: 1000;
@@ -27,73 +29,158 @@
     .streak-pill {
       background-color: #1e293b; color: #fbbf24; border: 1px solid #334155;
       padding: 6px 12px; border-radius: 20px; font-weight: 700; font-size: 0.82rem;
-      text-decoration: none; white-space: nowrap;
+      text-decoration: none; white-space: nowrap; transition: 0.2s;
     }
+    .streak-pill:hover { border-color: #fbbf24; }
     .status-pill {
       background-color: #0066cc; color: #ffffff; padding: 7px 16px; border-radius: 20px;
       font-weight: 700; font-size: 0.82rem; text-decoration: none; white-space: nowrap;
     }
     .status-pill.premium { background-color: #10b981; }
 
-    .page-banner {
-      background: linear-gradient(135deg, #0066cc, #004c99); color: #ffffff;
-      padding: 52px 5%; text-align: center;
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #0066cc 0%, #004c99 100%);
+      color: #ffffff; padding: 64px 5% 74px; text-align: center;
     }
-    .page-banner h1 { font-size: 2.4rem; font-weight: 800; margin-bottom: 12px; }
-    .page-banner p { font-size: 1.08rem; color: #e0f2fe; max-width: 680px; margin: 0 auto; }
-
-    .container { max-width: 1040px; margin: 0 auto; padding: 50px 24px 80px; }
-
-    .mission-card {
-      background: #ffffff; border-radius: 22px; padding: 40px; margin-bottom: 44px;
-      border: 1px solid #e2e8f0; box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+    .hero-badge {
+      display: inline-block; background: rgba(255, 255, 255, 0.16);
+      padding: 6px 16px; border-radius: 20px; font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 16px;
     }
-    .mission-card h2 { font-size: 1.8rem; font-weight: 800; color: #0f172a; margin-bottom: 16px; }
-    .mission-card p { font-size: 1.05rem; color: #475569; line-height: 1.75; margin-bottom: 16px; }
-    .mission-card p:last-child { margin-bottom: 0; }
-
-    .pillars-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 52px;
+    .hero h1 { font-size: 2.85rem; font-weight: 800; line-height: 1.18; max-width: 780px; margin: 0 auto 16px; }
+    .hero-desc {
+      font-size: 1.12rem; color: #e0f2fe; max-width: 680px; margin: 0 auto 30px;
+      line-height: 1.65; padding: 14px 18px; border-radius: 16px;
     }
-    .pillar-box {
+    .hero-cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn-hero-primary {
+      background: #ff9900; color: #0b162c; padding: 14px 30px; border-radius: 30px;
+      font-weight: 800; font-size: 1rem; text-decoration: none; transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .btn-hero-primary:hover { transform: translateY(-2px); background: #ffad33; }
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.15); color: #ffffff; border: 2px solid rgba(255, 255, 255, 0.55);
+      padding: 12px 26px; border-radius: 30px; font-weight: 700; font-size: 0.98rem;
+      text-decoration: none; transition: 0.2s;
+    }
+    .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.26); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 54px 20px 70px; }
+
+    .section-header { text-align: center; margin-bottom: 36px; }
+    .section-header h2 { font-size: 2.05rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .section-header p { font-size: 1.02rem; color: #64748b; max-width: 640px; margin: 0 auto; }
+
+    /* 6 Core Topics Grid */
+    .tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-bottom: 52px; }
+    .track-card {
       background: #ffffff; border-radius: 18px; padding: 26px; border: 1px solid #e2e8f0;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05); text-decoration: none; color: inherit;
+      display: flex; flex-direction: column; justify-content: space-between; transition: 0.2s;
     }
-    .pillar-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
-    .pillar-box h3 { font-size: 1.15rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-    .pillar-box p { font-size: 0.94rem; color: #475569; line-height: 1.6; }
+    .track-card:hover { transform: translateY(-4px); border-color: #0066cc; box-shadow: 0 12px 26px rgba(0, 102, 204, 0.14); }
+    .track-icon {
+      width: 54px; height: 54px; border-radius: 14px; background: #f0f7ff;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem; margin-bottom: 14px;
+    }
+    .track-card h3 { font-size: 1.18rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .track-card p { font-size: 0.92rem; color: #475569; line-height: 1.55; margin-bottom: 18px; }
+    .track-link { font-size: 0.88rem; font-weight: 700; color: #0066cc; }
 
-    .plans-title { text-align: center; font-size: 2rem; font-weight: 800; color: #0f172a; margin-bottom: 10px; }
-    .plans-subtitle { text-align: center; color: #64748b; margin-bottom: 36px; font-size: 1.05rem; }
+    /* Action Split: Quizzes & Quests */
+    .features-split { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 56px; }
+    .feature-banner {
+      background: #ffffff; border-radius: 20px; padding: 30px; border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05); display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .feature-banner.quests-card {
+      background: linear-gradient(135deg, #0b162c, #172a4f); color: #ffffff; border: none;
+    }
+    .feature-banner h3 { font-size: 1.42rem; font-weight: 800; margin-bottom: 10px; }
+    .feature-banner p { font-size: 0.96rem; line-height: 1.6; color: #475569; margin-bottom: 22px; }
+    .feature-banner.quests-card p { color: #cbd5e1; }
+    .btn-card {
+      display: inline-block; align-self: flex-start; padding: 12px 24px; border-radius: 24px;
+      font-weight: 700; font-size: 0.92rem; text-decoration: none; transition: 0.2s;
+    }
+    .btn-blue { background: #0066cc; color: #ffffff; }
+    .btn-blue:hover { background: #0052a3; }
+    .btn-amber { background: #ff9900; color: #0b162c; }
+    .btn-amber:hover { background: #ffad33; }
 
-    .plans-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
-    .plan-card {
-      background: #ffffff; border-radius: 22px; padding: 38px; border: 2px solid #e2e8f0;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06); display: flex; flex-direction: column; justify-content: space-between;
+    /* Streaks & 12-Badge Showcase */
+    .achievements-section {
+      background: #ffffff; border-radius: 22px; padding: 36px; border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
     }
-    .plan-card.featured { border-color: #0066cc; position: relative; }
-    .popular-badge {
-      position: absolute; top: -14px; right: 28px; background: #0066cc; color: #ffffff;
-      font-size: 0.78rem; font-weight: 700; padding: 5px 14px; border-radius: 20px; text-transform: uppercase;
+    .streak-summary-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 16px; padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid #f1f5f9;
     }
-    .plan-name { font-size: 1.4rem; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
-    .plan-price { font-size: 2.4rem; font-weight: 800; color: #0066cc; margin-bottom: 20px; }
-    .plan-price span { font-size: 1rem; font-weight: 500; color: #64748b; }
-    .plan-features { list-style: none; margin-bottom: 30px; }
-    .plan-features li {
-      padding: 10px 0; border-bottom: 1px solid #f1f5f9; color: #334155; font-size: 1rem;
-      display: flex; align-items: center; gap: 10px;
+    .streak-summary-bar h2 { font-size: 1.65rem; font-weight: 800; color: #0f172a; }
+    .streak-stats { display: flex; gap: 14px; flex-wrap: wrap; }
+    .stat-chip {
+      background: #f8fafc; border: 1px solid #e2e8f0; padding: 10px 18px; border-radius: 16px;
+      font-weight: 800; font-size: 0.95rem; color: #0f172a;
     }
-    .btn-plan {
-      display: block; width: 100%; text-align: center; padding: 14px; border-radius: 28px; font-weight: 700;
-      text-decoration: none; font-size: 1rem; border: none; cursor: pointer; transition: 0.2s;
-    }
-    .btn-free { background: #e2e8f0; color: #1e293b; }
-    .btn-free:hover { background: #cbd5e1; }
-    .btn-premium { background: #0066cc; color: #ffffff; }
-    .btn-premium:hover { background: #0052a3; }
-    .btn-premium.active-plan { background: #10b981; }
+    .stat-chip span { color: #0066cc; }
 
+    .badge-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .badge-item {
+      background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 18px 12px;
+      text-align: center; transition: 0.2s;
+    }
+    .badge-item.unlocked {
+      background: #f0f7ff; border-color: #38bdf8; box-shadow: 0 6px 16px rgba(0, 102, 204, 0.1);
+    }
+    .badge-icon {
+      font-size: 2.35rem; display: block; margin-bottom: 8px; transition: 0.2s;
+    }
+    .badge-item.locked .badge-icon {
+      filter: grayscale(100%); opacity: 0.42;
+    }
+    .badge-label {
+      font-size: 0.85rem; font-weight: 700; color: #0f172a; display: block;
+    }
+    .badge-item.locked .badge-label { color: #64748b; }
+
+    /* First-Time Interactive Spotlight Walkthrough */
+    .tour-backdrop {
+      position: fixed; inset: 0; background: rgba(11, 22, 44, 0.74);
+      z-index: 9990; display: none;
+    }
+    .tour-spotlight {
+      position: relative !important; z-index: 9995 !important;
+      background-color: #0052a3;
+      box-shadow: 0 0 0 6px #ff9900, 0 0 30px rgba(255, 153, 0, 0.85) !important;
+    }
+    .tour-tooltip {
+      position: fixed; z-index: 9999; background: #ffffff; color: #0f172a;
+      max-width: 350px; padding: 20px 22px; border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35); border: 3px solid #ff9900;
+      display: none;
+    }
+    .tour-hand {
+      font-size: 2.1rem; display: inline-block;
+      animation: handTap 0.9s infinite ease-in-out; margin-bottom: 6px;
+    }
+    @keyframes handTap {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.12); }
+    }
+    .tour-tooltip p {
+      font-size: 0.98rem; line-height: 1.5; font-weight: 600;
+      color: #1e293b; margin-bottom: 14px;
+    }
+    .tour-actions { display: flex; justify-content: flex-end; }
+    .btn-tour-next {
+      background: #0066cc; color: #ffffff; border: none; padding: 9px 18px;
+      border-radius: 20px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    }
+
+    /* Mobile Bottom Navigation */
     .mobile-bottom-nav {
       display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 64px;
       background: #0b162c; border-top: 1px solid #1e293b; z-index: 1500;
@@ -108,12 +195,18 @@
 
     footer { background-color: #0b162c; color: #94a3b8; text-align: center; padding: 26px; font-size: 0.88rem; }
 
-    @media (max-width: 850px) {
+    @media (max-width: 900px) {
+      .tracks-grid { grid-template-columns: repeat(2, 1fr); }
+      .badge-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 780px) {
       .nav-links { display: none; }
       .mobile-bottom-nav { display: flex; }
-      .pillars-grid { grid-template-columns: 1fr; }
-      .plans-grid { grid-template-columns: 1fr; }
-      .mission-card { padding: 26px 22px; }
+      .hero h1 { font-size: 2.1rem; }
+      .tracks-grid { grid-template-columns: 1fr; }
+      .features-split { grid-template-columns: 1fr; }
+      .badge-grid { grid-template-columns: repeat(2, 1fr); }
+      .achievements-section { padding: 24px 18px; }
     }
   </style>
 </head>
@@ -122,101 +215,161 @@
   <nav>
     <a href="index.html" class="nav-brand">SkillBridge</a>
     <div class="nav-links">
-      <a href="index.html">Home</a>
-      <a href="lessons.html">Lessons</a>
+      <a href="index.html" class="active">Home</a>
+      <a href="lessons.html" id="nav-lessons-link">Lessons</a>
       <a href="quizzes.html">Quizzes &amp; Examples</a>
       <a href="quests.html">Quests</a>
-      <a href="about.html" class="active">About Us</a>
+      <a href="about.html">About Us</a>
     </div>
     <div class="nav-actions">
-      <a href="index.html#achievements" class="streak-pill" title="View Your Streak & Badges">🔥 <span id="nav-streak-count">1</span></a>
-      <a href="#plans" id="plan-status-pill" class="status-pill">Free (5/5 left)</a>
+      <a href="#achievements" class="streak-pill" title="View Your Streak & Badges">🔥 <span id="nav-streak-count">1</span></a>
+      <a href="about.html#plans" id="plan-status-pill" class="status-pill">Free (5/5 left)</a>
     </div>
   </nav>
 
-  <div class="page-banner">
-    <h1>About SkillBridge</h1>
-    <p>Bridging the gap between classroom theory and everyday real-world confidence.</p>
-  </div>
+  <section class="hero">
+    <span class="hero-badge">6-Month Practical Life-Skills Curriculum</span>
+    <h1>Bridge the Gap Between Classroom Theory &amp; Real Life</h1>
+    <p class="hero-desc" id="hero-intro-desc">
+      Master essential everyday skills school doesn’t teach—from budgeting pocket money and spotting UPI scams to home safety, focus habits, stress resilience, and visual arts.
+    </p>
+    <div class="hero-cta-group">
+      <a href="lessons.html" class="btn-hero-primary" id="hero-start-btn">Start Learning Free →</a>
+      <a href="quests.html" class="btn-hero-secondary">🧭 Launch Real-World Quests</a>
+    </div>
+  </section>
 
   <main class="container">
-    <div class="mission-card">
-      <h2>Why We Built SkillBridge</h2>
-      <p>
-        Traditional schooling equips students with academic formulas and historical dates, yet leaves major gaps when it comes to practical adulting—like budgeting pocket money, spotting digital scams, cooking safely, managing burnout, or appreciating art and culture.
-      </p>
-      <p>
-        SkillBridge turns these six essential life pillars into a structured, 6-month learning curriculum paired with real-world case studies, randomized mastery quizzes, Spot the Trap challenges, and interactive decision quests.
-      </p>
+    <div class="section-header">
+      <h2>6 Core Life-Skill Tracks</h2>
+      <p>Choose any track below to start your structured 6-month roadmap.</p>
     </div>
 
-    <div class="pillars-grid">
-      <div class="pillar-box">
-        <span class="pillar-icon">📚</span>
-        <h3>6-Month Roadmaps</h3>
-        <p>Step-by-step bite-sized lessons across Personal Finance, Household Operations, Time Management, Media Literacy, Mental Health, and SkillCraft.</p>
-      </div>
-      <div class="pillar-box">
-        <span class="pillar-icon">🎯</span>
-        <h3>Mastery &amp; Trap Defense</h3>
-        <p>Randomized question pools, 100% mastery gates, and Spot the Trap red-flag scenarios build real judgment rather than rote memorization.</p>
-      </div>
-      <div class="pillar-box">
-        <span class="pillar-icon">🧭</span>
-        <h3>Interactive Quests</h3>
-        <p>Branching real-world simulations let students test high-stakes decisions safely and earn streaks and mastery badges along the way.</p>
-      </div>
-    </div>
-
-    <div id="plans">
-      <h2 class="plans-title">Simple, Accessible Learning Plans</h2>
-      <p class="plans-subtitle">Start learning for free or unlock unlimited daily progression across all 6 tracks.</p>
-
-      <div class="plans-grid">
-        <div class="plan-card">
-          <div>
-            <div class="plan-name">Free Explorer</div>
-            <div class="plan-price">₹0 <span>/ forever</span></div>
-            <ul class="plan-features">
-              <li>✓ Access to all 6 core life-skill tracks</li>
-              <li>✓ Up to <strong>5 lessons per day</strong> across the platform</li>
-              <li>✓ Real-life case study examples &amp; Spot the Trap</li>
-              <li>✓ Daily streaks, badges &amp; interactive quests</li>
-            </ul>
-          </div>
-          <button type="button" class="btn-plan btn-free" onclick="selectFreePlan()">Use Free Explorer</button>
+    <div class="tracks-grid">
+      <a href="lessons.html?topic=finance" class="track-card">
+        <div>
+          <div class="track-icon">💰</div>
+          <h3>Personal Finance and Taxes</h3>
+          <p>50/30/20 budgeting, GST &amp; pay slips, UPI PIN safety, phishing defense, and smart credit habits.</p>
         </div>
+        <span class="track-link">Explore 6-Month Track →</span>
+      </a>
 
-        <div class="plan-card featured">
-          <span class="popular-badge">Full Access</span>
-          <div>
-            <div class="plan-name">Premium Mastery</div>
-            <div class="plan-price">₹150 <span>/ month</span></div>
-            <ul class="plan-features">
-              <li>✓ <strong>Unlimited lessons</strong> every day with zero restrictions</li>
-              <li>✓ Full access to all 6-month mastery roadmaps</li>
-              <li>✓ Complete library of real-world scenarios &amp; quizzes</li>
-              <li>✓ Priority access to new SkillCraft &amp; Finance modules</li>
-            </ul>
-          </div>
-          <button type="button" id="premium-cta-btn" class="btn-plan btn-premium" onclick="activatePremiumDemo()">Unlock Unlimited Learning</button>
+      <a href="lessons.html?topic=household" class="track-card">
+        <div>
+          <div class="track-icon">🏠</div>
+          <h3>Practical Household Operations</h3>
+          <p>Kitchen fire safety, plumbing shut-offs, AC energy savings, laundry care, toolkits, and rental leases.</p>
         </div>
+        <span class="track-link">Explore 6-Month Track →</span>
+      </a>
+
+      <a href="lessons.html?topic=time" class="track-card">
+        <div>
+          <div class="track-icon">⏰</div>
+          <h3>Time and Energy Management</h3>
+          <p>Urgent vs. busywork prioritization, 5-minute anti-procrastination rules, 45/10 focus cycles, and buffer planning.</p>
+        </div>
+        <span class="track-link">Explore 6-Month Track →</span>
+      </a>
+
+      <a href="lessons.html?topic=media" class="track-card">
+        <div>
+          <div class="track-icon">📰</div>
+          <h3>Media Literacy</h3>
+          <p>Lateral reading fact-checks, spotting disguised creator ads, reverse image search, and digital privacy.</p>
+        </div>
+        <span class="track-link">Explore 6-Month Track →</span>
+      </a>
+
+      <a href="lessons.html?topic=mental" class="track-card">
+        <div>
+          <div class="track-icon">🧠</div>
+          <h3>Mental Health, Stress &amp; Confidence</h3>
+          <p>Physiological sigh breathing, assertive boundaries, cognitive reframing, and composure under pressure.</p>
+        </div>
+        <span class="track-link">Explore 6-Month Track →</span>
+      </a>
+
+      <a href="lessons.html?topic=skillcraft" class="track-card">
+        <div>
+          <div class="track-icon">🎭</div>
+          <h3>SkillCraft (Art &amp; Culture Appreciation)</h3>
+          <p>Rule of Thirds composition, warm-vs-cool contrast, climate-smart architecture, cinema framing, and heritage crafts.</p>
+        </div>
+        <span class="track-link">Explore 6-Month Track →</span>
+      </a>
+    </div>
+
+    <div class="features-split">
+      <div class="feature-banner">
+        <div>
+          <h3>🎯 Real-Life Examples &amp; Spot the Trap</h3>
+          <p>Inspect realistic SMS scams, rental clauses, and everyday dilemmas—then pass randomized mastery quizzes to unlock the next month.</p>
+        </div>
+        <a href="quizzes.html" class="btn-card btn-blue">Open Quizzes &amp; Examples →</a>
+      </div>
+
+      <div class="feature-banner quests-card">
+        <div>
+          <h3>🧭 Interactive Decision Quests</h3>
+          <p>Step into branching real-world scenarios where every decision affects your budget, safety, and confidence in real time.</p>
+        </div>
+        <a href="quests.html" class="btn-card btn-amber">Play Quests Now →</a>
       </div>
     </div>
+
+    <section class="achievements-section" id="achievements">
+      <div class="streak-summary-bar">
+        <h2>🔥 Daily Streaks &amp; Mastery Badges</h2>
+        <div class="streak-stats">
+          <div class="stat-chip">Current Streak: <span id="current-streak-val">1</span> Days</div>
+          <div class="stat-chip">Max Streak: <span id="max-streak-val">1</span> Days</div>
+          <div class="stat-chip">Unlocked: <span id="unlocked-count-val">0</span> / 12</div>
+        </div>
+      </div>
+
+      <div class="badge-grid" id="badge-grid"></div>
+    </section>
   </main>
+
+  <!-- First-Time-Only Spotlight Walkthrough -->
+  <div class="tour-backdrop" id="tour-backdrop"></div>
+  <div class="tour-tooltip" id="tour-tooltip">
+    <div class="tour-hand" id="tour-hand">👇</div>
+    <p id="tour-text"></p>
+    <div class="tour-actions">
+      <button type="button" class="btn-tour-next" id="tour-next-btn">Next →</button>
+    </div>
+  </div>
 
   <footer>
     <p>&copy; 2026 SkillBridge — Bridging the gap between classroom education and real-world readiness.</p>
   </footer>
 
   <div class="mobile-bottom-nav">
-    <a href="index.html" class="mobile-tab"><span class="icon">🏠</span>Home</a>
+    <a href="index.html" class="mobile-tab active"><span class="icon">🏠</span>Home</a>
     <a href="lessons.html" class="mobile-tab"><span class="icon">📚</span>Lessons</a>
     <a href="quizzes.html" class="mobile-tab"><span class="icon">🎯</span>Quizzes</a>
     <a href="quests.html" class="mobile-tab"><span class="icon">🧭</span>Quests</a>
   </div>
 
   <script>
+    const BADGES_LIST = [
+      { id: "first_step", title: "First Step Pioneer", icon: "🚀" },
+      { id: "streak_3", title: "3-Day Spark", icon: "🔥" },
+      { id: "streak_7", title: "7-Day Unstoppable", icon: "⚡" },
+      { id: "perfectionist", title: "100% Perfectionist", icon: "🎯" },
+      { id: "fast_scholar", title: "Fast-Track Scholar", icon: "⏱️" },
+      { id: "quest_hero", title: "Quest Pathfinder", icon: "🧭" },
+      { id: "finance_master", title: "Finance & Tax Pro", icon: "💰" },
+      { id: "household_master", title: "Home Ops Chief", icon: "🏠" },
+      { id: "time_master", title: "Time Architect", icon: "⏰" },
+      { id: "media_master", title: "Truth Detective", icon: "📰" },
+      { id: "mental_master", title: "Mindset Master", icon: "🧠" },
+      { id: "skillcraft_master", title: "Culture Connoisseur", icon: "🎭" }
+    ];
+
     function getDailyCount() {
       const today = new Date().toDateString();
       if (localStorage.getItem("skillbridge_date") !== today) {
@@ -227,44 +380,109 @@
       return parseInt(localStorage.getItem("skillbridge_daily_count") || "0", 10);
     }
 
-    function syncAboutUI() {
-      const streakData = JSON.parse(localStorage.getItem("sb_streak_data") || '{"current":1}');
-      const streakEl = document.getElementById("nav-streak-count");
-      if (streakEl) streakEl.textContent = streakData.current || 1;
-
+    function updateHeaderPlanBadge() {
       const isPremium = localStorage.getItem("skillbridge_premium") === "true";
       const pill = document.getElementById("plan-status-pill");
-      const premiumBtn = document.getElementById("premium-cta-btn");
-
       if (isPremium) {
         pill.innerText = "★ Premium Active";
         pill.classList.add("premium");
-        premiumBtn.innerText = "★ Premium Active (Unlimited)";
-        premiumBtn.classList.add("active-plan");
       } else {
         const left = Math.max(0, 5 - getDailyCount());
         pill.innerText = `Free (${left}/5 left today)`;
-        pill.classList.remove("premium");
-        premiumBtn.innerText = "Unlock Unlimited Learning";
-        premiumBtn.classList.remove("active-plan");
       }
     }
 
-    function selectFreePlan() {
-      localStorage.setItem("skillbridge_premium", "false");
-      syncAboutUI();
-      window.location.href = "lessons.html";
+    function updateAndRenderStreaks() {
+      const today = new Date().toDateString();
+      const yesterday = new Date(Date.now() - 86400000).toDateString();
+      const data = JSON.parse(localStorage.getItem("sb_streak_data") || '{"current":1,"max":1,"lastDate":""}');
+
+      if (data.lastDate !== today) {
+        data.current = (data.lastDate === yesterday) ? (data.current || 1) + 1 : 1;
+        data.max = Math.max(data.max || 1, data.current);
+        data.lastDate = today;
+        localStorage.setItem("sb_streak_data", JSON.stringify(data));
+      }
+
+      const unlocked = JSON.parse(localStorage.getItem("sb_unlocked_badges") || "[]");
+      if (!unlocked.includes("first_step")) {
+        unlocked.push("first_step");
+        localStorage.setItem("sb_unlocked_badges", JSON.stringify(unlocked));
+      }
+
+      document.getElementById("nav-streak-count").textContent = data.current;
+      document.getElementById("current-streak-val").textContent = data.current;
+      document.getElementById("max-streak-val").textContent = data.max;
+      document.getElementById("unlocked-count-val").textContent = unlocked.length;
+
+      const grid = document.getElementById("badge-grid");
+      grid.innerHTML = "";
+      BADGES_LIST.forEach((b) => {
+        const isUnlocked = unlocked.includes(b.id);
+        const card = document.createElement("div");
+        card.className = "badge-item " + (isUnlocked ? "unlocked" : "locked");
+        card.innerHTML = `
+          <span class="badge-icon">${b.icon}</span>
+          <span class="badge-label">${isUnlocked ? b.title : "🔒"}</span>
+        `;
+        grid.appendChild(card);
+      });
     }
 
-    function activatePremiumDemo() {
-      localStorage.setItem("skillbridge_premium", "true");
-      syncAboutUI();
-      alert("★ Premium Mastery activated! You now have unlimited daily lessons across all 6 tracks.");
-      window.location.href = "lessons.html";
+    function showTourStep(targetEl, handEmoji, message, btnLabel, onNext) {
+      if (!targetEl) return;
+      const backdrop = document.getElementById("tour-backdrop");
+      const tooltip = document.getElementById("tour-tooltip");
+      const hand = document.getElementById("tour-hand");
+      const text = document.getElementById("tour-text");
+      const nextBtn = document.getElementById("tour-next-btn");
+
+      document.querySelectorAll(".tour-spotlight").forEach((el) => el.classList.remove("tour-spotlight"));
+
+      backdrop.style.display = "block";
+      targetEl.classList.add("tour-spotlight");
+      hand.textContent = handEmoji;
+      text.textContent = message;
+      nextBtn.textContent = btnLabel;
+
+      const rect = targetEl.getBoundingClientRect();
+      tooltip.style.display = "block";
+      tooltip.style.top = Math.min(window.innerHeight - 195, Math.max(82, rect.bottom + 14)) + "px";
+      tooltip.style.left = Math.max(16, Math.min(window.innerWidth - 370, rect.left + 20)) + "px";
+
+      nextBtn.onclick = onNext;
     }
 
-    syncAboutUI();
+    function initHomeWalkthrough() {
+      const stage = localStorage.getItem("sb_tour_stage");
+      if (stage) return; // Runs automatically on first visit only
+
+      const descEl = document.getElementById("hero-intro-desc");
+      const startBtn = document.getElementById("hero-start-btn");
+
+      showTourStep(
+        descEl,
+        "👇",
+        "Welcome to SkillBridge! Read how our 6-month tracks build real-world readiness they don't teach in school.",
+        "Next →",
+        () => {
+          showTourStep(
+            startBtn,
+            "👆",
+            "Ready to begin? Tap here (or Lessons in the top bar) to open your first interactive track!",
+            "Go to Lessons →",
+            () => {
+              localStorage.setItem("sb_tour_stage", "go_lessons");
+              window.location.href = "lessons.html";
+            }
+          );
+        }
+      );
+    }
+
+    updateHeaderPlanBadge();
+    updateAndRenderStreaks();
+    initHomeWalkthrough();
   </script>
-
 </body>
 </html>
